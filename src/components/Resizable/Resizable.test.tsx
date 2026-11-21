@@ -1,0 +1,182 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import { itForwardsRef, itPassesThroughAttributes } from '../../test-utils';
+import { Resizable, ResizablePanel, ResizableHandle } from './Resizable';
+
+// jsdom has no PointerEvent, so clientX would be lost without this.
+beforeAll(() => {
+  if (!window.PointerEvent) {
+    class PointerEventPolyfill extends MouseEvent {
+      pointerId: number;
+      constructor(type: string, init: PointerEventInit = {}) {
+        super(type, init);
+        this.pointerId = init.pointerId ?? 0;
+      }
+    }
+    (window as unknown as { PointerEvent: unknown }).PointerEvent =
+      PointerEventPolyfill;
+  }
+});
+
+const setup = (
+  props: React.ComponentProps<typeof Resizable> = {},
+  panelProps: Partial<React.ComponentProps<typeof ResizablePanel>> = {}
+) =>
+  render(
+    <Resizable aria-label="Split" {...props}>
+      <ResizablePanel defaultSize={40} {...panelProps}>
+        One
+      </ResizablePanel>
+      <ResizableHandle />
+      <ResizablePanel defaultSize={60}>Two</ResizablePanel>
+    </Resizable>
+  );
+
+const panels = () =>
+  Array.from(
+    document.querySelectorAll<HTMLElement>('.mondrian-resizable-panel')
+  );
+
+describe('Resizable', () => {
+  it('renders panels at their percentage sizes', () => {
+    setup();
+    expect(panels().map((p) => p.style.flexBasis)).toEqual(['40%', '60%']);
+  });
+
+  it('shares leftover space between panels without a default size', () => {
+    render(
+      <Resizable>
+        <ResizablePanel defaultSize={50}>A</ResizablePanel>
+        <ResizableHandle />
+        <ResizablePanel>B</ResizablePanel>
+      </Resizable>
+    );
+    expect(panels().map((p) => p.style.flexBasis)).toEqual(['50%', '50%']);
+  });
+
+  it('exposes a separator with value and orientation', () => {
+    setup();
+    const sep = screen.getByRole('separator', { name: 'Resize' });
+    expect(sep).toHaveAttribute('aria-valuenow', '40');
+    expect(sep).toHaveAttribute('aria-valuemin', '10');
+    expect(sep).toHaveAttribute('aria-valuemax', '90');
+    expect(sep).toHaveAttribute('aria-orientation', 'vertical');
+    expect(sep).toHaveAttribute('tabindex', '0');
+  });
+
+  it('uses a horizontal separator for vertical stacks', () => {
+    setup({ direction: 'vertical' });
+    expect(screen.getByRole('separator')).toHaveAttribute(
+      'aria-orientation',
+      'horizontal'
+    );
+    expect(document.querySelector('.mondrian-resizable')).toHaveClass(
+      'mondrian-resizable-vertical'
+    );
+  });
+
+  it('moves with the arrow keys and keeps the total at 100', () => {
+    const onLayout = jest.fn();
+    setup({ onLayout });
+    const sep = screen.getByRole('separator');
+    fireEvent.keyDown(sep, { key: 'ArrowRight' });
+    expect(sep).toHaveAttribute('aria-valuenow', '42');
+    expect(onLayout).toHaveBeenLastCalledWith([42, 58]);
+    fireEvent.keyDown(sep, { key: 'ArrowLeft' });
+    fireEvent.keyDown(sep, { key: 'ArrowLeft' });
+    expect(sep).toHaveAttribute('aria-valuenow', '38');
+  });
+
+  it('uses up and down keys when vertical', () => {
+    setup({ direction: 'vertical' });
+    const sep = screen.getByRole('separator');
+    fireEvent.keyDown(sep, { key: 'ArrowDown' });
+    expect(sep).toHaveAttribute('aria-valuenow', '42');
+    fireEvent.keyDown(sep, { key: 'ArrowRight' });
+    expect(sep).toHaveAttribute('aria-valuenow', '42');
+  });
+
+  it('moves faster with Shift and jumps with Home and End', () => {
+    setup();
+    const sep = screen.getByRole('separator');
+    fireEvent.keyDown(sep, { key: 'ArrowRight', shiftKey: true });
+    expect(sep).toHaveAttribute('aria-valuenow', '50');
+    fireEvent.keyDown(sep, { key: 'Home' });
+    expect(sep).toHaveAttribute('aria-valuenow', '10');
+    fireEvent.keyDown(sep, { key: 'End' });
+    expect(sep).toHaveAttribute('aria-valuenow', '90');
+  });
+
+  it('respects minSize and maxSize', () => {
+    setup({}, { minSize: 30, maxSize: 45 });
+    const sep = screen.getByRole('separator');
+    fireEvent.keyDown(sep, { key: 'End' });
+    expect(sep).toHaveAttribute('aria-valuenow', '45');
+    fireEvent.keyDown(sep, { key: 'Home' });
+    expect(sep).toHaveAttribute('aria-valuenow', '30');
+  });
+
+  it('resizes by dragging and shows the dragging state', () => {
+    setup();
+    const group = document.querySelector('.mondrian-resizable') as HTMLElement;
+    group.getBoundingClientRect = () =>
+      ({ width: 1000, height: 400 }) as DOMRect;
+    const sep = screen.getByRole('separator');
+    fireEvent.pointerDown(sep, { clientX: 400, pointerId: 1 });
+    expect(sep).toHaveAttribute('data-dragging');
+    fireEvent.pointerMove(sep, { clientX: 500, pointerId: 1 });
+    expect(sep).toHaveAttribute('aria-valuenow', '50');
+    fireEvent.pointerUp(sep, { pointerId: 1 });
+    expect(sep).not.toHaveAttribute('data-dragging');
+    fireEvent.pointerMove(sep, { clientX: 700, pointerId: 1 });
+    expect(sep).toHaveAttribute('aria-valuenow', '50');
+  });
+
+  it('ignores unrelated keys', () => {
+    setup();
+    const sep = screen.getByRole('separator');
+    fireEvent.keyDown(sep, { key: 'a' });
+    expect(sep).toHaveAttribute('aria-valuenow', '40');
+  });
+
+  it('supports three panels with two independent splitters', () => {
+    render(
+      <Resizable>
+        <ResizablePanel defaultSize={30}>A</ResizablePanel>
+        <ResizableHandle aria-label="First" />
+        <ResizablePanel defaultSize={30}>B</ResizablePanel>
+        <ResizableHandle aria-label="Second" />
+        <ResizablePanel defaultSize={40}>C</ResizablePanel>
+      </Resizable>
+    );
+    fireEvent.keyDown(screen.getByRole('separator', { name: 'Second' }), {
+      key: 'ArrowRight',
+    });
+    expect(panels().map((p) => p.style.flexBasis)).toEqual([
+      '30%',
+      '32%',
+      '38%',
+    ]);
+    expect(screen.getByRole('separator', { name: 'First' })).toHaveAttribute(
+      'aria-valuenow',
+      '30'
+    );
+  });
+
+  itForwardsRef<HTMLDivElement>({
+    render: (ref) => (
+      <Resizable ref={ref}>
+        <ResizablePanel>A</ResizablePanel>
+      </Resizable>
+    ),
+    tagName: 'DIV',
+    className: 'mondrian-resizable',
+  });
+
+  itPassesThroughAttributes({
+    render: (props) => (
+      <Resizable {...props}>
+        <ResizablePanel>A</ResizablePanel>
+      </Resizable>
+    ),
+  });
+});

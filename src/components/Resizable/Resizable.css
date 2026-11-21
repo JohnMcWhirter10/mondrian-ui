@@ -1,0 +1,123 @@
+/**
+ * Resizable Component
+ *
+ * Split panes divided by a black splitter. The splitter is a heavy line with
+ * a 44px hit area. Hover and keyboard focus nudge it with the black offset
+ * shadow; while dragging it turns red and gains a square grip, so the state
+ * is not colour alone. Panel sizes are percentages of the group.
+ */
+
+.mondrian-resizable {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
+  background-color: var(--mondrian-background);
+  color: var(--mondrian-text);
+  font-family: var(--mondrian-font-family);
+}
+
+.mondrian-resizable-horizontal {
+  flex-direction: row;
+}
+
+.mondrian-resizable-vertical {
+  flex-direction: column;
+}
+
+.mondrian-resizable-panel {
+  flex-grow: 0;
+  flex-shrink: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: var(--mondrian-spacing-medium);
+}
+
+.mondrian-resizable-handle {
+  --handle: var(--mondrian-border);
+  position: relative;
+  flex: 0 0 var(--mondrian-grid-width-heavy);
+  background-color: var(--handle);
+  touch-action: none;
+  outline: none;
+}
+
+.mondrian-resizable-horizontal > .mondrian-resizable-handle {
+  cursor: col-resize;
+}
+
+.mondrian-resizable-vertical > .mondrian-resizable-handle {
+  cursor: row-resize;
+}
+
+/* Wide invisible hit area so the thin line is easy to grab (44px). */
+.mondrian-resizable-handle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.mondrian-resizable-horizontal > .mondrian-resizable-handle::before {
+  width: 44px;
+  height: 100%;
+}
+
+.mondrian-resizable-vertical > .mondrian-resizable-handle::before {
+  width: 100%;
+  height: 44px;
+}
+
+/* Square grip, shown on hover, focus and drag. */
+.mondrian-resizable-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: none;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  background-color: var(--handle);
+  border: var(--mondrian-grid-width) solid var(--mondrian-background);
+  box-sizing: border-box;
+}
+
+.mondrian-resizable-handle:hover::after,
+.mondrian-resizable-handle:focus-visible::after,
+.mondrian-resizable-handle[data-dragging]::after {
+  display: block;
+}
+
+.mondrian-resizable-handle:hover {
+  box-shadow: -4px 4px 0 var(--mondrian-shadow);
+}
+
+.mondrian-resizable-handle:focus-visible {
+  outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
+  outline-offset: var(--mondrian-focus-offset);
+}
+
+.mondrian-resizable-handle[data-dragging] {
+  --handle: var(--mondrian-red);
+}
+
+@media (forced-colors: active) {
+  .mondrian-resizable,
+  .mondrian-resizable-handle {
+    border-color: CanvasText;
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+  .mondrian-resizable {
+    background-color: Canvas;
+  }
+  .mondrian-resizable-handle[data-dragging] {
+    background-color: Highlight;
+  }
+}

@@ -539,3 +539,11 @@ export type {
   SidebarItemProps,
   SidebarToggleProps,
 } from './Sidebar/Sidebar.types';
+
+export { Resizable, ResizablePanel, ResizableHandle } from './Resizable';
+export type {
+  ResizableProps,
+  ResizablePanelProps,
+  ResizableHandleProps,
+  ResizableDirection,
+} from './Resizable/Resizable.types';
