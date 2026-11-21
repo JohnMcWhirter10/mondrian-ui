@@ -15,8 +15,8 @@
   box-sizing: border-box;
   width: 280px;
   min-height: 100%;
-  overflow-x: hidden;
   flex: 0 0 auto;
+  min-width: 0;
   border-right: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
   border-radius: 0;
   background-color: var(--mondrian-background);
@@ -46,7 +46,7 @@
 }
 
 .mondrian-sidebar-collapsed {
-  width: 64px;
+  width: 56px;
 }
 
 .mondrian-sidebar-header,
@@ -70,7 +70,8 @@
 .mondrian-sidebar-collapsed .mondrian-sidebar-header,
 .mondrian-sidebar-collapsed .mondrian-sidebar-footer {
   flex-direction: column;
-  padding: var(--mondrian-spacing-small);
+  padding: var(--mondrian-spacing-small) 0;
+  align-items: center;
 }
 
 .mondrian-sidebar-content {
@@ -110,6 +111,7 @@
   text-align: left;
   text-decoration: none;
   white-space: nowrap;
+  overflow: hidden;
   cursor: pointer;
 }
 
@@ -130,9 +132,36 @@
   font-weight: bold;
 }
 
-.mondrian-sidebar-item:disabled {
-  border: var(--mondrian-grid-width) dashed var(--mondrian-border);
+/*
+ * Disabled follows InputOTP: a double rule (line, gap, line), a flat plane
+ * and regular weight. No hover shadow, not-allowed cursor.
+ */
+.mondrian-sidebar-item:disabled,
+.mondrian-sidebar-toggle:disabled {
+  border-left-color: transparent;
+  background-color: var(--mondrian-background);
+  color: var(--mondrian-text);
+  font-weight: 400;
+  box-shadow:
+    inset 0 0 0 1px var(--mondrian-background),
+    inset 0 0 0 2px var(--mondrian-border);
   cursor: not-allowed;
+}
+
+.mondrian-sidebar-item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mondrian-sidebar-header > :not(.mondrian-sidebar-toggle),
+.mondrian-sidebar-group-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mondrian-sidebar-item-icon {
@@ -164,12 +193,14 @@
 }
 
 .mondrian-sidebar-toggle {
+  position: relative;
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 44px;
-  height: 44px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-radius: 0;
@@ -178,22 +209,27 @@
   font: inherit;
   font-weight: bold;
   cursor: pointer;
-  flex: 0 0 auto;
+}
+
+/* 44px hit area around the 28px cell */
+.mondrian-sidebar-toggle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
 .mondrian-sidebar-toggle:hover:not(:disabled) {
   box-shadow: -4px 4px 0 var(--mondrian-shadow);
 }
 
-.mondrian-sidebar-toggle:disabled {
-  border-style: dashed;
-  cursor: not-allowed;
-}
-
 /* Glyph matches Collapsible: minus while open, plus while collapsed. */
 .mondrian-sidebar-toggle-glyph {
   font-weight: bold;
-  font-size: 1.5em;
+  font-size: 1.125em;
   line-height: 1;
 }
 
@@ -215,6 +251,71 @@
 @media (prefers-reduced-motion: no-preference) {
   .mondrian-sidebar {
     transition: width var(--mondrian-motion-reveal);
+  }
+}
+
+/*
+ * Fan-out: children open to the side of the parent row, framed like a
+ * DropdownMenu panel. A solid square on the parent's right edge says there
+ * is more; it is a square, not an arrow.
+ */
+.mondrian-sidebar-sub {
+  position: relative;
+}
+
+.mondrian-sidebar-item[data-parent]::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  background-color: currentColor;
+}
+
+.mondrian-sidebar-collapsed .mondrian-sidebar-item[data-parent]::after {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+}
+
+.mondrian-sidebar-item[aria-expanded='true'] {
+  box-shadow: inset calc(var(--mondrian-grid-width-heavy) * -1) 0 0
+    var(--mondrian-border);
+}
+
+.mondrian-sidebar-sub-panel {
+  position: fixed;
+  z-index: 50;
+  box-sizing: border-box;
+  min-width: 180px;
+  max-width: calc(100vw - 2rem);
+  padding: var(--mondrian-spacing-small) 0 var(--mondrian-spacing-medium);
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-top-width: var(--mondrian-grid-width-heavy);
+  border-bottom-width: var(--mondrian-grid-width-heavy);
+  border-radius: 0;
+  background-color: var(--mondrian-background);
+  color: var(--mondrian-text);
+  font-family: var(--mondrian-font-family);
+  box-shadow: 4px 4px 0 var(--mondrian-shadow);
+}
+
+.mondrian-sidebar-sub-panel .mondrian-sidebar-item[data-active] {
+  background-color: var(--plane);
+  color: var(--on-plane);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mondrian-sidebar-sub-panel {
+    animation: mondrian-sidebar-sub-in var(--mondrian-motion-reveal);
+  }
+}
+
+@keyframes mondrian-sidebar-sub-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 

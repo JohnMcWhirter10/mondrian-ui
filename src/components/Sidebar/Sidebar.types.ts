@@ -3,6 +3,8 @@ import { ComponentTheme } from '../../themes';
 
 export type SidebarTheme = ComponentTheme;
 
+export type SidebarWidth = 'auto' | 'icon' | 'full';
+
 export type SidebarProps = Omit<
   React.HTMLAttributes<HTMLElement>,
   'className' | 'onChange'
@@ -12,10 +14,18 @@ export type SidebarProps = Omit<
    * @default "blue"
    */
   theme?: SidebarTheme;
-  /** Controlled collapsed state. */
+  /**
+   * How wide the sidebar is allowed to be.
+   * - `auto`: the user can collapse and expand it (shows the toggle).
+   * - `icon`: always the icon strip. No toggle.
+   * - `full`: always icon plus name. No toggle.
+   * @default "auto"
+   */
+  width?: SidebarWidth;
+  /** Controlled collapsed state. Only used when `width` is `auto`. */
   collapsed?: boolean;
   /**
-   * Initial collapsed state when uncontrolled
+   * Start collapsed when uncontrolled. Only used when `width` is `auto`.
    * @default false
    */
   defaultCollapsed?: boolean;
@@ -59,4 +69,24 @@ export type SidebarToggleProps = Omit<
   collapseLabel?: string;
   /** Accessible name while collapsed. @default "Expand sidebar" */
   expandLabel?: string;
+};
+
+export type SidebarSubProps = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'className'
+> & {
+  /** Name of the parent row. Also names the fan-out panel. */
+  label: string;
+  /** Icon for the parent row. Decorative. */
+  icon?: React.ReactNode;
+  /**
+   * Marks the parent of the current page.
+   * @default false
+   */
+  active?: boolean;
+  /**
+   * Disable the parent row and its fan-out.
+   * @default false
+   */
+  disabled?: boolean;
 };

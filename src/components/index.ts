@@ -530,6 +530,7 @@ export {
   SidebarGroup,
   SidebarItem,
   SidebarToggle,
+  SidebarSub,
 } from './Sidebar';
 export type {
   SidebarProps,
@@ -538,6 +539,8 @@ export type {
   SidebarGroupProps,
   SidebarItemProps,
   SidebarToggleProps,
+  SidebarSubProps,
+  SidebarWidth,
 } from './Sidebar/Sidebar.types';
 
 export { Resizable, ResizablePanel, ResizableHandle } from './Resizable';

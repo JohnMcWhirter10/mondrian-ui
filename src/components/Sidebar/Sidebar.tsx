@@ -9,21 +9,31 @@ import {
   SidebarGroupProps,
   SidebarItemProps,
   SidebarToggleProps,
+  SidebarSubProps,
 } from './Sidebar.types';
 import './Sidebar.css';
 
-const SidebarContext = React.createContext(false);
+interface SidebarState {
+  collapsed: boolean;
+  width: 'auto' | 'icon' | 'full';
+}
+const SidebarContext = React.createContext<SidebarState>({
+  collapsed: false,
+  width: 'auto',
+});
 
 /**
- * Collapsible app column. State comes from Radix Collapsible (open = expanded),
- * so the toggle gets aria-expanded and aria-controls for free. Collapsed
- * narrows to an icon strip; labels stay in the DOM for screen readers.
+ * App column. `width` picks the rule: `auto` lets the user collapse it,
+ * `icon` and `full` pin it. State comes from Radix Collapsible (open =
+ * expanded), so the toggle gets aria-expanded and aria-controls for free.
+ * Collapsed is an icon strip; labels stay in the DOM for screen readers.
  */
 const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
   (
     {
       children,
       theme = 'blue',
+      width = 'auto',
       collapsed,
       defaultCollapsed = false,
       onCollapsedChange,
@@ -32,7 +42,8 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
     ref
   ) => {
     const [inner, setInner] = React.useState(defaultCollapsed);
-    const isCollapsed = collapsed ?? inner;
+    const isCollapsed =
+      width === 'icon' ? true : width === 'full' ? false : (collapsed ?? inner);
 
     const handleOpenChange = (open: boolean) => {
       setInner(!open);
@@ -56,7 +67,7 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
             .join(' ')}
           {...props}
         >
-          <SidebarContext.Provider value={isCollapsed}>
+          <SidebarContext.Provider value={{ collapsed: isCollapsed, width }}>
             {children}
           </SidebarContext.Provider>
         </aside>
@@ -113,10 +124,12 @@ SidebarGroup.displayName = 'SidebarGroup';
 const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>(
   ({ icon, active = false, asChild = false, children, ...props }, ref) => {
     const Comp = asChild ? Slot : 'button';
+    const { collapsed } = React.useContext(SidebarContext);
     return (
       <Comp
         ref={ref}
         className="mondrian-sidebar-item"
+        title={collapsed && typeof children === 'string' ? children : undefined}
         aria-current={active ? 'page' : undefined}
         data-active={active ? '' : undefined}
         {...(asChild ? {} : { type: 'button' })}
@@ -150,8 +163,10 @@ const SidebarToggle = React.forwardRef<HTMLButtonElement, SidebarToggleProps>(
     },
     ref
   ) => {
-    const collapsed = React.useContext(SidebarContext);
+    const { collapsed, width } = React.useContext(SidebarContext);
     const open = !collapsed;
+    // A pinned sidebar has nothing to toggle.
+    if (width !== 'auto') return null;
 
     return (
       <CollapsiblePrimitive.Trigger
@@ -167,8 +182,111 @@ const SidebarToggle = React.forwardRef<HTMLButtonElement, SidebarToggleProps>(
 );
 SidebarToggle.displayName = 'SidebarToggle';
 
+/**
+ * A parent row whose children fan out to the side on hover or focus, the
+ * way a DropdownMenu submenu does. The panel is `position: fixed` and placed
+ * from the row's rectangle, so the content column's scrolling never clips it.
+ * Keys: Right, Enter or Space opens; Left or Escape closes.
+ */
+const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
+  (
+    { label, icon, active = false, disabled = false, children, ...props },
+    ref
+  ) => {
+    const [open, setOpen] = React.useState(false);
+    const [pos, setPos] = React.useState({ top: 0, left: 0 });
+    const rowRef = React.useRef<HTMLButtonElement>(null);
+    const panelRef = React.useRef<HTMLDivElement>(null);
+    const timer = React.useRef<ReturnType<typeof setTimeout>>();
+    const panelId = React.useId();
+
+    const show = () => {
+      clearTimeout(timer.current);
+      if (disabled) return;
+      const rect = rowRef.current?.getBoundingClientRect();
+      if (rect) setPos({ top: rect.top, left: rect.right });
+      setOpen(true);
+    };
+    const hide = () => {
+      clearTimeout(timer.current);
+      setOpen(false);
+    };
+    const hideSoon = () => {
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setOpen(false), 120);
+    };
+    React.useEffect(() => () => clearTimeout(timer.current), []);
+
+    const focusFirst = () =>
+      requestAnimationFrame(() =>
+        panelRef.current
+          ?.querySelector<HTMLElement>('button:not(:disabled), a[href]')
+          ?.focus()
+      );
+
+    const closeAndReturn = () => {
+      hide();
+      rowRef.current?.focus();
+    };
+
+    return (
+      <div
+        ref={ref}
+        className="mondrian-sidebar-sub"
+        onPointerEnter={show}
+        onPointerLeave={hideSoon}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) hide();
+        }}
+        {...props}
+      >
+        <SidebarItem
+          ref={rowRef}
+          icon={icon}
+          active={active}
+          disabled={disabled}
+          aria-haspopup="true"
+          aria-expanded={open}
+          aria-controls={open ? panelId : undefined}
+          data-parent=""
+          onClick={show}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              show();
+              focusFirst();
+            } else if (e.key === 'Escape') hide();
+          }}
+        >
+          {label}
+        </SidebarItem>
+        {open && (
+          <div
+            ref={panelRef}
+            id={panelId}
+            role="group"
+            aria-label={label}
+            className="mondrian-sidebar-sub-panel"
+            style={{ top: pos.top, left: pos.left }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                closeAndReturn();
+              }
+            }}
+          >
+            {children}
+          </div>
+        )}
+      </div>
+    );
+  }
+);
+SidebarSub.displayName = 'SidebarSub';
+
 export {
   Sidebar,
+  SidebarSub,
   SidebarHeader,
   SidebarContent,
   SidebarFooter,

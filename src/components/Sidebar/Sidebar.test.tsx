@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import {
   PLANE_THEMES_WITH_GREEN,
   itAppliesThemeClasses,
@@ -13,6 +13,7 @@ import {
   SidebarGroup,
   SidebarItem,
   SidebarToggle,
+  SidebarSub,
 } from './Sidebar';
 
 const renderSidebar = (props: React.ComponentProps<typeof Sidebar> = {}) =>
@@ -118,6 +119,99 @@ describe('Sidebar', () => {
     const link = screen.getByRole('link', { name: 'Home link' });
     expect(link).toHaveClass('mondrian-sidebar-item');
     expect(link).toHaveAttribute('aria-current', 'page');
+  });
+
+  describe('width', () => {
+    it('icon width is always collapsed and has no toggle', () => {
+      renderSidebar({ width: 'icon', collapsed: false });
+      expect(screen.getByRole('complementary')).toHaveClass(
+        'mondrian-sidebar-collapsed'
+      );
+      expect(screen.queryByRole('button', { name: /sidebar/i })).toBeNull();
+    });
+
+    it('full width is never collapsed and has no toggle', () => {
+      renderSidebar({ width: 'full', defaultCollapsed: true });
+      expect(screen.getByRole('complementary')).not.toHaveClass(
+        'mondrian-sidebar-collapsed'
+      );
+      expect(screen.queryByRole('button', { name: /sidebar/i })).toBeNull();
+    });
+
+    it('auto starts collapsed with defaultCollapsed', () => {
+      renderSidebar({ defaultCollapsed: true });
+      expect(screen.getByRole('complementary')).toHaveClass(
+        'mondrian-sidebar-collapsed'
+      );
+      expect(
+        screen.getByRole('button', { name: 'Expand sidebar' })
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe('SidebarSub', () => {
+    const renderSub = (props = {}) =>
+      render(
+        <Sidebar aria-label="Main">
+          <SidebarSub label="Projects" {...props}>
+            <SidebarItem>Alpha</SidebarItem>
+            <SidebarItem>Beta</SidebarItem>
+          </SidebarSub>
+        </Sidebar>
+      );
+
+    it('is closed until hovered, then fans out the children', () => {
+      renderSub();
+      const parent = screen.getByRole('button', { name: 'Projects' });
+      expect(parent).toHaveAttribute('aria-haspopup', 'true');
+      expect(parent).toHaveAttribute('aria-expanded', 'false');
+      expect(screen.queryByText('Alpha')).toBeNull();
+      fireEvent.pointerEnter(parent.parentElement as HTMLElement);
+      expect(
+        screen.getByRole('group', { name: 'Projects' })
+      ).toBeInTheDocument();
+      expect(screen.getByText('Alpha')).toBeInTheDocument();
+      expect(parent).toHaveAttribute('aria-expanded', 'true');
+    });
+
+    it('closes shortly after the pointer leaves', () => {
+      jest.useFakeTimers();
+      renderSub();
+      const wrap = screen.getByRole('button', { name: 'Projects' })
+        .parentElement as HTMLElement;
+      fireEvent.pointerEnter(wrap);
+      fireEvent.pointerLeave(wrap);
+      expect(screen.getByText('Alpha')).toBeInTheDocument();
+      act(() => {
+        jest.advanceTimersByTime(200);
+      });
+      expect(screen.queryByText('Alpha')).toBeNull();
+      jest.useRealTimers();
+    });
+
+    it('opens with ArrowRight and closes with Escape, returning focus', () => {
+      renderSub();
+      const parent = screen.getByRole('button', { name: 'Projects' });
+      parent.focus();
+      fireEvent.keyDown(parent, { key: 'ArrowRight' });
+      const panel = screen.getByRole('group', { name: 'Projects' });
+      fireEvent.keyDown(panel, { key: 'Escape' });
+      expect(screen.queryByText('Alpha')).toBeNull();
+      expect(parent).toHaveFocus();
+    });
+
+    it('opens on click for touch', () => {
+      renderSub();
+      fireEvent.click(screen.getByRole('button', { name: 'Projects' }));
+      expect(screen.getByText('Beta')).toBeInTheDocument();
+    });
+
+    it('does not open when disabled', () => {
+      renderSub({ disabled: true });
+      const parent = screen.getByRole('button', { name: 'Projects' });
+      fireEvent.pointerEnter(parent.parentElement as HTMLElement);
+      expect(screen.queryByText('Alpha')).toBeNull();
+    });
   });
 
   itForwardsRef<HTMLElement>({
