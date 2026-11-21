@@ -1,5 +1,10 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { itForwardsRef, itPassesThroughAttributes } from '../../test-utils';
+import {
+  PLANE_THEMES_WITH_GREEN,
+  itAppliesThemeClasses,
+  itForwardsRef,
+  itPassesThroughAttributes,
+} from '../../test-utils';
 import { Resizable, ResizablePanel, ResizableHandle } from './Resizable';
 
 // jsdom has no PointerEvent, so clientX would be lost without this.
@@ -178,5 +183,16 @@ describe('Resizable', () => {
         <ResizablePanel>A</ResizablePanel>
       </Resizable>
     ),
+  });
+
+  itAppliesThemeClasses({
+    themes: PLANE_THEMES_WITH_GREEN,
+    defaultTheme: 'blue',
+    render: (theme) => (
+      <Resizable theme={theme}>
+        <ResizablePanel>A</ResizablePanel>
+      </Resizable>
+    ),
+    classFor: (theme) => theme,
   });
 });

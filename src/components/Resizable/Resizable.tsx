@@ -46,7 +46,10 @@ const initialSizes = (panels: React.ReactElement<ResizablePanelProps>[]) => {
  * `react-resizable-panels` wrapper would be.
  */
 const Resizable = React.forwardRef<HTMLDivElement, ResizableProps>(
-  ({ direction = 'horizontal', onLayout, children, ...props }, ref) => {
+  (
+    { direction = 'horizontal', theme = 'blue', onLayout, children, ...props },
+    ref
+  ) => {
     const groupRef = React.useRef<HTMLDivElement>(null);
     React.useImperativeHandle(ref, () => groupRef.current as HTMLDivElement);
 
@@ -93,7 +96,7 @@ const Resizable = React.forwardRef<HTMLDivElement, ResizableProps>(
         <div
           ref={groupRef}
           role="group"
-          className={`mondrian-resizable mondrian-resizable-${direction}`}
+          className={`mondrian-resizable ${theme} mondrian-resizable-${direction}`}
           {...props}
         >
           {items.map((child, i) => {

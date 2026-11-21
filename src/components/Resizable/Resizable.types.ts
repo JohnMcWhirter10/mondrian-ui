@@ -1,4 +1,7 @@
 import * as React from 'react';
+import { ComponentTheme } from '../../themes';
+
+export type ResizableTheme = ComponentTheme;
 
 export type ResizableDirection = 'horizontal' | 'vertical';
 
@@ -11,6 +14,11 @@ export type ResizableProps = Omit<
    * @default "horizontal"
    */
   direction?: ResizableDirection;
+  /**
+   * Plane colour of the grip. Dragging is always red.
+   * @default "blue"
+   */
+  theme?: ResizableTheme;
   /** Called with every panel size (percent) whenever a splitter moves. */
   onLayout?: (sizes: number[]) => void;
 };

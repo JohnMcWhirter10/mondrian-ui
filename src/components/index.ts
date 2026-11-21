@@ -549,4 +549,5 @@ export type {
   ResizablePanelProps,
   ResizableHandleProps,
   ResizableDirection,
+  ResizableTheme,
 } from './Resizable/Resizable.types';

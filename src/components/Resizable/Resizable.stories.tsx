@@ -7,6 +7,11 @@ const meta: Meta<typeof Resizable> = {
   parameters: { layout: 'padded' },
   tags: ['autodocs'],
   argTypes: {
+    theme: {
+      control: 'select',
+      options: ['blue', 'red', 'yellow', 'green', 'neutral'],
+      description: 'Plane colour of the grip. Dragging is always red.',
+    },
     direction: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
   },
   decorators: [
@@ -69,6 +74,22 @@ export const Nested: Story = {
         </Resizable>
       </ResizablePanel>
     </Resizable>
+  ),
+};
+
+export const Themes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 16 }}>
+      {(['blue', 'red', 'yellow', 'green', 'neutral'] as const).map((theme) => (
+        <div key={theme} style={{ height: 120 }}>
+          <Resizable theme={theme} aria-label={theme}>
+            <ResizablePanel defaultSize={40}>{theme}</ResizablePanel>
+            <ResizableHandle aria-label={`Resize ${theme}`} />
+            <ResizablePanel defaultSize={60}>Panel</ResizablePanel>
+          </Resizable>
+        </div>
+      ))}
+    </div>
   ),
 };
 

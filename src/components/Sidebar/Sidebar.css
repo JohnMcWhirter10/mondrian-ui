@@ -116,7 +116,7 @@
 }
 
 .mondrian-sidebar-item:hover:not(:disabled) {
-  box-shadow: -4px 4px 0 var(--mondrian-shadow);
+  box-shadow: 4px 4px 0 var(--mondrian-shadow);
 }
 
 .mondrian-sidebar-item:focus-visible,
@@ -223,7 +223,7 @@
 }
 
 .mondrian-sidebar-toggle:hover:not(:disabled) {
-  box-shadow: -4px 4px 0 var(--mondrian-shadow);
+  box-shadow: 4px 4px 0 var(--mondrian-shadow);
 }
 
 /* Glyph matches Collapsible: minus while open, plus while collapsed. */

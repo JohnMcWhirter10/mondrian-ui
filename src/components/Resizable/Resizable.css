@@ -8,6 +8,8 @@
  */
 
 .mondrian-resizable {
+  --plane: var(--mondrian-blue);
+  --on-plane: var(--mondrian-white);
   display: flex;
   box-sizing: border-box;
   width: 100%;
@@ -17,6 +19,27 @@
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
   font-family: var(--mondrian-font-family);
+}
+
+.mondrian-resizable.blue {
+  --plane: var(--mondrian-blue);
+  --on-plane: var(--mondrian-white);
+}
+.mondrian-resizable.red {
+  --plane: var(--mondrian-red);
+  --on-plane: var(--mondrian-white);
+}
+.mondrian-resizable.yellow {
+  --plane: var(--mondrian-yellow);
+  --on-plane: var(--mondrian-black);
+}
+.mondrian-resizable.green {
+  --plane: var(--mondrian-success);
+  --on-plane: var(--mondrian-white);
+}
+.mondrian-resizable.neutral {
+  --plane: var(--mondrian-text);
+  --on-plane: var(--mondrian-background);
 }
 
 .mondrian-resizable-horizontal {
@@ -38,7 +61,6 @@
 }
 
 .mondrian-resizable-handle {
-  --handle: var(--mondrian-yellow);
   --line: var(--mondrian-border);
   position: relative;
   flex: 0 0 var(--mondrian-grid-width-heavy);
@@ -75,13 +97,12 @@
 }
 
 /*
- * Grip: a yellow cell pinned to the middle of the line, always visible, so
+ * Grip: a plane-coloured cell (blue by default) pinned to the middle of the line, always visible, so
  * it reads as something to take hold of. Two black bars inside run along
- * the line. Hover and focus lift it with the black offset shadow; while
- * dragging the cell turns red and the bars turn white.
+ * the line. Hover and focus lift it with the black offset shadow (down and
+ * right, like Button); while dragging it presses in and turns red.
  */
 .mondrian-resizable-grip {
-  --grip-bar: var(--mondrian-black);
   position: absolute;
   top: 50%;
   left: 50%;
@@ -92,7 +113,8 @@
   box-sizing: border-box;
   transform: translate(-50%, -50%);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  background-color: var(--handle);
+  background-color: var(--plane);
+  color: var(--on-plane);
   pointer-events: none;
 }
 
@@ -115,7 +137,7 @@
 .mondrian-resizable-grip::before,
 .mondrian-resizable-grip::after {
   content: '';
-  background-color: var(--grip-bar);
+  background-color: currentColor;
 }
 
 .mondrian-resizable-horizontal .mondrian-resizable-grip::before,
@@ -132,7 +154,7 @@
 
 .mondrian-resizable-handle:hover .mondrian-resizable-grip,
 .mondrian-resizable-handle:focus-visible .mondrian-resizable-grip {
-  box-shadow: -4px 4px 0 var(--mondrian-shadow);
+  box-shadow: 4px 4px 0 var(--mondrian-shadow);
 }
 
 .mondrian-resizable-handle:focus-visible {
@@ -140,12 +162,12 @@
   outline-offset: var(--mondrian-focus-offset);
 }
 
-.mondrian-resizable-handle[data-dragging] {
-  --grip-bar: var(--mondrian-white);
-}
-
+/* Dragging: the grip presses into its hover shadow, like Button, and turns red. */
 .mondrian-resizable-handle[data-dragging] .mondrian-resizable-grip {
   background-color: var(--mondrian-red);
+  color: var(--mondrian-white);
+  transform: translate(calc(-50% + 4px), calc(-50% + 4px));
+  box-shadow: 0 0 0 var(--mondrian-shadow);
 }
 
 @media (forced-colors: active) {
