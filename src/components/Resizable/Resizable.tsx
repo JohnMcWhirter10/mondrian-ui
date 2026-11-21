@@ -211,7 +211,9 @@ const ResizableHandle = React.forwardRef<HTMLDivElement, ResizableHandleProps>(
         onPointerCancel={endDrag}
         onKeyDown={handleKeyDown}
         {...props}
-      />
+      >
+        <span className="mondrian-resizable-grip" aria-hidden="true" />
+      </div>
     );
   }
 );

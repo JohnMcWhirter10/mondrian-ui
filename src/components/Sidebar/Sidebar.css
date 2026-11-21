@@ -15,6 +15,8 @@
   box-sizing: border-box;
   width: 280px;
   min-height: 100%;
+  overflow-x: hidden;
+  flex: 0 0 auto;
   border-right: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
   border-radius: 0;
   background-color: var(--mondrian-background);
@@ -107,6 +109,7 @@
   font: inherit;
   text-align: left;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -175,6 +178,7 @@
   font: inherit;
   font-weight: bold;
   cursor: pointer;
+  flex: 0 0 auto;
 }
 
 .mondrian-sidebar-toggle:hover:not(:disabled) {
@@ -186,16 +190,32 @@
   cursor: not-allowed;
 }
 
-/* Glyph: left chevron when expanded, right when collapsed. */
-.mondrian-sidebar-toggle-glyph::before {
-  content: '\2039';
+/* Glyph matches Collapsible: minus while open, plus while collapsed. */
+.mondrian-sidebar-toggle-glyph {
+  font-weight: bold;
   font-size: 1.5em;
   line-height: 1;
 }
 
+.mondrian-sidebar-toggle-glyph::before {
+  content: '\2212';
+}
+
 .mondrian-sidebar-toggle[data-state='closed']
   .mondrian-sidebar-toggle-glyph::before {
-  content: '\203A';
+  content: '+';
+}
+
+.mondrian-sidebar-toggle:active:not(:disabled) {
+  background-color: var(--mondrian-text);
+  color: var(--mondrian-background);
+}
+
+/* Stepped reveal, same timing as Collapsible and Drawer. */
+@media (prefers-reduced-motion: no-preference) {
+  .mondrian-sidebar {
+    transition: width var(--mondrian-motion-reveal);
+  }
 }
 
 @media (forced-colors: active) {
@@ -211,4 +231,12 @@
     background-color: Highlight;
     color: HighlightText;
   }
+}
+
+/* Collapsed strip keeps only the toggle in the header; text would clip. */
+.mondrian-sidebar-collapsed
+  .mondrian-sidebar-header
+  > :not(.mondrian-sidebar-toggle),
+.mondrian-sidebar-collapsed .mondrian-sidebar-footer {
+  display: none;
 }

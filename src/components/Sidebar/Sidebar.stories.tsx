@@ -31,7 +31,7 @@ const meta: Meta<typeof Sidebar> = {
   },
   decorators: [
     (Story) => (
-      <div style={{ height: 480, display: 'flex' }}>
+      <div style={{ height: 560, display: 'flex' }}>
         <Story />
       </div>
     ),
@@ -49,18 +49,18 @@ const Template = (args: React.ComponentProps<typeof Sidebar>) => (
     </SidebarHeader>
     <SidebarContent>
       <SidebarGroup label="Workspace">
-        <SidebarItem icon={<Glyph d="M2 10h16M10 2v16" />} active>
+        <SidebarItem icon={<Glyph d="M3 3h14v14H3z" />} active>
           Overview
         </SidebarItem>
         <SidebarItem icon={<Glyph d="M2 4h16M2 10h16M2 16h16" />}>
           Projects
         </SidebarItem>
-        <SidebarItem icon={<Glyph d="M4 4l12 12M16 4L4 16" />} disabled>
+        <SidebarItem icon={<Glyph d="M3 3h6v14H3zM11 3h6v6h-6z" />} disabled>
           Archive
         </SidebarItem>
       </SidebarGroup>
       <SidebarGroup label="Account">
-        <SidebarItem icon={<Glyph d="M2 18L10 2l8 16z" />}>
+        <SidebarItem icon={<Glyph d="M3 10h14M3 3h14v14H3z" />}>
           Settings
         </SidebarItem>
       </SidebarGroup>

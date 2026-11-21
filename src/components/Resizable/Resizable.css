@@ -38,10 +38,11 @@
 }
 
 .mondrian-resizable-handle {
-  --handle: var(--mondrian-border);
+  --handle: var(--mondrian-yellow);
+  --line: var(--mondrian-border);
   position: relative;
   flex: 0 0 var(--mondrian-grid-width-heavy);
-  background-color: var(--handle);
+  background-color: var(--line);
   touch-action: none;
   outline: none;
 }
@@ -54,7 +55,7 @@
   cursor: row-resize;
 }
 
-/* Wide invisible hit area so the thin line is easy to grab (44px). */
+/* Wide invisible hit area so the line is easy to grab (44px). */
 .mondrian-resizable-handle::before {
   content: '';
   position: absolute;
@@ -73,28 +74,64 @@
   height: 44px;
 }
 
-/* Square grip, shown on hover, focus and drag. */
-.mondrian-resizable-handle::after {
-  content: '';
+/*
+ * Grip: a yellow cell pinned to the middle of the line, always visible, so
+ * it reads as something to take hold of. Two black bars inside run along
+ * the line. Hover and focus lift it with the black offset shadow; while
+ * dragging the cell turns red and the bars turn white.
+ */
+.mondrian-resizable-grip {
+  --grip-bar: var(--mondrian-black);
   position: absolute;
   top: 50%;
   left: 50%;
-  display: none;
-  width: 16px;
-  height: 16px;
-  transform: translate(-50%, -50%);
-  background-color: var(--handle);
-  border: var(--mondrian-grid-width) solid var(--mondrian-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
+  background-color: var(--handle);
+  pointer-events: none;
 }
 
-.mondrian-resizable-handle:hover::after,
-.mondrian-resizable-handle:focus-visible::after,
-.mondrian-resizable-handle[data-dragging]::after {
-  display: block;
+.mondrian-resizable-horizontal
+  > .mondrian-resizable-handle
+  .mondrian-resizable-grip {
+  flex-direction: row;
+  width: 20px;
+  height: 56px;
 }
 
-.mondrian-resizable-handle:hover {
+.mondrian-resizable-vertical
+  > .mondrian-resizable-handle
+  .mondrian-resizable-grip {
+  flex-direction: column;
+  width: 56px;
+  height: 20px;
+}
+
+.mondrian-resizable-grip::before,
+.mondrian-resizable-grip::after {
+  content: '';
+  background-color: var(--grip-bar);
+}
+
+.mondrian-resizable-horizontal .mondrian-resizable-grip::before,
+.mondrian-resizable-horizontal .mondrian-resizable-grip::after {
+  width: 2px;
+  height: 28px;
+}
+
+.mondrian-resizable-vertical .mondrian-resizable-grip::before,
+.mondrian-resizable-vertical .mondrian-resizable-grip::after {
+  width: 28px;
+  height: 2px;
+}
+
+.mondrian-resizable-handle:hover .mondrian-resizable-grip,
+.mondrian-resizable-handle:focus-visible .mondrian-resizable-grip {
   box-shadow: -4px 4px 0 var(--mondrian-shadow);
 }
 
@@ -104,7 +141,11 @@
 }
 
 .mondrian-resizable-handle[data-dragging] {
-  --handle: var(--mondrian-red);
+  --grip-bar: var(--mondrian-white);
+}
+
+.mondrian-resizable-handle[data-dragging] .mondrian-resizable-grip {
+  background-color: var(--mondrian-red);
 }
 
 @media (forced-colors: active) {
@@ -117,7 +158,15 @@
   .mondrian-resizable {
     background-color: Canvas;
   }
-  .mondrian-resizable-handle[data-dragging] {
+  .mondrian-resizable-grip {
+    background-color: Canvas;
+    border-color: CanvasText;
+  }
+  .mondrian-resizable-grip::before,
+  .mondrian-resizable-grip::after {
+    background-color: CanvasText;
+  }
+  .mondrian-resizable-handle[data-dragging] .mondrian-resizable-grip {
     background-color: Highlight;
   }
 }
