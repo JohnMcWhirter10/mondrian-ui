@@ -65,6 +65,19 @@
   --on-active: var(--mondrian-background);
 }
 
+/*
+ * A group nested in a panel shares the panel's frame instead of doubling it:
+ * no border of its own and no panel padding around it, so its splitters run
+ * edge to edge and meet the outer lines.
+ */
+.mondrian-resizable-panel:has(> .mondrian-resizable:only-child) {
+  padding: 0;
+}
+
+.mondrian-resizable-panel > .mondrian-resizable:only-child {
+  border: 0;
+}
+
 .mondrian-resizable-horizontal {
   flex-direction: row;
 }
@@ -75,7 +88,9 @@
 
 .mondrian-resizable-panel {
   flex-grow: 0;
-  flex-shrink: 0;
+  /* Percent sizes add up to 100% before the splitters take their width, so
+     panels must give that width back or the group overflows its frame. */
+  flex-shrink: 1;
   min-width: 0;
   min-height: 0;
   overflow: auto;

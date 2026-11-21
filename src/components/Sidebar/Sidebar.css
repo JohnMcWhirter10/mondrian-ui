@@ -3,15 +3,22 @@
  *
  * A rectangular column with a heavy black rule on the edge facing the page.
  * Active item: plane fill plus a heavy bar on the leading edge (non-colour
- * cue) and aria-current. Collapsed state narrows to an icon strip; labels
- * are visually hidden, not removed. No motion for state.
+ * cue) and aria-current. Collapsed state narrows to an icon strip.
+ *
+ * The row layout never changes between expanded and collapsed. Every icon
+ * sits in a fixed gutter as wide as the strip, and everything else starts to
+ * the right of it, so collapsing only moves the clipping edge. That keeps the
+ * stepped width animation from showing a half-switched layout. Labels are
+ * clipped, not removed, so screen readers still read them.
  */
 
 .mondrian-sidebar {
   --plane: var(--mondrian-blue);
   --on-plane: var(--mondrian-white);
+  --rail: 56px;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
   box-sizing: border-box;
   width: 280px;
   min-height: 100%;
@@ -46,7 +53,7 @@
 }
 
 .mondrian-sidebar-collapsed {
-  width: 56px;
+  width: var(--rail);
 }
 
 .mondrian-sidebar-header,
@@ -54,8 +61,38 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--mondrian-spacing-small);
-  padding: var(--mondrian-spacing-medium);
+  box-sizing: border-box;
+  min-height: 44px;
+}
+
+/* Toggle sits in the strip's gutter: 4px + 8px margin puts it at 12px. */
+.mondrian-sidebar-header {
+  padding: var(--mondrian-spacing-small) 12px var(--mondrian-spacing-small) 4px;
+}
+
+.mondrian-sidebar-header > :not(.mondrian-sidebar-toggle) {
+  flex: 1 1 0;
+  text-indent: var(--mondrian-spacing-small);
+}
+
+.mondrian-sidebar-collapsed
+  .mondrian-sidebar-header
+  > :not(.mondrian-sidebar-toggle) {
+  /* Pushed past the strip's edge so no stub of the title shows. */
+  text-indent: var(--rail);
+}
+
+.mondrian-sidebar-header .mondrian-sidebar-toggle {
+  margin-left: var(--mondrian-spacing-small);
+}
+
+/* Footer is for text. It starts right of the gutter, in line with labels. */
+.mondrian-sidebar-footer {
+  padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-medium)
+    var(--mondrian-spacing-medium) var(--rail);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .mondrian-sidebar-header {
@@ -65,13 +102,6 @@
 .mondrian-sidebar-footer {
   margin-top: auto;
   border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
-}
-
-.mondrian-sidebar-collapsed .mondrian-sidebar-header,
-.mondrian-sidebar-collapsed .mondrian-sidebar-footer {
-  flex-direction: column;
-  padding: var(--mondrian-spacing-small) 0;
-  align-items: center;
 }
 
 .mondrian-sidebar-content {
@@ -87,7 +117,8 @@
 }
 
 .mondrian-sidebar-group-label {
-  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium);
+  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium)
+    var(--mondrian-spacing-small) var(--rail);
   font-size: var(--mondrian-font-size-small);
   font-weight: bold;
   text-transform: uppercase;
@@ -97,11 +128,12 @@
 .mondrian-sidebar-item {
   display: flex;
   align-items: center;
-  gap: var(--mondrian-spacing-small);
   box-sizing: border-box;
   width: 100%;
   min-height: 44px;
-  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium);
+  /* No left padding: the icon gutter does the work. */
+  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium)
+    var(--mondrian-spacing-small) 0;
   border: 0;
   border-left: var(--mondrian-grid-width-heavy) solid transparent;
   border-radius: 0;
@@ -169,27 +201,8 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 1.5em;
-}
-
-.mondrian-sidebar-collapsed .mondrian-sidebar-item {
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-/* Collapsed: hide visually, keep in the accessibility tree. */
-.mondrian-sidebar-collapsed .mondrian-sidebar-item-label,
-.mondrian-sidebar-collapsed .mondrian-sidebar-group-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  /* Gutter: as wide as the strip, minus the leading-edge bar. */
+  width: calc(var(--rail) - var(--mondrian-grid-width-heavy));
 }
 
 .mondrian-sidebar-toggle {
@@ -263,18 +276,31 @@
   position: relative;
 }
 
+/* Solid square at the right edge, outside the label's way. */
+.mondrian-sidebar-item[data-parent] {
+  position: relative;
+}
+
 .mondrian-sidebar-item[data-parent]::after {
   content: '';
-  flex: 0 0 auto;
+  position: absolute;
+  top: 50%;
+  right: 8px;
   width: 6px;
   height: 6px;
+  transform: translateY(-50%);
   background-color: currentColor;
 }
 
 .mondrian-sidebar-collapsed .mondrian-sidebar-item[data-parent]::after {
-  position: absolute;
+  top: auto;
   right: 6px;
   bottom: 6px;
+  transform: none;
+}
+
+.mondrian-sidebar-item[data-parent] .mondrian-sidebar-item-label {
+  padding-right: var(--mondrian-spacing-medium);
 }
 
 .mondrian-sidebar-item[aria-expanded='true'] {
@@ -319,25 +345,9 @@
   }
 }
 
-/*
- * The panel lives inside the sidebar, so the collapsed-strip rules reach it.
- * It always shows full rows: undo them here.
- */
-.mondrian-sidebar-collapsed .mondrian-sidebar-sub-panel .mondrian-sidebar-item {
-  justify-content: flex-start;
+/* Panel rows have no icon gutter: give them ordinary padding. */
+.mondrian-sidebar-sub-panel .mondrian-sidebar-item {
   padding-left: var(--mondrian-spacing-medium);
-  padding-right: var(--mondrian-spacing-medium);
-}
-
-.mondrian-sidebar-collapsed
-  .mondrian-sidebar-sub-panel
-  .mondrian-sidebar-item-label {
-  position: static;
-  width: auto;
-  height: auto;
-  margin: 0;
-  overflow: hidden;
-  clip: auto;
 }
 
 @media (forced-colors: active) {
@@ -353,12 +363,4 @@
     background-color: Highlight;
     color: HighlightText;
   }
-}
-
-/* Collapsed strip keeps only the toggle in the header; text would clip. */
-.mondrian-sidebar-collapsed
-  .mondrian-sidebar-header
-  > :not(.mondrian-sidebar-toggle),
-.mondrian-sidebar-collapsed .mondrian-sidebar-footer {
-  display: none;
 }

@@ -44,6 +44,9 @@ const initialSizes = (panels: React.ReactElement<ResizablePanelProps>[]) => {
  * boundary and trades size between its two neighbours, so the total stays
  * 100. Hand-rolled: a pointer handler plus keys is smaller than the
  * `react-resizable-panels` wrapper would be.
+ *
+ * Trap: panels and handles must be DIRECT children. The group finds them by
+ * type, so a panel wrapped in your own component or a fragment is not seen.
  */
 const Resizable = React.forwardRef<HTMLDivElement, ResizableProps>(
   (
@@ -126,11 +129,10 @@ const Resizable = React.forwardRef<HTMLDivElement, ResizableProps>(
 Resizable.displayName = 'Resizable';
 
 const ResizablePanel = React.forwardRef<HTMLDivElement, ResizablePanelProps>(
-  // defaultSize, minSize and maxSize are read by the group from props.
+  // The group reads defaultSize, minSize and maxSize from the element's
+  // props; they must not reach the DOM.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   ({ defaultSize, minSize, maxSize, ...props }, ref) => {
-    void defaultSize;
-    void minSize;
-    void maxSize;
     const group = React.useContext(GroupCtx);
     const index = React.useContext(IndexCtx);
     const size = group?.sizes[index] ?? 100;

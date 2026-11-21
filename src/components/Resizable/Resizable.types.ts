@@ -5,6 +5,9 @@ export type ResizableTheme = ComponentTheme;
 
 export type ResizableDirection = 'horizontal' | 'vertical';
 
+/**
+ * Panels and handles must be direct children of `Resizable`.
+ */
 export type ResizableProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   'className'

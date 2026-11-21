@@ -207,6 +207,38 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
       if (rect) setPos({ top: rect.top, left: rect.right });
       setOpen(true);
     };
+
+    // Make room: once the panel is measured, keep it inside the viewport.
+    // Slide up if it would run off the bottom; open to the left if it would
+    // run off the right.
+    React.useLayoutEffect(() => {
+      const panel = panelRef.current;
+      const row = rowRef.current;
+      if (!open || !panel || !row) return;
+      const edge = 8;
+      const box = panel.getBoundingClientRect();
+      const rowBox = row.getBoundingClientRect();
+      let { top, left } = { top: rowBox.top, left: rowBox.right };
+      if (top + box.height > window.innerHeight - edge) {
+        top = Math.max(edge, window.innerHeight - edge - box.height);
+      }
+      if (left + box.width > window.innerWidth - edge) {
+        left = Math.max(edge, rowBox.left - box.width);
+      }
+      setPos((p) => (p.top === top && p.left === left ? p : { top, left }));
+    }, [open]);
+
+    // A fixed panel would be left behind by scrolling or resizing.
+    React.useEffect(() => {
+      if (!open) return;
+      const close = () => setOpen(false);
+      window.addEventListener('scroll', close, true);
+      window.addEventListener('resize', close);
+      return () => {
+        window.removeEventListener('scroll', close, true);
+        window.removeEventListener('resize', close);
+      };
+    }, [open]);
     const hide = () => {
       clearTimeout(timer.current);
       setOpen(false);

@@ -208,22 +208,43 @@ describe('Sidebar', () => {
       expect(screen.getByText('Beta')).toBeInTheDocument();
     });
 
-    it('keeps fan-out rows full when the sidebar is collapsed', () => {
+    it('keeps rows in one layout so the width animation stays whole', () => {
+      const css = fs.readFileSync(path.join(__dirname, 'Sidebar.css'), 'utf8');
+      // The collapsed class may only change the width, never row layout.
+      const collapsedRules = [
+        ...css.matchAll(/\.mondrian-sidebar-collapsed[^{]*\{([^}]*)\}/g),
+      ].map((m) => m[1]);
+      expect(collapsedRules.length).toBeGreaterThan(0);
+      collapsedRules.forEach((body) => {
+        expect(body).not.toMatch(
+          /justify-content|flex-direction|display:\s*none|clip/
+        );
+      });
+    });
+
+    it('closes when the page scrolls', () => {
+      renderSub();
+      fireEvent.click(screen.getByRole('button', { name: 'Projects' }));
+      expect(screen.getByText('Alpha')).toBeInTheDocument();
+      act(() => {
+        window.dispatchEvent(new Event('scroll'));
+      });
+      expect(screen.queryByText('Alpha')).toBeNull();
+    });
+
+    it('supports a fan-out inside a fan-out', () => {
       render(
-        <Sidebar aria-label="Main" width="icon">
+        <Sidebar aria-label="Main">
           <SidebarSub label="Projects">
-            <SidebarItem>Alpha</SidebarItem>
+            <SidebarSub label="Archive">
+              <SidebarItem>Old</SidebarItem>
+            </SidebarSub>
           </SidebarSub>
         </Sidebar>
       );
       fireEvent.click(screen.getByRole('button', { name: 'Projects' }));
-      const panel = screen.getByRole('group', { name: 'Projects' });
-      expect(panel.closest('.mondrian-sidebar-collapsed')).not.toBeNull();
-      // CSS cannot run in jsdom; the rule that restores labels must exist.
-      const css = fs.readFileSync(path.join(__dirname, 'Sidebar.css'), 'utf8');
-      expect(css).toMatch(
-        /\.mondrian-sidebar-collapsed\s+\.mondrian-sidebar-sub-panel\s+\.mondrian-sidebar-item-label/
-      );
+      fireEvent.click(screen.getByRole('button', { name: 'Archive' }));
+      expect(screen.getByText('Old')).toBeInTheDocument();
     });
 
     it('does not open when disabled', () => {
