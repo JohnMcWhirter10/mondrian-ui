@@ -196,7 +196,7 @@ describe('Resizable', () => {
     classFor: (theme) => theme,
   });
 
-  it('presses red by default and accepts a pressedTheme', () => {
+  it('is red when active by default and accepts a activeTheme', () => {
     const { rerender } = render(
       <Resizable>
         <ResizablePanel>A</ResizablePanel>
@@ -204,13 +204,13 @@ describe('Resizable', () => {
     );
     const group = () =>
       document.querySelector('.mondrian-resizable') as HTMLElement;
-    expect(group()).toHaveClass('mondrian-resizable-pressed-red');
+    expect(group()).toHaveClass('mondrian-resizable-active-red');
     rerender(
-      <Resizable pressedTheme="yellow">
+      <Resizable activeTheme="yellow">
         <ResizablePanel>A</ResizablePanel>
       </Resizable>
     );
-    expect(group()).toHaveClass('mondrian-resizable-pressed-yellow');
-    expect(group()).not.toHaveClass('mondrian-resizable-pressed-red');
+    expect(group()).toHaveClass('mondrian-resizable-active-yellow');
+    expect(group()).not.toHaveClass('mondrian-resizable-active-red');
   });
 });

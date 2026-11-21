@@ -10,8 +10,8 @@
 .mondrian-resizable {
   --plane: var(--mondrian-blue);
   --on-plane: var(--mondrian-white);
-  --pressed: var(--mondrian-red);
-  --on-pressed: var(--mondrian-white);
+  --active: var(--mondrian-red);
+  --on-active: var(--mondrian-white);
   display: flex;
   box-sizing: border-box;
   width: 100%;
@@ -44,25 +44,25 @@
   --on-plane: var(--mondrian-background);
 }
 
-.mondrian-resizable-pressed-blue {
-  --pressed: var(--mondrian-blue);
-  --on-pressed: var(--mondrian-white);
+.mondrian-resizable-active-blue {
+  --active: var(--mondrian-blue);
+  --on-active: var(--mondrian-white);
 }
-.mondrian-resizable-pressed-red {
-  --pressed: var(--mondrian-red);
-  --on-pressed: var(--mondrian-white);
+.mondrian-resizable-active-red {
+  --active: var(--mondrian-red);
+  --on-active: var(--mondrian-white);
 }
-.mondrian-resizable-pressed-yellow {
-  --pressed: var(--mondrian-yellow);
-  --on-pressed: var(--mondrian-black);
+.mondrian-resizable-active-yellow {
+  --active: var(--mondrian-yellow);
+  --on-active: var(--mondrian-black);
 }
-.mondrian-resizable-pressed-green {
-  --pressed: var(--mondrian-success);
-  --on-pressed: var(--mondrian-white);
+.mondrian-resizable-active-green {
+  --active: var(--mondrian-success);
+  --on-active: var(--mondrian-white);
 }
-.mondrian-resizable-pressed-neutral {
-  --pressed: var(--mondrian-text);
-  --on-pressed: var(--mondrian-background);
+.mondrian-resizable-active-neutral {
+  --active: var(--mondrian-text);
+  --on-active: var(--mondrian-background);
 }
 
 .mondrian-resizable-horizontal {
@@ -123,7 +123,7 @@
  * Grip: a plane-coloured cell (blue by default) pinned to the middle of the line, always visible, so
  * it reads as something to take hold of. Two black bars inside run along
  * the line. Hover and focus lift it with the black offset shadow (down and
- * right, like Button); while dragging it presses in and takes the pressed colour (red by default).
+ * right, like Button); while dragging it presses in and takes the active colour (red by default).
  */
 .mondrian-resizable-grip {
   position: absolute;
@@ -185,10 +185,10 @@
   outline-offset: var(--mondrian-focus-offset);
 }
 
-/* Dragging: the grip presses into its hover shadow, like Button, and takes the pressed colour (red by default). */
+/* Dragging: the grip presses into its hover shadow, like Button, and takes the active colour (red by default). */
 .mondrian-resizable-handle[data-dragging] .mondrian-resizable-grip {
-  background-color: var(--pressed);
-  color: var(--on-pressed);
+  background-color: var(--active);
+  color: var(--on-active);
   transform: translate(calc(-50% + 4px), calc(-50% + 4px));
   box-shadow: 0 0 0 var(--mondrian-shadow);
 }

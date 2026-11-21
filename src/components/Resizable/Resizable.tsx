@@ -50,7 +50,7 @@ const Resizable = React.forwardRef<HTMLDivElement, ResizableProps>(
     {
       direction = 'horizontal',
       theme = 'blue',
-      pressedTheme = 'red',
+      activeTheme = 'red',
       onLayout,
       children,
       ...props
@@ -103,7 +103,7 @@ const Resizable = React.forwardRef<HTMLDivElement, ResizableProps>(
         <div
           ref={groupRef}
           role="group"
-          className={`mondrian-resizable ${theme} mondrian-resizable-pressed-${pressedTheme} mondrian-resizable-${direction}`}
+          className={`mondrian-resizable ${theme} mondrian-resizable-active-${activeTheme} mondrian-resizable-${direction}`}
           {...props}
         >
           {items.map((child, i) => {
