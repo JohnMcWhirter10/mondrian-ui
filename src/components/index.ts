@@ -521,3 +521,21 @@ export type {
   ColorPickerProps,
   ColorPickerColor,
 } from './ColorPicker/ColorPicker.types';
+
+export {
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarItem,
+  SidebarToggle,
+} from './Sidebar';
+export type {
+  SidebarProps,
+  SidebarTheme,
+  SidebarSectionProps,
+  SidebarGroupProps,
+  SidebarItemProps,
+  SidebarToggleProps,
+} from './Sidebar/Sidebar.types';
