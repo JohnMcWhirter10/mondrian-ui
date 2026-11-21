@@ -203,8 +203,10 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
     const show = () => {
       clearTimeout(timer.current);
       if (disabled) return;
-      const rect = rowRef.current?.getBoundingClientRect();
-      if (rect) setPos({ top: rect.top, left: rect.right });
+      const row = rowRef.current?.getBoundingClientRect();
+      // Start at the sidebar's outer edge, past its heavy rule.
+      const edge = rowRef.current?.closest('aside')?.getBoundingClientRect();
+      if (row) setPos({ top: row.top, left: (edge ?? row).right });
       setOpen(true);
     };
 
@@ -218,12 +220,13 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
       const edge = 8;
       const box = panel.getBoundingClientRect();
       const rowBox = row.getBoundingClientRect();
-      let { top, left } = { top: rowBox.top, left: rowBox.right };
+      const sideBox = (row.closest('aside') ?? row).getBoundingClientRect();
+      let { top, left } = { top: rowBox.top, left: sideBox.right };
       if (top + box.height > window.innerHeight - edge) {
         top = Math.max(edge, window.innerHeight - edge - box.height);
       }
       if (left + box.width > window.innerWidth - edge) {
-        left = Math.max(edge, rowBox.left - box.width);
+        left = Math.max(edge, sideBox.left - box.width);
       }
       setPos((p) => (p.top === top && p.left === left ? p : { top, left }));
     }, [open]);

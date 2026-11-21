@@ -211,8 +211,9 @@ describe('Sidebar', () => {
     it('keeps rows in one layout so the width animation stays whole', () => {
       const css = fs.readFileSync(path.join(__dirname, 'Sidebar.css'), 'utf8');
       // The collapsed class may only change the width, never row layout.
+      const code = css.replace(/\/\*[\s\S]*?\*\//g, '');
       const collapsedRules = [
-        ...css.matchAll(/\.mondrian-sidebar-collapsed[^{]*\{([^}]*)\}/g),
+        ...code.matchAll(/\.mondrian-sidebar-collapsed[^{]*\{([^}]*)\}/g),
       ].map((m) => m[1]);
       expect(collapsedRules.length).toBeGreaterThan(0);
       collapsedRules.forEach((body) => {
