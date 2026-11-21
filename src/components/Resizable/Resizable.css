@@ -98,6 +98,39 @@
   padding: var(--mondrian-spacing-medium);
 }
 
+/* The grip sticks out past the line; keep panel content clear of it. */
+.mondrian-resizable-horizontal
+  > .mondrian-resizable-handle
+  + .mondrian-resizable-panel:not(:has(> .mondrian-resizable:only-child)) {
+  padding-left: calc(var(--mondrian-spacing-medium) + 8px);
+}
+
+.mondrian-resizable-vertical
+  > .mondrian-resizable-handle
+  + .mondrian-resizable-panel:not(:has(> .mondrian-resizable:only-child)) {
+  padding-top: calc(var(--mondrian-spacing-medium) + 8px);
+}
+
+/*
+ * A nested group sits flush against the outer splitter, so its panels need
+ * the same clearance from the grip that a direct panel gets above.
+ */
+.mondrian-resizable-horizontal
+  > .mondrian-resizable-handle
+  + .mondrian-resizable-panel
+  > .mondrian-resizable:only-child
+  > .mondrian-resizable-panel {
+  padding-left: calc(var(--mondrian-spacing-medium) + 8px);
+}
+
+.mondrian-resizable-vertical
+  > .mondrian-resizable-handle
+  + .mondrian-resizable-panel
+  > .mondrian-resizable:only-child
+  > .mondrian-resizable-panel {
+  padding-top: calc(var(--mondrian-spacing-medium) + 8px);
+}
+
 .mondrian-resizable-handle {
   --line: var(--mondrian-border);
   position: relative;
@@ -142,6 +175,8 @@
  */
 .mondrian-resizable-grip {
   position: absolute;
+  /* Above a nested group's splitter line, which paints later in the DOM. */
+  z-index: 1;
   top: 50%;
   left: 50%;
   display: flex;
