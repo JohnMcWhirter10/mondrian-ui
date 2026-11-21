@@ -287,7 +287,7 @@
   z-index: 50;
   box-sizing: border-box;
   min-width: 180px;
-  max-width: calc(100vw - 2rem);
+  max-width: min(280px, calc(100vw - 2rem));
   padding: var(--mondrian-spacing-small) 0 var(--mondrian-spacing-medium);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-top-width: var(--mondrian-grid-width-heavy);
@@ -317,6 +317,27 @@
   to {
     clip-path: inset(0 0 0 0);
   }
+}
+
+/*
+ * The panel lives inside the sidebar, so the collapsed-strip rules reach it.
+ * It always shows full rows: undo them here.
+ */
+.mondrian-sidebar-collapsed .mondrian-sidebar-sub-panel .mondrian-sidebar-item {
+  justify-content: flex-start;
+  padding-left: var(--mondrian-spacing-medium);
+  padding-right: var(--mondrian-spacing-medium);
+}
+
+.mondrian-sidebar-collapsed
+  .mondrian-sidebar-sub-panel
+  .mondrian-sidebar-item-label {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: hidden;
+  clip: auto;
 }
 
 @media (forced-colors: active) {

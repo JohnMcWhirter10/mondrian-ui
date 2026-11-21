@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import {
   PLANE_THEMES_WITH_GREEN,
@@ -204,6 +206,24 @@ describe('Sidebar', () => {
       renderSub();
       fireEvent.click(screen.getByRole('button', { name: 'Projects' }));
       expect(screen.getByText('Beta')).toBeInTheDocument();
+    });
+
+    it('keeps fan-out rows full when the sidebar is collapsed', () => {
+      render(
+        <Sidebar aria-label="Main" width="icon">
+          <SidebarSub label="Projects">
+            <SidebarItem>Alpha</SidebarItem>
+          </SidebarSub>
+        </Sidebar>
+      );
+      fireEvent.click(screen.getByRole('button', { name: 'Projects' }));
+      const panel = screen.getByRole('group', { name: 'Projects' });
+      expect(panel.closest('.mondrian-sidebar-collapsed')).not.toBeNull();
+      // CSS cannot run in jsdom; the rule that restores labels must exist.
+      const css = fs.readFileSync(path.join(__dirname, 'Sidebar.css'), 'utf8');
+      expect(css).toMatch(
+        /\.mondrian-sidebar-collapsed\s+\.mondrian-sidebar-sub-panel\s+\.mondrian-sidebar-item-label/
+      );
     });
 
     it('does not open when disabled', () => {
