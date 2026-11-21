@@ -195,4 +195,22 @@ describe('Resizable', () => {
     ),
     classFor: (theme) => theme,
   });
+
+  it('presses red by default and accepts a pressedTheme', () => {
+    const { rerender } = render(
+      <Resizable>
+        <ResizablePanel>A</ResizablePanel>
+      </Resizable>
+    );
+    const group = () =>
+      document.querySelector('.mondrian-resizable') as HTMLElement;
+    expect(group()).toHaveClass('mondrian-resizable-pressed-red');
+    rerender(
+      <Resizable pressedTheme="yellow">
+        <ResizablePanel>A</ResizablePanel>
+      </Resizable>
+    );
+    expect(group()).toHaveClass('mondrian-resizable-pressed-yellow');
+    expect(group()).not.toHaveClass('mondrian-resizable-pressed-red');
+  });
 });

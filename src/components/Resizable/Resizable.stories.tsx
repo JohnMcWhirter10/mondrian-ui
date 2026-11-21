@@ -10,7 +10,12 @@ const meta: Meta<typeof Resizable> = {
     theme: {
       control: 'select',
       options: ['blue', 'red', 'yellow', 'green', 'neutral'],
-      description: 'Plane colour of the grip. Dragging is always red.',
+      description: 'Plane colour of the grip at rest.',
+    },
+    pressedTheme: {
+      control: 'select',
+      options: ['red', 'blue', 'yellow', 'green', 'neutral'],
+      description: 'Plane colour while pressed and dragged. Default red.',
     },
     direction: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
   },

@@ -47,7 +47,14 @@ const initialSizes = (panels: React.ReactElement<ResizablePanelProps>[]) => {
  */
 const Resizable = React.forwardRef<HTMLDivElement, ResizableProps>(
   (
-    { direction = 'horizontal', theme = 'blue', onLayout, children, ...props },
+    {
+      direction = 'horizontal',
+      theme = 'blue',
+      pressedTheme = 'red',
+      onLayout,
+      children,
+      ...props
+    },
     ref
   ) => {
     const groupRef = React.useRef<HTMLDivElement>(null);
@@ -96,7 +103,7 @@ const Resizable = React.forwardRef<HTMLDivElement, ResizableProps>(
         <div
           ref={groupRef}
           role="group"
-          className={`mondrian-resizable ${theme} mondrian-resizable-${direction}`}
+          className={`mondrian-resizable ${theme} mondrian-resizable-pressed-${pressedTheme} mondrian-resizable-${direction}`}
           {...props}
         >
           {items.map((child, i) => {

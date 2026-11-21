@@ -15,10 +15,15 @@ export type ResizableProps = Omit<
    */
   direction?: ResizableDirection;
   /**
-   * Plane colour of the grip. Dragging is always red.
+   * Plane colour of the grip at rest.
    * @default "blue"
    */
   theme?: ResizableTheme;
+  /**
+   * Plane colour of the grip while it is pressed and dragged.
+   * @default "red"
+   */
+  pressedTheme?: ResizableTheme;
   /** Called with every panel size (percent) whenever a splitter moves. */
   onLayout?: (sizes: number[]) => void;
 };
