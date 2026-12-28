@@ -1,6 +1,6 @@
 {
   "name": "mondrian-ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A React component library with a style inspired by Piet Mondrian's neoplasticism, built with Radix UI primitives for enhanced accessibility and composability.",
   "author": "John Brea McWhirter",
   "license": "MIT",

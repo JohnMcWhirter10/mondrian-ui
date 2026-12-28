@@ -3,9 +3,9 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — Milestone 7: Modernization
+## [0.4.0] - 2026-12-28
 
-Sleeker, calmer Neoplasticism (`1px / 3px / 2px` grid, flush frames, balanced padding, WCAG-verified De Stijl structural grays, and `2px` hover-shadow offset), deleting over 800 net lines of decorative CSS.
+Milestone 7 modernizes the library with lighter grid lines, flush frames, balanced padding and muted grays. This release also improves keyboard navigation and form feedback.
 
 ### Changed
 - **Theme tokens (#140, PR #146):** grid weights `2px/5px/3px` → `1px/3px/2px`, `--mondrian-shadow-offset: 2px` across all 17 shadow-bearing stylesheets, native `system-ui` stack, extended `12/24/32px` spacing, and three `tokens.css`-only structural gray pairs (`--mondrian-surface-muted`, `--mondrian-border-subtle`, `--mondrian-text-muted`).
@@ -13,7 +13,11 @@ Sleeker, calmer Neoplasticism (`1px / 3px / 2px` grid, flush frames, balanced pa
 - **Surfaces & Overlays (#142, PR #148):** flush `1px` frames with `3px` accent edges across `Card`, `Box`, `Alert`, `Dialog`, `AlertDialog`, `Drawer`, `Popover`, `HoverCard`, `Tooltip`, and `Toast`; fixed adjacent `AlertDialog` doubled divider and dark-mode `Toast` hover inversion.
 - **Navigation, Menus, Disclosure & Data (#143, PR #149):** flush frames and accent-edge active indicators across `Tabs`, `Sidebar`, `NavigationMenu`, `Accordion`, `Collapsible`, `Breadcrumb`, `DropdownMenu`/`ContextMenu`/`Menubar`, `Table`, `Grid`, `Toolbar`, and `Resizable`; wrapped `Tabs` preserve `1px` grid seams at `240px`.
 - **Content, Feedback & Utilities (#144, PR #150):** removed `Skeleton` gradients and `AspectRatio`/`Empty` projecting stubs, compact label-fitted `Badge` and `Kbd`, flush `Separator`, `Progress`, `Loader`, `Avatar`, `ScrollArea`, and `Typography`.
-- **Wrap-up (#145):** applied `--mondrian-text-muted` to placeholders, `--mondrian-border-subtle` to internal dividers (`Card`, `Dialog`, `DropdownMenu`, `Table`, `Accordion`), `--mondrian-surface-muted` to `Card` headers, fixed active `Sidebar` underline selector on `.mondrian-sidebar-item-label`, updated `AGENTS.md`, and added guard assertions.
+- **Wrap-up (#145, PR #151):** muted placeholders and card headers, softened internal dividers, and restored the active `Sidebar` label underline.
+
+### Fixed
+- **Accessibility audit (#23, PR #152):** restored keyboard access to `ContextMenu`, visible focus on `InputGroup` actions and the `Toast` viewport, and scrolling for long `AlertDialog` content. Fixed nested `Sidebar` focus handling and linked `Sidebar` and `Resizable` controls to their targets.
+- Corrected mixed `Checkbox` indicators, `Radio` orientation, announced `Progress` values and `InputOTP` deletion and disabled submission. `Pagination` no longer submits a surrounding form. Sample forms now associate errors with invalid fields, and Storybook examples have corrected accessible names and labels.
 
 ## [0.3.0] - 2026-12-28
 
