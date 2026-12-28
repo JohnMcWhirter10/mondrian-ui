@@ -8,7 +8,6 @@ import {
   CardContent,
 } from './Card';
 import { Button } from '../Button/Button';
-import React from 'react';
 import { Check, Cross } from '../icons';
 import { Box } from '../Box/Box';
 

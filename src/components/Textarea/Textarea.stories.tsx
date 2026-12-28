@@ -137,7 +137,7 @@ export const Themes: Story = {
 export const Invalid: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-      <Label htmlFor="invalid-message" theme="red" position="top">
+      <Label htmlFor="invalid-message" theme="red">
         Message
       </Label>
       <Textarea

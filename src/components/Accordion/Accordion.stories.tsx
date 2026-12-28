@@ -1,4 +1,3 @@
-import React from 'react';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Accordion,
@@ -146,7 +145,6 @@ export const Large: Story = {
 
 export const Multiple: Story = {
   args: {
-    ...Default.args,
     type: 'multiple',
     defaultValue: ['item-1', 'item-3'],
   },

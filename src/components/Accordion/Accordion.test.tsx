@@ -38,6 +38,13 @@ const accordionWith = (props: Record<string, unknown> = {}) => (
 );
 
 describe('Accordion', () => {
+  it('requires values to match the selection mode', () => {
+    // @ts-expect-error Multiple selection requires an array.
+    <Accordion type="multiple" value="item-1" />;
+    // @ts-expect-error Single selection requires a string.
+    <Accordion type="single" value={['item-1']} />;
+  });
+
   it('renders the accordion with default props', () => {
     renderAccordion();
 

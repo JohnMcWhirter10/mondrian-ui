@@ -1,4 +1,3 @@
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar, AvatarFallback } from '../Avatar';
 import { Button } from '../Button/Button';

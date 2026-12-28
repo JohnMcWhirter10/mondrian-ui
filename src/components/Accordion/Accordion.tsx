@@ -33,18 +33,14 @@ const Accordion = React.forwardRef<
       .filter(Boolean)
       .join(' ');
 
-    // Ensure collapsible prop is passed to RadixUI Accordion when type is 'single'
-    const accordionProps = {
-      ...props,
-      // Only add collapsible when type is single or not specified (defaults to single)
-      ...(props.type !== 'multiple' && { collapsible }),
-    };
+    const accordionProps =
+      props.type === 'multiple' ? props : { ...props, collapsible };
 
     return (
       <AccordionPrimitive.Root
         className={accordionClassName}
         ref={ref}
-        {...(accordionProps as any)}
+        {...accordionProps}
       >
         {children}
       </AccordionPrimitive.Root>
