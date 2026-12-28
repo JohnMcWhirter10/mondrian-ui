@@ -13,7 +13,7 @@ const meta: Meta<typeof HoverCard> = {
     docs: {
       description: {
         component:
-          'A rich preview on hover and keyboard focus, wrapping `@radix-ui/react-hover-card`. A black frame and shadow with a blue header strip. It opens after a short delay (`openDelay`, 200ms by default) and appears without a fade.',
+          'A rich preview on hover and keyboard focus, wrapping `@radix-ui/react-hover-card`. A heavy bottom rule balances a blue header strip. It opens after a short delay (`openDelay`, 200ms by default) and appears without a fade.',
       },
     },
   },

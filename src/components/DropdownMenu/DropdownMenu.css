@@ -69,8 +69,7 @@
   cursor: pointer;
 }
 
-.mondrian-dropdown-trigger:hover,
-.mondrian-dropdown-trigger[data-state='open'] {
+.mondrian-dropdown-trigger:hover {
   box-shadow: 4px 4px 0 var(--mondrian-shadow);
 }
 
@@ -104,7 +103,6 @@
   /* Asymmetric: roomier at the bottom */
   padding: var(--mondrian-spacing-small) var(--mondrian-spacing-small)
     var(--mondrian-spacing-medium);
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
   z-index: 50;
   transform-origin: var(
     --radix-dropdown-menu-content-transform-origin,

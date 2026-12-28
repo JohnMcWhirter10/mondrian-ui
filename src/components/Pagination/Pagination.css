@@ -20,6 +20,11 @@
   list-style: none;
 }
 
+/* Keep five numbered pages and both controls together without reducing hit areas. */
+.mondrian-pagination:not(.mondrian-pagination-sm) .mondrian-button {
+  padding-inline: var(--mondrian-spacing-medium);
+}
+
 .mondrian-pagination-ellipsis {
   display: inline-flex;
   align-items: center;

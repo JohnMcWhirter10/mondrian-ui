@@ -97,7 +97,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       text: prefersDarkMode ? MONDRIAN_WHITE : MONDRIAN_BLACK,
       border: prefersDarkMode ? MONDRIAN_WHITE : MONDRIAN_BLACK,
       shadow: prefersDarkMode ? MONDRIAN_WHITE : MONDRIAN_BLACK,
-      overlay: 'rgba(0, 0, 0, 0.7)',
+      overlay: prefersDarkMode ? MONDRIAN_BLACK : MONDRIAN_WHITE,
 
       // Semantic colors
       error: MONDRIAN_RED,
@@ -139,7 +139,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
         text: isDarkMode ? MONDRIAN_WHITE : MONDRIAN_BLACK,
         border: isDarkMode ? MONDRIAN_WHITE : MONDRIAN_BLACK,
         shadow: isDarkMode ? MONDRIAN_WHITE : MONDRIAN_BLACK,
-        overlay: 'rgba(0, 0, 0, 0.7)',
+        overlay: isDarkMode ? MONDRIAN_BLACK : MONDRIAN_WHITE,
       },
       isDarkMode,
     }));
@@ -209,6 +209,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       /* Scoped overrides so any subtree can opt into a mode via data-theme */
       [data-theme='dark'] {
         --mondrian-background: ${theme.colors.black};
+        --mondrian-overlay: ${theme.colors.black};
         --mondrian-text: ${theme.colors.white};
         --mondrian-border: ${theme.colors.white};
         --mondrian-shadow: ${theme.colors.white};
@@ -218,6 +219,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       }
       [data-theme='light'] {
         --mondrian-background: ${theme.colors.white};
+        --mondrian-overlay: ${theme.colors.white};
         --mondrian-text: ${theme.colors.black};
         --mondrian-border: ${theme.colors.black};
         --mondrian-shadow: ${theme.colors.black};

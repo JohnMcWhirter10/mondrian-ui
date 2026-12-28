@@ -154,7 +154,7 @@
   transform: rotate(90deg);
 }
 
-/* The list is the same grid, with a hard offset shadow. */
+/* The list is the same grid, with a heavy bottom rule. */
 .mondrian-select-content {
   --plane: var(--mondrian-border);
   --on-plane: var(--mondrian-background);
@@ -164,7 +164,6 @@
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
   overflow: hidden;
   min-width: var(--radix-select-trigger-width);
   max-height: var(--radix-select-content-available-height);

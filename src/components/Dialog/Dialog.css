@@ -114,7 +114,6 @@
   /* Asymmetric: more room below (for the swatch) and to the left of the close cell */
   padding: var(--mondrian-spacing-large) var(--mondrian-spacing-medium)
     calc(var(--mondrian-spacing-large) + 28px) var(--mondrian-spacing-large);
-  box-shadow: 6px 6px 0 var(--mondrian-shadow);
   z-index: 50;
 }
 

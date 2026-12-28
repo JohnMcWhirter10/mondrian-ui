@@ -1,7 +1,7 @@
 /**
  * Toast Component
  *
- * A rectangle with a black frame, a heavy bar on top and a hard offset shadow,
+ * A rectangle with a black frame and a heavy bar on top,
  * stacked against one screen edge. A toast slides in along one axis; it never
  * fades. The plane color is the toast's background, and the title carries the
  * meaning, so color is never the only signal.
@@ -71,7 +71,6 @@
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-top: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
   border-radius: 0;
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
   font-family: var(--mondrian-font-family);
   font-size: var(--mondrian-font-size-medium);
 }

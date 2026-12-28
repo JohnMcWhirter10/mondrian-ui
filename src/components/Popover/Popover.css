@@ -1,7 +1,7 @@
 /**
  * Popover Component
  *
- * A rectangle with a black frame and a hard black offset shadow. Placement
+ * A rectangle with a heavy bottom rule. Placement
  * comes from Radix (`side`, `align`). It cuts in and out: no fades, no motion.
  */
 
@@ -14,7 +14,7 @@
   color: var(--mondrian-text);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-radius: 0;
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
+  border-bottom-width: var(--mondrian-grid-width-heavy);
   font-family: var(--mondrian-font-family);
   font-size: var(--mondrian-font-size-medium);
   z-index: 50;
