@@ -3,8 +3,8 @@ import { PasswordInput } from './PasswordInput';
 import { Label } from '../Label/Label';
 
 const frame = {
-  width: '320px',
-  padding: '4px 72px 48px 0',
+  maxWidth: '320px',
+  padding: '4px 0 48px',
 };
 
 const meta: Meta<typeof PasswordInput> = {
@@ -81,7 +81,7 @@ export const Sizes: Story = {
         display: 'flex',
         flexDirection: 'column',
         gap: '28px',
-        width: '320px',
+        maxWidth: '320px',
       }}
     >
       <PasswordInput id="password-sm" size="sm" placeholder="Small" />
@@ -98,7 +98,7 @@ export const Themes: Story = {
         display: 'flex',
         flexDirection: 'column',
         gap: '28px',
-        width: '320px',
+        maxWidth: '320px',
       }}
     >
       <PasswordInput

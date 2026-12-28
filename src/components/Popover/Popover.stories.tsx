@@ -28,7 +28,7 @@ const meta: Meta<typeof PopoverContent> = {
   args: { side: 'bottom', align: 'center' },
   decorators: [
     (Story) => (
-      <div style={{ padding: '6rem 8rem' }}>
+      <div style={{ padding: '6rem min(8rem, 10vw)' }}>
         <Story />
       </div>
     ),

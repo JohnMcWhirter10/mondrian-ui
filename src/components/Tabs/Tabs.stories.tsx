@@ -27,7 +27,7 @@ const meta: Meta<typeof Tabs> = {
   },
   decorators: [
     (Story) => (
-      <div style={{ width: 420 }}>
+      <div style={{ width: 'min(420px, 100vw - 2rem)' }}>
         <Story />
       </div>
     ),
