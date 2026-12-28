@@ -30,6 +30,8 @@ export interface ScrollAreaProps
    * overflows, the viewport is exposed as a labelled region.
    */
   label?: string;
+  /** Per-response CSP nonce for the Radix viewport stylesheet. */
+  nonce?: string;
 }
 
 export interface ScrollBarProps
