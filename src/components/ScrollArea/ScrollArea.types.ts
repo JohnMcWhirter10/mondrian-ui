@@ -7,7 +7,7 @@ export type ScrollAreaTheme = ComponentTheme;
 export interface ScrollAreaProps
   extends Omit<
     React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root>,
-    'className'
+    'className' | 'style'
   > {
   /**
    * The theme color for the scrollbar thumb
@@ -37,7 +37,7 @@ export interface ScrollBarProps
     React.ComponentPropsWithoutRef<
       typeof ScrollAreaPrimitive.ScrollAreaScrollbar
     >,
-    'className'
+    'className' | 'style'
   > {
   /**
    * The theme color for the scrollbar thumb

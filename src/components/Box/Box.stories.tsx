@@ -6,9 +6,16 @@ const meta: Meta<typeof Box> = {
   title: 'Layout/Box',
   component: Box,
   parameters: {
-    layout: 'centered',
+    layout: 'padded',
   },
   tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 500, marginInline: 'auto' }}>
+        <Story />
+      </div>
+    ),
+  ],
   argTypes: {
     variant: {
       control: 'select',
@@ -49,7 +56,6 @@ export const Default: Story = {
       'This is a box component following Mondrian neoplasticism principles',
     variant: 'blue',
     size: 'default',
-    style: { width: '300px', height: '200px' },
   },
 };
 
@@ -58,7 +64,6 @@ export const Yellow: Story = {
     children: 'Yellow accent box',
     variant: 'yellow',
     size: 'default',
-    style: { width: '300px', height: '200px' },
   },
 };
 
@@ -67,7 +72,6 @@ export const Green: Story = {
     children: 'Green box',
     variant: 'green',
     size: 'default',
-    style: { width: '300px', height: '200px' },
   },
 };
 
@@ -76,7 +80,6 @@ export const Red: Story = {
     children: 'Red box',
     variant: 'red',
     size: 'default',
-    style: { width: '300px', height: '200px' },
   },
 };
 
@@ -84,7 +87,6 @@ export const Small: Story = {
   args: {
     children: 'Small box',
     size: 'sm',
-    style: { width: '250px', height: '150px' },
   },
 };
 
@@ -92,7 +94,6 @@ export const Large: Story = {
   args: {
     children: 'Large box',
     size: 'lg',
-    style: { width: '350px', height: '250px' },
   },
 };
 
@@ -100,7 +101,6 @@ export const NoBorder: Story = {
   args: {
     children: 'Box without border',
     noBorder: true,
-    style: { width: '300px', height: '200px' },
   },
 };
 
@@ -138,7 +138,6 @@ export const FlexContainer: Story = {
       </>
     ),
     flex: true,
-    style: { width: '500px', height: '100px', gap: '10px' },
   },
 };
 
@@ -155,10 +154,15 @@ export const Themes: Story = {
       style={{ display: 'grid', gap: '28px', padding: '16px 24px 24px 8px' }}
     >
       {(['neutral', 'blue', 'red', 'yellow'] as const).map((theme) => (
-        <Box key={theme} theme={theme} style={{ width: '280px' }}>
+        <Box key={theme} theme={theme}>
           Cap theme: {theme}
         </Box>
       ))}
     </div>
   ),
+};
+
+export const Dark: Story = {
+  ...Default,
+  globals: { mode: 'dark' },
 };

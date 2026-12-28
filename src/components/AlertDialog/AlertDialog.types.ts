@@ -10,16 +10,17 @@ export type AlertDialogProps = React.ComponentProps<
   typeof AlertDialogPrimitive.Root
 >;
 
-export type AlertDialogTriggerProps = React.ComponentPropsWithoutRef<
-  typeof AlertDialogPrimitive.Trigger
+export type AlertDialogTriggerProps = Omit<
+  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Trigger>,
+  'className' | 'style'
 >;
 
 /**
- * AlertDialogContent props (excluding className)
+ * AlertDialogContent props (excluding className and style)
  */
 export type AlertDialogContentProps = Omit<
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Content>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * Plane colour of the swatch pinned to the frame.
@@ -30,11 +31,11 @@ export type AlertDialogContentProps = Omit<
 
 type ActionBase = Omit<
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Action>,
-  'className'
+  'className' | 'style'
 >;
 
 /**
- * AlertDialogAction props (excluding className)
+ * AlertDialogAction props (excluding className and style)
  */
 export type AlertDialogActionProps = ActionBase & {
   /**
@@ -45,7 +46,7 @@ export type AlertDialogActionProps = ActionBase & {
 };
 
 /**
- * AlertDialogCancel props (excluding className)
+ * AlertDialogCancel props (excluding className and style)
  */
 export type AlertDialogCancelProps = ActionBase & {
   /**
@@ -57,20 +58,20 @@ export type AlertDialogCancelProps = ActionBase & {
 
 export type AlertDialogTitleProps = Omit<
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Title>,
-  'className'
+  'className' | 'style'
 >;
 
 export type AlertDialogDescriptionProps = Omit<
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Description>,
-  'className'
+  'className' | 'style'
 >;
 
 export type AlertDialogHeaderProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className'
+  'className' | 'style'
 >;
 
 export type AlertDialogFooterProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className'
+  'className' | 'style'
 >;

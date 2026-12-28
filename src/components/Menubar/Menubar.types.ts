@@ -3,7 +3,7 @@ import { ComponentTheme } from '../../themes';
 
 export type MenubarTheme = ComponentTheme;
 
-type NoClass<T> = Omit<T, 'className'>;
+type NoClass<T> = Omit<T, 'className' | 'style'>;
 
 export type MenubarProps = NoClass<P.MenubarProps> & {
   /**

@@ -2,7 +2,6 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox } from './Checkbox';
 import { Label } from '../Label/Label';
-import { Box } from '../Box/Box';
 
 // Define the component metadata for Storybook
 const meta: Meta<typeof Checkbox> = {
@@ -72,12 +71,12 @@ export const Checked: Story = {
 // Checkbox with Label
 export const WithLabel: Story = {
   render: (args) => (
-    <Box style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
       <Checkbox {...args} id="checkbox-with-label" />
       <Label htmlFor="checkbox-with-label" theme={args.theme}>
         Checkbox with Dash
       </Label>
-    </Box>
+    </div>
   ),
   args: {
     theme: 'blue',
@@ -88,20 +87,20 @@ export const WithLabel: Story = {
 // Size variants
 export const Sizes: Story = {
   render: () => (
-    <Box style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <Box style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <Checkbox id="checkbox-sm" size="sm" defaultChecked />
         <Label htmlFor="checkbox-sm">Small Checkbox</Label>
-      </Box>
-      <Box style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <Checkbox id="checkbox-default" defaultChecked />
         <Label htmlFor="checkbox-default">Default Checkbox</Label>
-      </Box>
-      <Box style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <Checkbox id="checkbox-lg" size="lg" defaultChecked />
         <Label htmlFor="checkbox-lg">Large Checkbox</Label>
-      </Box>
-    </Box>
+      </div>
+    </div>
   ),
 };
 
@@ -130,4 +129,9 @@ export const Themes: StoryObj<typeof Checkbox> = {
       ))}
     </div>
   ),
+};
+
+export const Dark: Story = {
+  ...Default,
+  globals: { mode: 'dark' },
 };

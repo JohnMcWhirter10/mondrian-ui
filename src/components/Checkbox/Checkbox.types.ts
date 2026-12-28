@@ -8,7 +8,7 @@ export type CheckboxTheme = ComponentTheme;
 // Export a compatible type for public use
 export type CheckboxProps = Omit<
   React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The theme color for the checkbox

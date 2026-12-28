@@ -9,7 +9,7 @@ export type BoxSize = 'default' | 'sm' | 'md' | 'lg' | 'xl';
 
 export type BoxProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The visual style variant of the box

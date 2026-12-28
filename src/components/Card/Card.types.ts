@@ -4,7 +4,7 @@ import { ComponentTheme } from '../../themes';
 export type CardTheme = ComponentTheme;
 
 export interface CardProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className' | 'style'> {
   /**
    * The theme color for the card
    * @default "blue"
@@ -19,16 +19,16 @@ export interface CardProps
 }
 
 export interface CardHeaderProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {}
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className' | 'style'> {}
 
 export interface CardFooterProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {}
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className' | 'style'> {}
 
 export interface CardTitleProps
-  extends Omit<React.HTMLAttributes<HTMLHeadingElement>, 'className'> {}
+  extends Omit<React.HTMLAttributes<HTMLHeadingElement>, 'className' | 'style'> {}
 
 export interface CardDescriptionProps
-  extends Omit<React.HTMLAttributes<HTMLParagraphElement>, 'className'> {}
+  extends Omit<React.HTMLAttributes<HTMLParagraphElement>, 'className' | 'style'> {}
 
 export interface CardContentProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {}
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className' | 'style'> {}

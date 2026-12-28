@@ -7,9 +7,16 @@ const meta: Meta<typeof Alert> = {
   title: 'Feedback/Alert',
   component: Alert,
   parameters: {
-    layout: 'centered',
+    layout: 'padded',
   },
   tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 500, marginInline: 'auto' }}>
+        <Story />
+      </div>
+    ),
+  ],
   argTypes: {
     theme: {
       control: 'select',
@@ -39,7 +46,7 @@ export const Default: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Alert {...args} style={{ width: '450px' }}>
+    <Alert {...args}>
       <AlertTitle>Heads up!</AlertTitle>
       <AlertDescription>
         You can add components and dependencies to your app using the cli.
@@ -54,7 +61,7 @@ export const Info: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Alert {...args} style={{ width: '450px' }}>
+    <Alert {...args}>
       <MondrianRightArrow />
       <AlertTitle>Note</AlertTitle>
       <AlertDescription>
@@ -71,7 +78,7 @@ export const Warning: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Alert {...args} style={{ width: '450px' }}>
+    <Alert {...args}>
       <SquareAlert />
       <AlertTitle>Warning</AlertTitle>
       <AlertDescription>
@@ -88,7 +95,7 @@ export const Error: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Alert {...args} style={{ width: '450px' }}>
+    <Alert {...args}>
       <Dash />
       <AlertTitle>Error</AlertTitle>
       <AlertDescription>
@@ -104,7 +111,7 @@ export const Success: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Alert {...args} style={{ width: '450px' }}>
+    <Alert {...args}>
       <Plus />
       <AlertTitle>Success</AlertTitle>
       <AlertDescription>
@@ -120,7 +127,7 @@ export const Neutral: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Alert {...args} style={{ width: '450px' }}>
+    <Alert {...args}>
       <AlertTitle>Information</AlertTitle>
       <AlertDescription>
         This is a neutral alert with standard styling.
@@ -135,7 +142,7 @@ export const SmallWithIcon: Story = {
     size: 'sm',
   },
   render: (args) => (
-    <Alert {...args} style={{ width: '400px' }}>
+    <Alert {...args}>
       <MondrianRightArrow />
       <AlertTitle>Compact Alert</AlertTitle>
       <AlertDescription>
@@ -151,7 +158,7 @@ export const LargeWithIcon: Story = {
     size: 'lg',
   },
   render: (args) => (
-    <Alert {...args} style={{ width: '500px' }}>
+    <Alert {...args}>
       <Dash />
       <AlertTitle>Important Notice</AlertTitle>
       <AlertDescription>
@@ -170,7 +177,6 @@ export const MondrianIconsComparison: Story = {
         display: 'flex',
         flexDirection: 'column',
         gap: '20px',
-        width: '450px',
       }}
     >
       <Alert theme="red">
@@ -216,7 +222,6 @@ export const TraditionalIconsComparison: Story = {
         display: 'flex',
         flexDirection: 'column',
         gap: '20px',
-        width: '450px',
       }}
     >
       <Alert theme="red">
@@ -251,7 +256,6 @@ export const SizeVariations: Story = {
         display: 'flex',
         flexDirection: 'column',
         gap: '20px',
-        width: '450px',
       }}
     >
       <Alert theme="red" size="sm">
@@ -285,7 +289,7 @@ export const TitleOnly: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Alert {...args} style={{ width: '450px' }}>
+    <Alert {...args}>
       <Dash />
       <AlertTitle>Critical System Error - Please Contact Support</AlertTitle>
     </Alert>
@@ -298,7 +302,7 @@ export const DescriptionOnly: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Alert {...args} style={{ width: '450px' }}>
+    <Alert {...args}>
       <MondrianRightArrow />
       <AlertDescription>
         This alert contains only a description without a title, which can be
@@ -314,7 +318,7 @@ export const WithCustomContent: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Alert {...args} style={{ width: '450px' }}>
+    <Alert {...args}>
       <AlertTitle>Custom Content</AlertTitle>
       <AlertDescription>
         <p>This alert contains custom nested content, including:</p>
@@ -333,7 +337,7 @@ const themeList = ['blue', 'neutral', 'green', 'yellow', 'red'] as const;
 
 export const Themes: Story = {
   render: () => (
-    <div style={{ width: '450px', padding: '16px 24px 16px 0' }}>
+    <>
       {themeList.map((theme) => (
         <Alert key={theme} theme={theme}>
           <AlertTitle>{theme} alert</AlertTitle>
@@ -342,6 +346,11 @@ export const Themes: Story = {
           </AlertDescription>
         </Alert>
       ))}
-    </div>
+    </>
   ),
+};
+
+export const Dark: Story = {
+  ...Default,
+  globals: { mode: 'dark' },
 };

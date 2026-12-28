@@ -7,7 +7,7 @@ import { ComponentTheme } from '../../themes';
  */
 export type InputGroupProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * Plane color of the swatch on the bottom bar.
@@ -27,7 +27,7 @@ export type InputGroupProps = Omit<
  */
 export type InputGroupSlotProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * Which edge of the field the slot sits on.
@@ -42,7 +42,7 @@ export type InputGroupSlotProps = Omit<
  */
 export type InputGroupInputProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
-  'className' | 'size' | 'children'
+  'className' | 'style' | 'size' | 'children'
 > & {
   id: string;
 };

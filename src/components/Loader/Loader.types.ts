@@ -4,7 +4,7 @@ import type { PlaneTheme } from '../../themes/Theme.types';
 export type LoaderSize = 'default' | 'sm' | 'lg';
 
 export interface LoaderProps
-  extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'className'> {
+  extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'className' | 'style'> {
   /**
    * Accessible name announced by assistive technology.
    * @default "Loading"

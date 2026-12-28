@@ -21,7 +21,7 @@ export type ToastViewportPosition =
 export interface ToastViewportProps
   extends Omit<
     React.ComponentPropsWithoutRef<typeof ToastPrimitive.Viewport>,
-    'className'
+    'className' | 'style'
   > {
   /** Where the stack sits. Default `bottom-right`. */
   position?: ToastViewportPosition;
@@ -30,7 +30,7 @@ export interface ToastViewportProps
 export interface ToastProps
   extends Omit<
     React.ComponentPropsWithoutRef<typeof ToastPrimitive.Root>,
-    'className'
+    'className' | 'style'
   > {
   /** Plane color. Default `yellow`. */
   theme?: ToastTheme;
@@ -44,20 +44,20 @@ export interface ToastProps
 
 export type ToastTitleProps = Omit<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Title>,
-  'className'
+  'className' | 'style'
 >;
 
 export type ToastDescriptionProps = Omit<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Description>,
-  'className'
+  'className' | 'style'
 >;
 
 export type ToastActionProps = Omit<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Action>,
-  'className'
+  'className' | 'style'
 >;
 
 export type ToastCloseProps = Omit<
   React.ComponentPropsWithoutRef<typeof ToastPrimitive.Close>,
-  'className'
+  'className' | 'style'
 >;

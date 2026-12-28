@@ -11,9 +11,9 @@ export type ContextMenuProps = P.ContextMenuProps & {
   theme?: ContextMenuTheme;
 };
 
-type NoClass<T> = Omit<T, 'className'>;
+type NoClass<T> = Omit<T, 'className' | 'style'>;
 
-export type ContextMenuTriggerProps = P.ContextMenuTriggerProps;
+export type ContextMenuTriggerProps = NoClass<P.ContextMenuTriggerProps>;
 export type ContextMenuContentProps = NoClass<P.ContextMenuContentProps> & {
   /** @default inherited from ContextMenu */
   theme?: ContextMenuTheme;

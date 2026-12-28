@@ -7,7 +7,7 @@ export type SidebarWidth = 'auto' | 'icon' | 'full';
 
 export type SidebarProps = Omit<
   React.HTMLAttributes<HTMLElement>,
-  'className' | 'onChange'
+  'className' | 'style' | 'onChange'
 > & {
   /**
    * Plane colour of the active item
@@ -35,7 +35,7 @@ export type SidebarProps = Omit<
 
 export type SidebarSectionProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className'
+  'className' | 'style'
 >;
 
 export type SidebarGroupProps = SidebarSectionProps & {
@@ -45,7 +45,7 @@ export type SidebarGroupProps = SidebarSectionProps & {
 
 export type SidebarItemProps = Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
-  'className'
+  'className' | 'style'
 > & {
   /** Icon shown in both states. Decorative: the label names the item. */
   icon?: React.ReactNode;
@@ -63,7 +63,7 @@ export type SidebarItemProps = Omit<
 
 export type SidebarToggleProps = Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
-  'className' | 'children'
+  'className' | 'style' | 'children'
 > & {
   /** Accessible name while expanded. @default "Collapse sidebar" */
   collapseLabel?: string;
@@ -73,7 +73,7 @@ export type SidebarToggleProps = Omit<
 
 export type SidebarSubProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className'
+  'className' | 'style'
 > & {
   /** Name of the parent row. Also names the fan-out panel. */
   label: string;

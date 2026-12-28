@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type { PlaneTheme } from '../../themes/Theme.types';
 
-type NoClassName<T> = Omit<T, 'className'>;
+type NoClassName<T> = Omit<T, 'className' | 'style'>;
 
 export interface EmptyProps
   extends NoClassName<React.HTMLAttributes<HTMLDivElement>> {

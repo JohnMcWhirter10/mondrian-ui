@@ -5,7 +5,7 @@ export type DropdownMenuTheme = ComponentTheme;
 
 export type DropdownMenuProps = Omit<
   DropdownMenuPrimitive.DropdownMenuProps,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * Determines the dropdown menu's visual style
@@ -16,12 +16,12 @@ export type DropdownMenuProps = Omit<
 
 export type DropdownMenuTriggerProps = Omit<
   DropdownMenuPrimitive.DropdownMenuTriggerProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type DropdownMenuContentProps = Omit<
   DropdownMenuPrimitive.DropdownMenuContentProps,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The visual style variant to apply
@@ -32,47 +32,47 @@ export type DropdownMenuContentProps = Omit<
 
 export type DropdownMenuItemProps = Omit<
   DropdownMenuPrimitive.DropdownMenuItemProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type DropdownMenuCheckboxItemProps = Omit<
   DropdownMenuPrimitive.DropdownMenuCheckboxItemProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type DropdownMenuRadioGroupProps = Omit<
   DropdownMenuPrimitive.DropdownMenuRadioGroupProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type DropdownMenuRadioItemProps = Omit<
   DropdownMenuPrimitive.DropdownMenuRadioItemProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type DropdownMenuLabelProps = Omit<
   DropdownMenuPrimitive.DropdownMenuLabelProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type DropdownMenuSeparatorProps = Omit<
   DropdownMenuPrimitive.DropdownMenuSeparatorProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type DropdownMenuGroupProps = Omit<
   DropdownMenuPrimitive.DropdownMenuGroupProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type DropdownMenuSubProps = Omit<
   DropdownMenuPrimitive.DropdownMenuSubProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type DropdownMenuSubTriggerProps = Omit<
   DropdownMenuPrimitive.DropdownMenuSubTriggerProps,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The visual style variant to apply
@@ -83,7 +83,7 @@ export type DropdownMenuSubTriggerProps = Omit<
 
 export type DropdownMenuSubContentProps = Omit<
   DropdownMenuPrimitive.DropdownMenuSubContentProps,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The visual style variant to apply
@@ -94,5 +94,5 @@ export type DropdownMenuSubContentProps = Omit<
 
 export type DropdownMenuItemIndicatorProps = Omit<
   DropdownMenuPrimitive.DropdownMenuItemIndicatorProps,
-  'className'
+  'className' | 'style'
 >;

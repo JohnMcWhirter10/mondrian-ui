@@ -15,14 +15,15 @@ export type HoverCardProps = React.ComponentProps<
   openDelay?: number;
 };
 
-export type HoverCardTriggerProps = React.ComponentPropsWithoutRef<
-  typeof HoverCardPrimitive.Trigger
+export type HoverCardTriggerProps = Omit<
+  React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Trigger>,
+  'className' | 'style'
 >;
 
 /**
- * HoverCardContent props (excluding className)
+ * HoverCardContent props (excluding className and style)
  */
 export type HoverCardContentProps = Omit<
   React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Content>,
-  'className'
+  'className' | 'style'
 >;

@@ -26,13 +26,13 @@ describe('Skeleton', () => {
     });
   });
 
-  test('merges style and passes through data attributes', () => {
-    const { container } = render(
-      <Skeleton style={{ marginTop: 8 }} data-testid="sk" />
-    );
+  test('preserves dimensions against an untyped style override', () => {
+    const extra = { style: { width: 99, marginTop: 8 }, 'data-testid': 'sk' };
+    const { container } = render(<Skeleton {...extra} width={120} />);
     const el = container.firstElementChild as HTMLElement;
     expect(el).toHaveAttribute('data-testid', 'sk');
-    expect(el).toHaveStyle({ marginTop: '8px' });
+    expect(el).toHaveStyle({ width: '120px' });
+    expect(el.style.marginTop).toBe('');
   });
 
   itForwardsRef<HTMLDivElement>({

@@ -14,19 +14,19 @@ export type TooltipProps = React.ComponentPropsWithoutRef<
 >;
 
 /**
- * TooltipTrigger props (excluding className)
+ * TooltipTrigger props (excluding className and style)
  */
 export type TooltipTriggerProps = Omit<
   React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Trigger>,
-  'className'
+  'className' | 'style'
 >;
 
 /**
- * TooltipContent props (excluding className)
+ * TooltipContent props (excluding className and style)
  */
 export type TooltipContentProps = Omit<
   React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The preferred side of the anchor to position against.

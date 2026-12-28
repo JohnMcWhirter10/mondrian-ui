@@ -23,6 +23,10 @@ First tagged version. Prepared for release; not yet published.
 
 ### Changed
 
+- **Breaking:** Public component and icon types no longer accept `style` or
+  `className`. Move layout styles to a parent element and use supported theme
+  and size props. Skeleton uses `width` and `height` rather than merging styles.
+
 - **Breaking:** `Grid` and `GridItem` no longer accept `style`. Use `columns`, `span` and `rowSpan` for layout.
 - Lined grids ignore `gap` and use Table cell spacing and type, with a themed first item instead of a cap bar. Unlined grids remain the default.
 - `Pagination`, `Slider`, `Tabs`, `InputGroup` and `PasswordInput` now default to blue. Pass an explicit `theme` to keep the previous color.

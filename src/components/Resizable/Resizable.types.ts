@@ -10,7 +10,7 @@ export type ResizableDirection = 'horizontal' | 'vertical';
  */
 export type ResizableProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * `horizontal` places panels side by side; `vertical` stacks them.
@@ -53,7 +53,7 @@ export type ResizablePanelProps = Omit<
 
 export type ResizableHandleProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className' | 'children' | 'role'
+  'className' | 'style' | 'children' | 'role'
 > & {
   /** Accessible name. @default "Resize" */
   'aria-label'?: string;

@@ -3,7 +3,7 @@ import { ComponentTheme } from '../../themes';
 
 export type SelectTheme = ComponentTheme;
 
-export type SelectProps = Omit<SelectPrimitive.SelectProps, 'className'> & {
+export type SelectProps = Omit<SelectPrimitive.SelectProps, 'className' | 'style'> & {
   /**
    * The plane color of the swatch on the trigger and of the highlighted item.
    * Pass it to SelectTrigger and SelectContent (the Radix root renders no
@@ -21,35 +21,35 @@ export type SelectProps = Omit<SelectPrimitive.SelectProps, 'className'> & {
 
 export type SelectTriggerProps = Omit<
   SelectPrimitive.SelectTriggerProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type SelectContentProps = Omit<
   SelectPrimitive.SelectContentProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type SelectItemProps = Omit<
   SelectPrimitive.SelectItemProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type SelectLabelProps = Omit<
   SelectPrimitive.SelectLabelProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type SelectSeparatorProps = Omit<
   SelectPrimitive.SelectSeparatorProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type SelectGroupProps = Omit<
   SelectPrimitive.SelectGroupProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type SelectValueProps = Omit<
   SelectPrimitive.SelectValueProps,
-  'className'
+  'className' | 'style'
 >;

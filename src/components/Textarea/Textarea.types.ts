@@ -9,7 +9,7 @@ export type TextareaTheme = ComponentTheme;
 
 export type TextareaProps = Omit<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * Theme name shared with Input and Label.

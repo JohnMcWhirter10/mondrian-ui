@@ -7,7 +7,7 @@ export type InputTheme = ComponentTheme;
 // Export a compatible type for public use
 export type InputProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
-  'className' | 'size'
+  'className' | 'style' | 'size'
 > & {
   /**
    * The plane color of the swatch on the bottom bar. The field stays white

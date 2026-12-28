@@ -6,7 +6,7 @@ import * as React from 'react';
  */
 export type InputOTPProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className' | 'onChange' | 'defaultValue' | 'children'
+  'className' | 'style' | 'onChange' | 'defaultValue' | 'children'
 > & {
   /**
    * Id of the first cell. Later cells use `${id}-${index}`.

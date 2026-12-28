@@ -7,7 +7,7 @@ import type { PlaneTheme } from '../../themes/Theme.types';
  */
 export type DateFieldProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
-  'className' | 'size' | 'type'
+  'className' | 'style' | 'size' | 'type'
 > & {
   /**
    * The plane color of the swatch on the bottom bar.

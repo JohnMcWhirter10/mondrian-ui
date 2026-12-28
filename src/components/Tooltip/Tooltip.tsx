@@ -10,7 +10,9 @@ export const TooltipProvider = TooltipPrimitive.Provider;
 
 export const Tooltip = TooltipPrimitive.Root;
 
-export const TooltipTrigger = TooltipPrimitive.Trigger;
+export const TooltipTrigger: React.ForwardRefExoticComponent<
+  Omit<React.ComponentProps<typeof TooltipPrimitive.Trigger>, 'className' | 'style'>
+> = TooltipPrimitive.Trigger;
 
 export const TooltipContent = React.forwardRef<
   React.ElementRef<typeof TooltipPrimitive.Content>,

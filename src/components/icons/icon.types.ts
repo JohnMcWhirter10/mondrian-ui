@@ -1,6 +1,6 @@
 import type * as React from 'react';
 
-export interface IconProps extends React.SVGProps<SVGSVGElement> {
+export interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, 'className' | 'style'> {
   /**
    * Size of the icon, in pixels.
    * @default 16

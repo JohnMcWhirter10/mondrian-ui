@@ -3,7 +3,7 @@ import { ComponentTheme } from '../../themes';
 
 export type NavigationMenuTheme = ComponentTheme;
 
-type NoClass<T> = Omit<T, 'className'>;
+type NoClass<T> = Omit<T, 'className' | 'style'>;
 
 export type NavigationMenuProps = NoClass<P.NavigationMenuProps> & {
   /**

@@ -15,7 +15,9 @@ import {
 
 export const AlertDialog = AlertDialogPrimitive.Root;
 
-export const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
+export const AlertDialogTrigger: React.ForwardRefExoticComponent<
+  Omit<React.ComponentProps<typeof AlertDialogPrimitive.Trigger>, 'className' | 'style'>
+> = AlertDialogPrimitive.Trigger;
 
 /**
  * Content reuses the Dialog overlay and frame. There is no close cell and
@@ -51,7 +53,7 @@ export const AlertDialogTitle = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Title>,
   Omit<
     React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Title>,
-    'className'
+    'className' | 'style'
   >
 >((props, ref) => (
   <AlertDialogPrimitive.Title
@@ -66,7 +68,7 @@ export const AlertDialogDescription = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Description>,
   Omit<
     React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Description>,
-    'className'
+    'className' | 'style'
   >
 >((props, ref) => (
   <AlertDialogPrimitive.Description

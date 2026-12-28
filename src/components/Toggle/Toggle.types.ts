@@ -8,7 +8,7 @@ export type ToggleTheme = ComponentTheme;
 // Export a compatible type for public use
 export type ToggleProps = Omit<
   React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The theme color for the toggle

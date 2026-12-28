@@ -5,7 +5,7 @@ import type { PlaneTheme } from '../../themes/Theme.types';
 export interface AspectRatioProps
   extends Omit<
     React.ComponentPropsWithoutRef<typeof AspectRatioPrimitive.Root>,
-    'className'
+    'className' | 'style'
   > {
   /**
    * Width divided by height of the frame, for example 16 / 9.

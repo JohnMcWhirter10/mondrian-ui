@@ -7,7 +7,7 @@ export type AvatarSize = 'default' | 'sm' | 'lg';
 export interface AvatarProps
   extends Omit<
     React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>,
-    'className'
+    'className' | 'style'
   > {
   /**
    * Frame size from the library scale.
@@ -25,10 +25,10 @@ export interface AvatarProps
 
 export type AvatarImageProps = Omit<
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>,
-  'className'
+  'className' | 'style'
 >;
 
 export type AvatarFallbackProps = Omit<
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>,
-  'className'
+  'className' | 'style'
 >;

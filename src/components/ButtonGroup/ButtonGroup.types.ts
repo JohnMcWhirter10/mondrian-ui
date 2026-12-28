@@ -14,7 +14,7 @@ type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
 
 type RootBase = DistributiveOmit<
   React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root>,
-  'className'
+  'className' | 'style'
 >;
 
 /**
@@ -31,5 +31,5 @@ export type ButtonGroupProps = RootBase & {
 
 export type ButtonGroupItemProps = Omit<
   React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Item>,
-  'className'
+  'className' | 'style'
 >;

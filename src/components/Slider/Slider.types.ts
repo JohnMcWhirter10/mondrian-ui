@@ -6,7 +6,7 @@ export type SliderTheme = ComponentTheme;
 
 export type SliderProps = Omit<
   React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The plane colour of the filled range.

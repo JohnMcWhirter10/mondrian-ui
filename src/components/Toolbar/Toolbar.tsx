@@ -13,7 +13,7 @@ export const Toolbar = React.forwardRef<
   React.ElementRef<typeof ToolbarPrimitive.Root>,
   Omit<
     React.ComponentPropsWithoutRef<typeof ToolbarPrimitive.Root>,
-    'className'
+    'className' | 'style'
   >
 >((props, ref) => (
   <ToolbarPrimitive.Root ref={ref} className="mondrian-toolbar" {...props} />
@@ -24,7 +24,7 @@ export const ToolbarButton = React.forwardRef<
   React.ElementRef<typeof ToolbarPrimitive.Button>,
   Omit<
     React.ComponentPropsWithoutRef<typeof ToolbarPrimitive.Button>,
-    'className'
+    'className' | 'style'
   >
 >((props, ref) => (
   <ToolbarPrimitive.Button
@@ -39,7 +39,7 @@ export const ToolbarLink = React.forwardRef<
   React.ElementRef<typeof ToolbarPrimitive.Link>,
   Omit<
     React.ComponentPropsWithoutRef<typeof ToolbarPrimitive.Link>,
-    'className'
+    'className' | 'style'
   >
 >((props, ref) => (
   <ToolbarPrimitive.Link
@@ -54,7 +54,7 @@ export const ToolbarSeparator = React.forwardRef<
   React.ElementRef<typeof ToolbarPrimitive.Separator>,
   Omit<
     React.ComponentPropsWithoutRef<typeof ToolbarPrimitive.Separator>,
-    'className'
+    'className' | 'style'
   >
 >((props, ref) => (
   <ToolbarPrimitive.Separator
@@ -81,7 +81,7 @@ export const ToolbarToggleItem = React.forwardRef<
   React.ElementRef<typeof ToolbarPrimitive.ToggleItem>,
   Omit<
     React.ComponentPropsWithoutRef<typeof ToolbarPrimitive.ToggleItem>,
-    'className'
+    'className' | 'style'
   >
 >((props, ref) => (
   <ToolbarPrimitive.ToggleItem
