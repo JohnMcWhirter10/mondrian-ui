@@ -381,7 +381,7 @@ export const MondrianStyled: Story = {
         </DialogHeader>
         <div style={{ marginBottom: '20px' }}>
           <p style={{ marginBottom: '12px' }}>
-            Notice the colored swatch and heavy rules, inspired by
+            Notice the accent edge and thin rules, inspired by
             Mondrian&apos;s signature style using:
           </p>
           <ul style={{ paddingLeft: '20px' }}>
@@ -467,7 +467,7 @@ const ThemedDialog = ({ theme }: { theme: (typeof planeThemes)[number] }) => (
       <DialogHeader>
         <DialogTitle>{`Dialog (${theme})`}</DialogTitle>
         <DialogDescription>
-          One white plane, one small colour swatch pinned to the corner.
+          A single colour accent runs along the top edge.
         </DialogDescription>
       </DialogHeader>
       <DialogFooter>

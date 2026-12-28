@@ -419,10 +419,10 @@ export const Themes: Story = {
         <Card key={theme} theme={theme}>
           <CardHeader>
             <CardTitle>{theme} card</CardTitle>
-            <CardDescription>One plane, one swatch, one bar.</CardDescription>
+            <CardDescription>One frame, one accent edge.</CardDescription>
           </CardHeader>
           <CardContent>
-            Content sits on the ground, away from the swatch.
+            The title, body and footer share the same inset.
           </CardContent>
         </Card>
       ))}

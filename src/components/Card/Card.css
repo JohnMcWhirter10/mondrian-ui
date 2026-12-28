@@ -1,24 +1,14 @@
-/*
- * Card, after Composition II (1930):
- * one dominant plane (the header), one small corner swatch (top right),
- * and one heavy horizontal bar that runs past the left edge.
- * Lines are black (white in dark mode). No radius, no depth, no fades.
- */
+/* A flush frame with one theme edge and aligned content. */
 .mondrian-card {
-  --plane: var(--mondrian-background);
-  --on-plane: var(--mondrian-text);
-  --accent: var(--mondrian-red);
-  --bar-overshoot: 14px;
+  --plane: var(--mondrian-border);
 
   position: relative;
   box-sizing: border-box;
-  /* The left margin leaves room for the bar to run past the edge. */
-  width: calc(100% - var(--bar-overshoot));
-  max-width: calc(100% - var(--bar-overshoot));
-  margin: 0 0 var(--mondrian-spacing-medium) var(--bar-overshoot);
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 var(--mondrian-spacing-medium);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  /* The heavy horizontal closes the bottom. */
-  border-bottom: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  border-top: var(--mondrian-grid-width-heavy) solid var(--plane);
   border-radius: 0;
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
@@ -34,73 +24,25 @@
   font-size: var(--mondrian-font-size-large);
 }
 
-/* Plane themes. Text stays on the readable side of each plane. */
 .mondrian-card.blue {
   --plane: var(--mondrian-blue);
-  --on-plane: var(--mondrian-white);
-  --accent: var(--mondrian-red);
 }
 
 .mondrian-card.red {
   --plane: var(--mondrian-red);
-  --on-plane: var(--mondrian-white);
-  --accent: var(--mondrian-blue);
 }
 
 .mondrian-card.yellow {
   --plane: var(--mondrian-yellow);
-  --on-plane: var(--mondrian-black);
-  --accent: var(--mondrian-red);
 }
 
 .mondrian-card.green {
   --plane: var(--mondrian-success);
-  --on-plane: var(--mondrian-black);
-  --accent: var(--mondrian-yellow);
 }
 
-.mondrian-card.neutral {
-  --plane: var(--mondrian-background);
-  --on-plane: var(--mondrian-text);
-  --accent: var(--mondrian-yellow);
-}
-
-/* Heavy horizontal bar: overshoots the left edge, stops short of the right. */
-.mondrian-card:after {
-  content: '';
-  position: absolute;
-  left: calc(var(--bar-overshoot) * -1 - var(--mondrian-grid-width));
-  bottom: calc(var(--mondrian-grid-width-heavy) * -1);
-  width: 58%;
-  height: var(--mondrian-grid-width-heavy);
-  background-color: var(--mondrian-border);
-  pointer-events: none;
-}
-
-/* Small counterweight swatch pinned to the top-right corner. */
-.mondrian-card:before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: calc(var(--mondrian-spacing-large) * 2);
-  height: calc(var(--mondrian-spacing-large) * 2);
-  box-sizing: border-box;
-  background-color: var(--accent);
-  border-left: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Dominant plane: the header. Asymmetric padding keeps text off the swatch. */
 .mondrian-card-header {
-  position: relative;
-  padding: var(--mondrian-spacing-large) calc(var(--mondrian-spacing-large) * 3)
-    var(--mondrian-spacing-large) var(--mondrian-spacing-large);
-  background-color: var(--plane);
-  color: var(--on-plane);
-  border-bottom: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  padding: var(--mondrian-spacing-large);
+  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
 }
 
 .mondrian-card-title {
@@ -119,11 +61,8 @@
   overflow-wrap: anywhere;
 }
 
-/* More room on the left and bottom than on the right. */
 .mondrian-card-content {
-  padding: var(--mondrian-spacing-large) var(--mondrian-spacing-medium)
-    calc(var(--mondrian-spacing-large) * 1.5)
-    calc(var(--mondrian-spacing-large) * 1.5);
+  padding: var(--mondrian-spacing-large);
   overflow-wrap: anywhere;
 }
 
@@ -133,24 +72,13 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--mondrian-spacing-medium);
-  padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-medium)
-    calc(var(--mondrian-spacing-large) * 1.5)
-    calc(var(--mondrian-spacing-large) * 1.5);
+  padding: var(--mondrian-spacing-regular) var(--mondrian-spacing-large);
   border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
 }
 
 @media (forced-colors: active) {
   .mondrian-card {
     border-color: CanvasText;
-  }
-
-  .mondrian-card:after {
-    background-color: CanvasText;
-  }
-
-  .mondrian-card:before {
-    border-color: CanvasText;
-    background-color: Canvas;
   }
 
   .mondrian-card-header {

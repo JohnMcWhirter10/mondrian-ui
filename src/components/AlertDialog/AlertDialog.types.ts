@@ -23,7 +23,7 @@ export type AlertDialogContentProps = Omit<
   'className' | 'style'
 > & {
   /**
-   * Plane colour of the swatch pinned to the frame.
+   * Accent colour of the top edge.
    * @default "red"
    */
   theme?: ComponentTheme;

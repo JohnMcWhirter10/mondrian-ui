@@ -1,9 +1,9 @@
 /**
  * Toast Component
  *
- * A rectangle with a black frame and a heavy bar on top,
+ * A flat notification with a single theme edge,
  * stacked against one screen edge. A toast slides in along one axis; it never
- * fades. The plane color is the toast's background, and the title carries the
+ * fades. The theme colors only the top edge, and the title carries the
  * meaning, so color is never the only signal.
  *
  * Trap: the viewport is `pointer-events: none` between toasts so the stack
@@ -51,7 +51,6 @@
 
 .mondrian-toast {
   --plane: var(--mondrian-yellow);
-  --on-plane: var(--mondrian-black);
   --slide-from: 100%;
 
   position: relative;
@@ -65,11 +64,11 @@
   column-gap: var(--mondrian-spacing-medium);
   row-gap: var(--mondrian-spacing-small);
   box-sizing: border-box;
-  padding: var(--mondrian-spacing-medium);
-  background-color: var(--plane);
-  color: var(--on-plane);
+  padding: var(--mondrian-spacing-regular);
+  background-color: var(--mondrian-background);
+  color: var(--mondrian-text);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-top: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  border-top: var(--mondrian-grid-width-heavy) solid var(--plane);
   border-radius: 0;
   font-family: var(--mondrian-font-family);
   font-size: var(--mondrian-font-size-medium);
@@ -77,15 +76,12 @@
 
 .mondrian-toast-blue {
   --plane: var(--mondrian-blue);
-  --on-plane: var(--mondrian-white);
 }
 .mondrian-toast-red {
   --plane: var(--mondrian-red);
-  --on-plane: var(--mondrian-white);
 }
 .mondrian-toast-neutral {
-  --plane: var(--mondrian-background);
-  --on-plane: var(--mondrian-text);
+  --plane: var(--mondrian-border);
 }
 
 /* Slide in from the screen edge the stack sits against; slide back out. */
@@ -154,7 +150,7 @@
   right: 0;
   bottom: 0;
   height: var(--mondrian-grid-width-heavy);
-  background-color: var(--mondrian-black);
+  background-color: var(--mondrian-border);
   transform-origin: left center;
   animation-name: mondrian-toast-drain;
   animation-duration: var(--mondrian-toast-duration);
@@ -182,8 +178,8 @@
   box-sizing: border-box;
   min-height: 32px;
   padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium);
-  background-color: var(--mondrian-white);
-  color: var(--mondrian-black);
+  background-color: var(--mondrian-background);
+  color: var(--mondrian-text);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-radius: 0;
   font-family: inherit;
@@ -210,8 +206,8 @@
 
 .mondrian-toast-action:hover,
 .mondrian-toast-close:hover {
-  background-color: var(--mondrian-black);
-  color: var(--mondrian-white);
+  background-color: var(--mondrian-text);
+  color: var(--mondrian-background);
 }
 
 .mondrian-toast-action:focus-visible,
@@ -234,5 +230,9 @@
 @media (forced-colors: active) {
   .mondrian-toast {
     border-color: CanvasText;
+  }
+  .mondrian-toast-progress {
+    background-color: CanvasText;
+    forced-color-adjust: none;
   }
 }

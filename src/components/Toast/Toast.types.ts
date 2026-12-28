@@ -32,7 +32,7 @@ export interface ToastProps
     React.ComponentPropsWithoutRef<typeof ToastPrimitive.Root>,
     'className' | 'style'
   > {
-  /** Plane color. Default `yellow`. */
+  /** Accent edge color. Default `yellow`. */
   theme?: ToastTheme;
   /**
    * Show a bar along the bottom edge that drains in steps as the toast

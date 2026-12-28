@@ -71,7 +71,7 @@ describe('Card', () => {
       </Card>
     );
     const card = screen.getByTestId('card');
-    // Swatch and bar are CSS pseudo-elements, so only the header exists as a child.
+    // The frame adds no decorative children.
     expect(card.children).toHaveLength(1);
     expect(screen.getByRole('heading', { name: 'Title' })).toBeInTheDocument();
   });

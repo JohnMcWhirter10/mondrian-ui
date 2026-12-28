@@ -1,7 +1,7 @@
 /**
  * Popover Component
  *
- * A rectangle with a heavy bottom rule. Placement
+ * A flush single-line frame. Placement
  * comes from Radix (`side`, `align`). It cuts in and out: no fades, no motion.
  */
 
@@ -9,12 +9,11 @@
   box-sizing: border-box;
   width: max-content;
   max-width: min(320px, calc(100vw - 2rem));
-  padding: var(--mondrian-spacing-medium);
+  padding: var(--mondrian-spacing-regular);
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-radius: 0;
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   font-family: var(--mondrian-font-family);
   font-size: var(--mondrian-font-size-medium);
   z-index: 50;
