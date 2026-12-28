@@ -27,8 +27,9 @@
   text-underline-offset: var(--mondrian-spacing-small);
   border-radius: 0;
   display: inline-block;
-  min-height: 24px;
-  line-height: 24px;
+  min-width: 44px;
+  min-height: 44px;
+  line-height: 44px;
 }
 
 .mondrian-breadcrumb-link:hover {
@@ -57,33 +58,14 @@
   --plane: var(--mondrian-border);
 }
 
-/* Current page: bold with a heavy bar beneath, not color alone. */
+/* Current page: bold with a theme bar beneath, not color alone. */
 .mondrian-breadcrumb-page {
-  position: relative;
   display: inline-block;
   font-weight: 700;
   color: var(--mondrian-text);
   line-height: 24px;
   padding-bottom: var(--mondrian-spacing-small);
-  border-bottom: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
-}
-
-/* Small swatch pinned to the page's top-left corner. Decorative only. */
-.mondrian-breadcrumb-page::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--mondrian-spacing-medium);
-  height: var(--mondrian-grid-width-accent);
-  background-color: var(--plane);
-  pointer-events: none;
-}
-
-@media (forced-colors: active) {
-  .mondrian-breadcrumb-page::before {
-    background-color: Highlight;
-  }
+  border-bottom: var(--mondrian-grid-width-accent) solid var(--plane);
 }
 
 /* Separator is a short black rectangle, not a glyph. */

@@ -1,11 +1,4 @@
-/*
- * NavigationMenu Component
- *
- * A horizontal bar of triggers on one heavy black rule. Panels open beneath
- * it as rectangles and slide by transform, never fade. The open trigger and
- * the current link fill with the plane colour AND are underlined, so state
- * is never colour alone.
- */
+/* NavigationMenu: the selected item keeps its underline and a theme edge. */
 .mondrian-navigation-menu {
   --plane: var(--mondrian-blue);
   --on-plane: var(--mondrian-white);
@@ -36,13 +29,12 @@
 
 .mondrian-navigation-menu-list {
   display: flex;
+  flex-wrap: wrap;
   margin: 0;
   padding: 0;
   list-style: none;
   background-color: var(--mondrian-background);
-  /* Full frame, heavy bottom: same as Tabs and Toolbar */
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
 }
 
@@ -62,8 +54,10 @@
   gap: var(--mondrian-spacing-small);
   box-sizing: border-box;
   min-height: 44px;
-  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium);
+  min-width: 44px;
+  padding: var(--mondrian-spacing-small);
   border: 0;
+  border-block: var(--mondrian-grid-width-heavy) solid transparent;
   border-radius: 0;
   background-color: transparent;
   color: var(--mondrian-text);
@@ -79,8 +73,7 @@
 .mondrian-navigation-menu-list .mondrian-navigation-menu-link[data-active],
 .mondrian-navigation-menu-list
   .mondrian-navigation-menu-link[aria-current='page'] {
-  background-color: var(--plane);
-  color: var(--on-plane);
+  border-bottom-color: var(--plane);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -191,7 +184,6 @@
   height: var(--radix-navigation-menu-viewport-height);
   background-color: var(--mondrian-background);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
   pointer-events: auto;
   margin-top: var(--mondrian-spacing-small);
@@ -226,8 +218,13 @@
   .mondrian-navigation-menu-viewport {
     border-color: CanvasText;
   }
+  .mondrian-navigation-menu-trigger,
+  .mondrian-navigation-menu-list > .mondrian-navigation-menu-item > .mondrian-navigation-menu-link {
+    border-block-color: Canvas;
+  }
   .mondrian-navigation-menu-trigger[data-state='open'],
   .mondrian-navigation-menu-link[data-active] {
+    border-bottom-color: Highlight;
     outline: 2px solid Highlight;
   }
 }

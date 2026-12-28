@@ -1,21 +1,11 @@
-/**
- * Collapsible Component
- *
- * Mirror of the accordion: a base-weight vertical rule on the right and a
- * heavy rule underneath. The bottom rule runs to the right edge and stops
- * short on the left, where one colour swatch is pinned to the corner. Open
- * state is the glyph (+ becomes -) and aria-expanded, never motion.
- */
+/* Collapsible: a leading theme edge and a minus glyph mark expanded sections. */
 
 .mondrian-collapsible {
   --plane: var(--mondrian-blue);
   position: relative;
   box-sizing: border-box;
-  width: calc(100% - 12px);
-  height: fit-content;
-  margin: 0 12px calc(var(--mondrian-grid-width-heavy) + 12px) 0;
-  border-right: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  width: 100%;
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
   font-family: var(--mondrian-font-family);
@@ -37,30 +27,6 @@
   --plane: var(--mondrian-border);
 }
 
-/* Bottom rule: runs to the right edge, stops short on the left */
-.mondrian-collapsible::before {
-  content: '';
-  position: absolute;
-  bottom: calc(var(--mondrian-grid-width-heavy) * -2);
-  left: 48px;
-  right: 0;
-  height: var(--mondrian-grid-width-accent);
-  background-color: var(--mondrian-border);
-  pointer-events: none;
-}
-
-/* Swatch pinned to the bottom-left corner */
-.mondrian-collapsible::after {
-  content: '';
-  position: absolute;
-  bottom: calc(var(--mondrian-grid-width-heavy) * -2);
-  left: 0;
-  width: 48px;
-  height: calc(var(--mondrian-grid-width-heavy) * 2);
-  background-color: var(--plane);
-  pointer-events: none;
-}
-
 .mondrian-collapsible-sm {
   font-size: var(--mondrian-font-size-small);
 }
@@ -77,11 +43,9 @@
   box-sizing: border-box;
   width: 100%;
   min-height: 44px;
-  /* Asymmetric: generous left, tight right */
-  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium)
-    var(--mondrian-spacing-medium) var(--mondrian-spacing-large);
+  padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-regular);
   border: 0;
-  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-left: var(--mondrian-grid-width-heavy) solid transparent;
   border-radius: 0;
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
@@ -113,7 +77,7 @@
 
 .mondrian-collapsible-trigger[data-state='open'] {
   font-weight: bold;
-  box-shadow: inset calc(var(--mondrian-grid-width-heavy) * -2) 0 0 var(--plane);
+  border-left-color: var(--plane);
 }
 
 /* Glyph: + closed, - open. No rotation. */
@@ -139,11 +103,8 @@
   background-color: var(--mondrian-background);
 }
 
-/* Asymmetric inner padding: deep on the right and at the bottom */
 .mondrian-collapsible-content-inner {
-  padding: var(--mondrian-spacing-medium)
-    calc(var(--mondrian-spacing-large) * 2)
-    calc(var(--mondrian-spacing-large) * 1.5) var(--mondrian-spacing-large);
+  padding: 0 var(--mondrian-spacing-large) var(--mondrian-spacing-regular);
   overflow-wrap: anywhere;
 }
 
@@ -175,18 +136,11 @@
 }
 
 @media (forced-colors: active) {
-  .mondrian-collapsible,
-  .mondrian-collapsible-trigger {
+  .mondrian-collapsible {
     border-color: CanvasText;
   }
-  .mondrian-collapsible::before,
-  .mondrian-collapsible::after {
-    background-color: CanvasText;
-    forced-color-adjust: none;
-  }
   .mondrian-collapsible-trigger[data-state='open'] {
-    box-shadow: none;
-    border-right: 6px solid CanvasText;
+    border-left-color: Highlight;
   }
   .mondrian-collapsible-trigger:disabled {
     color: GrayText;

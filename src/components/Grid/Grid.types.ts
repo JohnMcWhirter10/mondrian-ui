@@ -19,8 +19,7 @@ export interface GridProps
   gap?: GridGap;
 
   /**
-   * Draw visible grid lines between items: base weight verticals and
-   * heavy horizontals. Lined items use the same padding and type as Table.
+   * Draw visible grid lines between items: uniform hairlines. Lined items use the same padding and type as Table.
    * @default false
    */
   lines?: boolean;

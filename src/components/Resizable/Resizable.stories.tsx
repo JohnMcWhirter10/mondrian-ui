@@ -35,11 +35,11 @@ type Story = StoryObj<typeof Resizable>;
 export const Default: Story = {
   render: (args) => (
     <Resizable {...args} aria-label="Editor layout">
-      <ResizablePanel defaultSize={30} minSize={15}>
+      <ResizablePanel defaultSize={40} minSize={15}>
         Navigator
       </ResizablePanel>
       <ResizableHandle aria-label="Resize navigator" />
-      <ResizablePanel defaultSize={70}>Canvas</ResizablePanel>
+      <ResizablePanel defaultSize={60}>Canvas</ResizablePanel>
     </Resizable>
   ),
 };

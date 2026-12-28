@@ -1,7 +1,6 @@
 /*
  * Table after Composition II (1930) and the 1937-42 lines.
- * - No box. Horizontal rules cross the whole table; the heavy ones carry the
- *   structure, the thin ones separate rows.
+ * - No box. Horizontal rules cross the whole table at a uniform weight.
  * - One vertical rule after the first column, base weight, running the full
  *   height of the table and stopping at its edge, like the long vertical in
  *   the painting.
@@ -57,9 +56,7 @@
   border: 0;
   border-radius: 0;
   border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
-  /* Asymmetric: tight above, deeper below. */
-  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-large)
-    var(--mondrian-spacing-medium) var(--mondrian-spacing-medium);
+  padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-regular);
   text-align: left;
   vertical-align: top;
   color: var(--mondrian-text);
@@ -72,10 +69,10 @@
   border-right: var(--mondrian-grid-width) solid var(--mondrian-border);
 }
 
-/* Header: heavy rule below. The first header cell is the small plane. */
+/* Header: single rule below. The first header cell is the small plane. */
 .mondrian-table-head {
   font-weight: 700;
-  border-bottom: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
 }
 
 .mondrian-table-header .mondrian-table-head:first-child {
@@ -89,12 +86,12 @@
   background-color: transparent;
 }
 
-/* Footer: the dominant plane, under a heavy rule. */
+/* Footer: the dominant plane, under a single rule. */
 .mondrian-table-footer .mondrian-table-cell {
   font-weight: 700;
   background-color: var(--plane);
   color: var(--on-plane);
-  border-top: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-right: 0;
   border-bottom: 0;
 }

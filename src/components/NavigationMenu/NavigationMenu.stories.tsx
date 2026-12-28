@@ -17,7 +17,7 @@ const meta: Meta<typeof NavigationMenu> = {
     docs: {
       description: {
         component:
-          'A site navigation bar built on `@radix-ui/react-navigation-menu`. Triggers sit on a heavy black rule and open rectangular panels beneath it. Panels slide by transform, never fade, and not at all under reduced motion. Arrow keys, Home, End and focus handling come from Radix. The open trigger and current link fill with the plane and are underlined.',
+          'A site navigation bar built on `@radix-ui/react-navigation-menu`. Triggers share a thin frame and open rectangular panels beneath it. Panels slide by transform, never fade, and not at all under reduced motion. Arrow keys, Home, End and focus handling come from Radix. The open trigger and current link have a theme edge and underline.',
       },
     },
   },
