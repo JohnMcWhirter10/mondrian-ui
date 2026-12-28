@@ -3,7 +3,7 @@ import { Textarea } from './Textarea';
 import { Label } from '../Label/Label';
 
 const frame = {
-  width: '360px',
+  maxWidth: '360px',
   padding: '4px 72px 48px 0',
 };
 
@@ -79,7 +79,7 @@ export const Sizes: Story = {
         flexDirection: 'column',
         alignItems: 'flex-start',
         gap: '28px',
-        width: '360px',
+        maxWidth: '360px',
       }}
     >
       <Textarea size="sm" rows={3} placeholder="Small" />
@@ -96,7 +96,7 @@ export const WithLabel: Story = {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-start',
-        width: '360px',
+        maxWidth: '360px',
         gap: '8px',
       }}
     >
@@ -152,4 +152,8 @@ export const Invalid: Story = {
       </span>
     </div>
   ),
+};
+export const Dark: Story = {
+  args: { 'aria-label': 'Message' },
+  globals: { mode: 'dark' },
 };

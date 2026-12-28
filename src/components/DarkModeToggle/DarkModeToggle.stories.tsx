@@ -55,3 +55,21 @@ export const Sizes: Story = {
 };
 
 export const Disabled: Story = { args: { disabled: true } };
+
+// Start dark so every switch shows its checked theme color immediately.
+export const Themes: Story = {
+  globals: { mode: 'dark' },
+  render: (args) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {(['yellow', 'blue', 'red', 'neutral'] as const).map((theme) => (
+        <DarkModeToggle key={theme} {...args} theme={theme}>
+          Dark mode ({theme})
+        </DarkModeToggle>
+      ))}
+    </div>
+  ),
+};
+
+export const Dark: Story = {
+  globals: { mode: 'dark' },
+};

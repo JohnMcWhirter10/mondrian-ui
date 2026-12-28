@@ -92,3 +92,7 @@ export const Invalid: Story = {
 export const Disabled: Story = {
   args: { id: 'otp-disabled', defaultValue: '123456', disabled: true },
 };
+export const Dark: Story = {
+  args: { id: 'otp-dark' },
+  globals: { mode: 'dark' },
+};

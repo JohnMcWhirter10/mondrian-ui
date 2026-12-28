@@ -3,7 +3,7 @@ import { TimeField } from './TimeField';
 import { Label } from '../Label/Label';
 
 const frame = {
-  width: '280px',
+  maxWidth: '280px',
   padding: '4px 72px 48px 0',
 };
 
@@ -85,7 +85,7 @@ export const Sizes: Story = {
         flexDirection: 'column',
         alignItems: 'flex-start',
         gap: '28px',
-        width: '280px',
+        maxWidth: '280px',
       }}
     >
       <TimeField size="sm" aria-label="Small time" defaultValue="09:30" />
@@ -102,7 +102,7 @@ export const WithLabel: Story = {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-start',
-        width: '280px',
+        maxWidth: '280px',
         gap: '8px',
       }}
     >
@@ -130,7 +130,7 @@ export const Themes: Story = {
         display: 'flex',
         flexDirection: 'column',
         gap: '16px',
-        width: '280px',
+        maxWidth: '280px',
       }}
     >
       {planes.map((theme) => (
@@ -152,7 +152,7 @@ export const Invalid: Story = {
         display: 'flex',
         flexDirection: 'column',
         gap: '8px',
-        width: '280px',
+        maxWidth: '280px',
       }}
     >
       <Label htmlFor="invalid-time" theme="red">
@@ -168,4 +168,7 @@ export const Invalid: Story = {
       </span>
     </div>
   ),
+};
+export const Dark: Story = {
+  globals: { mode: 'dark' },
 };
