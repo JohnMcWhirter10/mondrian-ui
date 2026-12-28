@@ -1,5 +1,5 @@
 /*
- * Grid, sizes, theme swatch, invalid, focus, and disabled live in Input.css.
+ * Grid, sizes, focus accent, invalid, focus, and disabled live in Input.css.
  * This file is only the clock glyph.
  *
  * The glyph is drawn as rectangles so the picker stays a grid. It is a mask
@@ -11,8 +11,8 @@
   /* Hit box is 24px (WCAG 2.5.8). The drawn glyph is 16px inside it. */
   --mondrian-time-field-icon-size: 24px;
   --mondrian-time-field-glyph-size: 16px;
-  /* Room for the glyph on the right. Input.css reads this. */
-  --field-pad-right: calc(
+  /* Reserve space for the native picker. */
+  --mondrian-picker-padding: calc(
     var(--mondrian-time-field-icon-size) + var(--mondrian-spacing-small) * 2
   );
   position: relative;

@@ -1,14 +1,6 @@
-/*
- * The trigger is a white (black in dark mode) plane inside a black grid:
- * base-weight verticals, a heavy bottom bar, and a flat swatch of the theme
- * plane on the bar at the left edge. Hover leaves the
- * trigger where it is (issue #58). Focus draws the standard outline.
- */
+/* The theme accents focus, never the text. Invalid fields gain a thick left edge. */
 .mondrian-select-trigger {
-  --field-pad-top: var(--mondrian-spacing-small);
-  --field-pad-bottom: var(--mondrian-spacing-large);
-  --field-pad-left: var(--mondrian-spacing-large);
-  --field-swatch: var(--mondrian-spacing-medium);
+  padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-regular);
   --plane: var(--mondrian-border);
   display: flex;
   align-items: center;
@@ -18,16 +10,9 @@
   width: 100%;
   min-height: 44px;
   margin: 0;
-  padding: var(--field-pad-top) var(--mondrian-spacing-medium)
-    var(--field-pad-bottom) var(--field-pad-left);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
   background-color: var(--mondrian-background);
-  background-image: linear-gradient(var(--plane), var(--plane));
-  background-repeat: no-repeat;
-  background-position: left bottom;
-  background-size: 28% var(--field-swatch);
   color: var(--mondrian-text);
   font-family: var(--mondrian-font-family);
   font-size: var(--mondrian-font-size-medium);
@@ -39,23 +24,17 @@
 }
 
 .mondrian-select-trigger-sm {
-  --field-pad-bottom: var(--mondrian-spacing-medium);
-  --field-pad-left: var(--mondrian-spacing-medium);
-  --field-swatch: var(--mondrian-spacing-small);
+  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium);
   min-height: 32px;
   font-size: var(--mondrian-font-size-small);
 }
 
 .mondrian-select-trigger-lg {
-  --field-pad-top: var(--mondrian-spacing-medium);
-  --field-pad-bottom: calc(
-    var(--mondrian-spacing-large) + var(--mondrian-spacing-medium)
-  );
+  padding: var(--mondrian-spacing-regular) var(--mondrian-spacing-large);
   min-height: 52px;
   font-size: var(--mondrian-font-size-large);
 }
 
-/* The theme names the swatch plane. The trigger itself stays black on white. */
 .mondrian-select-trigger-blue {
   --plane: var(--mondrian-blue);
 }
@@ -76,36 +55,19 @@
   --plane: var(--mondrian-border);
 }
 
-/*
- * Invalid. Color is never the only cue: the left vertical doubles to a
- * heavy bar, the swatch runs the full length of the bottom bar, and the
- * state is exposed as aria-invalid.
- */
 .mondrian-select-trigger[aria-invalid='true'] {
   --plane: var(--mondrian-error);
-  border-left-width: calc(var(--mondrian-grid-width-heavy) * 2);
-  padding-left: calc(
-    var(--field-pad-left) -
-      (var(--mondrian-grid-width-heavy) * 2 - var(--mondrian-grid-width))
-  );
-  background-size: 100% var(--field-swatch);
+  border-left: var(--mondrian-grid-width-heavy) solid var(--plane);
 }
 
 .mondrian-select-trigger:focus-visible {
+  box-shadow: inset 0 calc(-1 * var(--mondrian-grid-width-accent)) var(--plane);
   outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
   outline-offset: var(--mondrian-focus-offset);
 }
 
 /* Disabled: a double rule, a flat plane and regular weight text. Same space as enabled. */
 .mondrian-select-trigger[data-disabled] {
-  border-width: 1px;
-  padding: calc(var(--field-pad-top) + calc(var(--mondrian-grid-width) - 1px))
-    calc(
-      var(--mondrian-spacing-medium) + calc(var(--mondrian-grid-width) - 1px)
-    )
-    calc(var(--field-pad-bottom) + calc(var(--mondrian-grid-width-heavy) - 1px))
-    calc(var(--field-pad-left) + calc(var(--mondrian-grid-width) - 1px));
-  background-image: none;
   box-shadow:
     inset 0 0 0 1px var(--mondrian-background),
     inset 0 0 0 2px var(--mondrian-border);
@@ -150,7 +112,7 @@
   z-index: 50;
 }
 
-/* White text on red, blue, and success planes. Black text on yellow. */
+/* Use black text on yellow and success planes. */
 .mondrian-select-content-blue {
   --plane: var(--mondrian-blue);
   --on-plane: var(--mondrian-white);

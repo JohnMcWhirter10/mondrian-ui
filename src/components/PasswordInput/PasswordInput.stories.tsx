@@ -15,7 +15,7 @@ const meta: Meta<typeof PasswordInput> = {
     docs: {
       description: {
         component: `
-A password field and a show/hide button inside one rectangle: a white plane, a black grid, a heavy bottom bar, and a flat swatch of the theme plane. The default plane is blue.
+A password field and a show/hide button inside one rectangle: a thin frame with a theme accent on focus.
 
 The button's name is "Show password" or "Hide password". Hover lifts only that cell up and to the left, leaving a hard shadow at its resting spot, and pressing drops it back onto that spot. No color change, and nothing leaves the rectangle. The rectangle does not move. Focus draws the standard outline. Place a Label beside it; this component has no label of its own.
         `,
@@ -27,7 +27,7 @@ The button's name is "Show password" or "Hide password". Hover lifts only that c
     theme: {
       control: 'select',
       options: ['neutral', 'blue', 'red', 'yellow', 'green'],
-      description: 'Plane color of the swatch on the bottom bar',
+      description: 'Accent color inside the focus ring',
       table: { defaultValue: { summary: 'blue' } },
     },
     size: {

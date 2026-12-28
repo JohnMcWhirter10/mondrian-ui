@@ -15,9 +15,9 @@ const meta: Meta<typeof Textarea> = {
     docs: {
       description: {
         component: `
-A multiline field: a white plane inside a black grid, with a heavy bottom bar and a flat swatch of the theme plane on that bar.
+A multiline field: a thin frame with a theme accent on focus.
 
-Hover does not move it. Focus draws the standard outline. An invalid field (aria-invalid) doubles its left bar and runs the swatch the full length of the bottom bar. Rows pass through to the native element, and the field resizes vertically only. Place a Label beside it; this component has no label of its own.
+Hover does not move it. Focus draws the standard outline. An invalid field (aria-invalid) has a thicker left edge. Rows pass through to the native element, and the field resizes vertically only. Place a Label beside it; this component has no label of its own.
         `,
       },
     },
@@ -27,7 +27,7 @@ Hover does not move it. Focus draws the standard outline. An invalid field (aria
     theme: {
       control: 'select',
       options: ['blue', 'neutral', 'red', 'green', 'yellow'],
-      description: 'Plane color of the swatch on the bottom bar.',
+      description: 'Accent color inside the focus ring',
       table: {
         defaultValue: { summary: 'blue' },
       },

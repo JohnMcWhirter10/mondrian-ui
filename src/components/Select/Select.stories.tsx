@@ -19,7 +19,7 @@ const meta: Meta<typeof Select> = {
     docs: {
       description: {
         component:
-          'A white plane inside a black grid: heavy bottom bar, a flat swatch of the theme plane on that bar, and one line running past the bottom edge. Hover does not move it; focus draws the standard outline. Pass theme to SelectTrigger and SelectContent. The highlighted item gets the theme plane plus a heavy left bar, and the selected item is bold with a filled square. Set aria-invalid on the trigger for an error: the left bar doubles and the swatch runs the full length of the bottom bar.',
+          'A thin frame with a theme accent on focus. Hover does not move it; focus draws the standard outline. Pass theme to SelectTrigger and SelectContent. The highlighted item gets the theme plane plus a heavy left bar, and the selected item is bold with a filled square. Set aria-invalid on the trigger for an error: the left edge thickens.',
       },
     },
   },
