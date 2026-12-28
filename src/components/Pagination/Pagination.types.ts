@@ -23,7 +23,7 @@ export type PaginationProps = Omit<
   variant?: PaginationVariant;
   /**
    * Colour of the current page
-   * @default "red"
+   * @default "blue"
    */
   theme?: PaginationTheme;
   /**

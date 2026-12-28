@@ -17,7 +17,7 @@ const meta: Meta<typeof InputGroup> = {
     docs: {
       description: {
         component: `
-A field with start and end slots inside one rectangle: a white plane, a black grid, a heavy bottom bar, and a flat swatch of the theme plane. The default plane is noncolor.
+A field with start and end slots inside one rectangle: a white plane, a black grid, a heavy bottom bar, and a flat swatch of the theme plane. The default plane is blue.
 
 Slots take an icon, text, or a button as children. A button in a slot is a cell of the grid: it has no border of its own and it does not move the rectangle. Hover leaves the group where it is. Focus draws the standard outline. Place a Label beside the field; the group has no label of its own.
         `,
@@ -30,7 +30,7 @@ Slots take an icon, text, or a button as children. A button in a slot is a cell 
       control: 'select',
       options: ['neutral', 'blue', 'red', 'yellow', 'green'],
       description: 'Plane color of the swatch on the bottom bar',
-      table: { defaultValue: { summary: 'neutral' } },
+      table: { defaultValue: { summary: 'blue' } },
     },
     size: {
       control: 'select',
@@ -40,7 +40,7 @@ Slots take an icon, text, or a button as children. A button in a slot is a cell 
     },
   },
   args: {
-    theme: 'neutral',
+    theme: 'blue',
     size: 'default',
   },
   decorators: [
@@ -123,7 +123,7 @@ export const Sizes: Story = {
   ),
 };
 
-export const Planes: Story = {
+export const Themes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
       {(['neutral', 'blue', 'red', 'yellow', 'green'] as const).map((theme) => (
@@ -161,4 +161,9 @@ export const Disabled: Story = {
       </InputGroupSlot>
     </InputGroup>
   ),
+};
+
+export const Dark: Story = {
+  ...Default,
+  globals: { mode: 'dark' },
 };

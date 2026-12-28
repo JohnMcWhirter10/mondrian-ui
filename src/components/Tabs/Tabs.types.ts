@@ -6,7 +6,7 @@ export type TabsTheme = ComponentTheme;
 export type TabsProps = Omit<TabsPrimitive.TabsProps, 'className'> & {
   /**
    * Colour of the active tab
-   * @default "yellow"
+   * @default "blue"
    */
   theme?: TabsTheme;
 };

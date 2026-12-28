@@ -16,9 +16,8 @@ export type PasswordInputProps = Omit<
   id: string;
 
   /**
-   * Plane color of the swatch on the bottom bar. The default is the noncolor
-   * grid: black on white, white on black in dark mode.
-   * @default "neutral"
+   * Plane color of the swatch on the bottom bar.
+   * @default "blue"
    */
   theme?: ComponentTheme;
 

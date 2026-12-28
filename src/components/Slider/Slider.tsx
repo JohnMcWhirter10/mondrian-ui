@@ -11,7 +11,7 @@ import './Slider.css';
 const Slider = React.forwardRef<
   React.ElementRef<typeof SliderPrimitive.Root>,
   SliderProps
->(({ theme = 'red', defaultValue, value, min = 0, ...props }, ref) => {
+>(({ theme = 'blue', defaultValue, value, min = 0, ...props }, ref) => {
   // The root is a plain span, so a lone thumb needs the name itself.
   const single = (value ?? defaultValue ?? [min]).length === 1;
   const name = single

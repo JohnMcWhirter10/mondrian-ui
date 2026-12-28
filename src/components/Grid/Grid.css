@@ -1,6 +1,4 @@
 .mondrian-grid {
-  --plane: var(--mondrian-border);
-  position: relative;
   display: grid;
   box-sizing: border-box;
   border-radius: 0;
@@ -9,19 +7,23 @@
 }
 
 .mondrian-grid-blue {
-  --plane: var(--mondrian-blue);
+  --mondrian-grid-plane: var(--mondrian-blue);
+  --mondrian-grid-on-plane: var(--mondrian-white);
 }
 
 .mondrian-grid-red {
-  --plane: var(--mondrian-red);
+  --mondrian-grid-plane: var(--mondrian-red);
+  --mondrian-grid-on-plane: var(--mondrian-white);
 }
 
 .mondrian-grid-yellow {
-  --plane: var(--mondrian-yellow);
+  --mondrian-grid-plane: var(--mondrian-yellow);
+  --mondrian-grid-on-plane: var(--mondrian-black);
 }
 
 .mondrian-grid-neutral {
-  --plane: var(--mondrian-border);
+  --mondrian-grid-plane: var(--mondrian-border);
+  --mondrian-grid-on-plane: var(--mondrian-background);
 }
 
 .mondrian-grid-gap-none {
@@ -59,30 +61,26 @@
 .mondrian-grid-lines > .mondrian-grid-item {
   border-left: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-top: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-large)
+    var(--mondrian-spacing-medium) var(--mondrian-spacing-medium);
+  font-size: var(--mondrian-font-size-small);
+  overflow-wrap: anywhere;
 }
 
-/* Heavy cap bar sits on the top left edge. Decorative only. */
-.mondrian-grid-lines::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--mondrian-grid-width-accent) * -1);
-  left: 0;
-  width: 40%;
-  height: var(--mondrian-grid-width-accent);
-  background-color: var(--plane);
-  pointer-events: none;
+.mondrian-grid-lines > .mondrian-grid-item:first-child {
+  background-color: var(--mondrian-grid-plane);
+  color: var(--mondrian-grid-on-plane);
 }
 
 @media (forced-colors: active) {
-  .mondrian-grid-lines {
-    border-color: CanvasText;
-  }
-
+  .mondrian-grid-lines,
   .mondrian-grid-lines > .mondrian-grid-item {
     border-color: CanvasText;
   }
 
-  .mondrian-grid-lines::before {
-    background-color: CanvasText;
+  .mondrian-grid-lines > .mondrian-grid-item:first-child {
+    background-color: Canvas;
+    color: CanvasText;
+    border-left: var(--mondrian-grid-width-heavy) solid Highlight;
   }
 }

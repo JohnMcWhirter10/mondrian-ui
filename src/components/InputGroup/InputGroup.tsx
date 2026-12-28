@@ -7,7 +7,7 @@ import {
 import './InputGroup.css';
 
 const InputGroup = React.forwardRef<HTMLDivElement, InputGroupProps>(
-  ({ theme = 'neutral', size = 'default', ...props }, ref) => {
+  ({ theme = 'blue', size = 'default', ...props }, ref) => {
     const className = [
       'mondrian-input-group',
       `mondrian-input-group-${theme}`,

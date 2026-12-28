@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '../Table';
 import { Grid, GridItem } from './Grid';
 
 const meta: Meta<typeof Grid> = {
@@ -10,7 +11,7 @@ const meta: Meta<typeof Grid> = {
     docs: {
       description: {
         component: `
-A layout primitive for placing planes on a rectangular grid. Unlike Box, it is not a bordered flex container: it only defines columns and gap. Items bound their plane with the black grid line, and may span columns and rows so an uneven composition is possible.
+Grid arranges content without table semantics. By default, items are unlined and unpadded. Enable lines for a continuous mesh with Table spacing, small type and a themed first item. Use Table for tabular data.
         `,
       },
     },
@@ -25,7 +26,7 @@ A layout primitive for placing planes on a rectangular grid. Unlike Box, it is n
     theme: {
       control: 'select',
       options: ['blue', 'neutral', 'red', 'yellow'],
-      description: 'Plane color',
+      description: 'First item color when lines are on',
       table: { defaultValue: { summary: 'neutral' } },
     },
     columns: {
@@ -36,7 +37,7 @@ A layout primitive for placing planes on a rectangular grid. Unlike Box, it is n
     gap: {
       control: 'select',
       options: ['none', 'small', 'medium', 'large'],
-      description: 'Gap from the spacing scale',
+      description: 'Spacing between items; ignored when lines are on',
       table: { defaultValue: { summary: 'none' } },
     },
   },
@@ -46,77 +47,87 @@ A layout primitive for placing planes on a rectangular grid. Unlike Box, it is n
 export default meta;
 type Story = StoryObj<typeof Grid>;
 
-const cell = { padding: '16px' };
-
 export const Default: Story = {
   render: (args) => (
     <Grid {...args}>
-      <GridItem span={8}>
-        <div style={cell}>Span 8</div>
-      </GridItem>
-      <GridItem span={4}>
-        <div style={cell}>Span 4</div>
-      </GridItem>
-      <GridItem span={3}>
-        <div style={cell}>Span 3</div>
-      </GridItem>
-      <GridItem span={9}>
-        <div style={cell}>Span 9</div>
-      </GridItem>
+      <GridItem span={8}>Span 8</GridItem>
+      <GridItem span={4}>Span 4</GridItem>
+      <GridItem span={3}>Span 3</GridItem>
+      <GridItem span={9}>Span 9</GridItem>
     </Grid>
   ),
 };
 
 export const Composition: Story = {
   render: () => (
-    <Grid columns={4} gap="small">
-      <GridItem span={2} rowSpan={2}>
-        <div style={{ ...cell, minHeight: '120px' }}>Large plane</div>
-      </GridItem>
-      <GridItem span={2}>
-        <div style={cell}>Upper</div>
-      </GridItem>
-      <GridItem>
-        <div style={cell}>A</div>
-      </GridItem>
-      <GridItem>
-        <div style={cell}>B</div>
-      </GridItem>
+    <Grid columns={4} lines>
+      <GridItem span={2} rowSpan={2}>Large plane</GridItem>
+      <GridItem span={2}>Upper</GridItem>
+      <GridItem>A</GridItem>
+      <GridItem>B</GridItem>
     </Grid>
   ),
 };
 
 export const Lines: Story = {
-  render: () => (
-    <div style={{ padding: '8px 8px 8px 16px' }}>
-      <Grid columns={3} lines>
-        <GridItem span={2}>
-          <div style={cell}>Two</div>
-        </GridItem>
-        <GridItem>
-          <div style={cell}>One</div>
-        </GridItem>
-        <GridItem span={3}>
-          <div style={cell}>Three</div>
-        </GridItem>
-      </Grid>
-    </div>
+  args: { columns: 3, lines: true },
+  render: (args) => (
+    <Grid {...args}>
+      <GridItem span={2}>Two</GridItem>
+      <GridItem>One</GridItem>
+      <GridItem span={3}>Three</GridItem>
+    </Grid>
   ),
 };
 
 export const Themes: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 24, padding: '8px 8px 8px 16px' }}>
+    <Grid columns={1} gap="large">
       {(['blue', 'neutral', 'red', 'yellow'] as const).map((theme) => (
         <Grid key={theme} columns={2} lines theme={theme}>
-          <GridItem>
-            <div style={cell}>{theme}</div>
-          </GridItem>
-          <GridItem>
-            <div style={cell}>Cap</div>
-          </GridItem>
+          <GridItem>{theme}</GridItem>
+          <GridItem>Content</GridItem>
         </Grid>
       ))}
-    </div>
+    </Grid>
+  ),
+};
+
+export const Dark: Story = {
+  ...Themes,
+  globals: { mode: 'dark' },
+};
+
+export const TableAndGrid: Story = {
+  args: { theme: 'blue' },
+  render: ({ theme }) => (
+    <Grid columns="repeat(auto-fit, minmax(min(100%, 18rem), 1fr))" gap="large">
+      <GridItem>
+        <h3>Table</h3>
+        <Table theme={theme} aria-label="Inventory">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Material</TableHead>
+              <TableHead>Quantity</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>Canvas</TableCell>
+              <TableCell>12</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </GridItem>
+      <GridItem>
+        <h3>Lined Grid</h3>
+        <Grid columns={2} lines theme={theme}>
+          <GridItem>Material</GridItem>
+          <GridItem>Quantity</GridItem>
+          <GridItem>Canvas</GridItem>
+          <GridItem>12</GridItem>
+        </Grid>
+      </GridItem>
+    </Grid>
   ),
 };

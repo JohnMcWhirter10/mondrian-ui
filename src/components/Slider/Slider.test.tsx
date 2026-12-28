@@ -74,7 +74,7 @@ describe('Slider', () => {
     themes: PLANE_THEMES_WITH_GREEN,
     render: (theme) => <Slider theme={theme} defaultValue={[10]} />,
     classFor: (theme) => `mondrian-slider-${theme}`,
-    defaultTheme: 'red',
+    defaultTheme: 'blue',
   });
 
   itForwardsRef<HTMLSpanElement>({

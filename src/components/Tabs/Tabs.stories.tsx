@@ -52,7 +52,15 @@ const Demo = (args: React.ComponentProps<typeof Tabs>) => (
 
 export const Default: Story = { render: (args) => <Demo {...args} /> };
 
-export const Blue: Story = { render: () => <Demo theme="blue" /> };
+export const Themes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--mondrian-spacing-large)' }}>
+      {(['blue', 'neutral', 'red', 'yellow', 'green'] as const).map((theme) => (
+        <Demo key={theme} theme={theme} />
+      ))}
+    </div>
+  ),
+};
 
 export const Vertical: Story = {
   render: () => <Demo orientation="vertical" />,

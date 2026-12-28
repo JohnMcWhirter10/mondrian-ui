@@ -64,6 +64,13 @@ describe('Pagination', () => {
     ).toBeInTheDocument();
   });
 
+  it('defaults to blue for the current page', () => {
+    render(<Pagination page={2} pageCount={3} onPageChange={() => {}} />);
+    expect(screen.getByRole('button', { name: 'Page 2' })).toHaveClass(
+      'mondrian-button-blue'
+    );
+  });
+
   it('marks the current page with aria-current', () => {
     render(<Pagination page={2} pageCount={3} onPageChange={() => {}} />);
     expect(screen.getByRole('button', { name: 'Page 2' })).toHaveAttribute(

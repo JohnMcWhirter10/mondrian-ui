@@ -40,7 +40,7 @@ function Group({
 describe('InputGroup', () => {
   itAppliesThemeClasses({
     themes: PLANE_THEMES_WITH_GREEN,
-    defaultTheme: 'neutral',
+    defaultTheme: 'blue',
     render: (theme) => <Group theme={theme} />,
     classFor: (theme) => `mondrian-input-group-${theme}`,
   });
@@ -70,7 +70,7 @@ describe('InputGroup', () => {
     expect(field).toHaveAttribute('id', 'site');
     expect(field).toHaveClass('mondrian-input-group-input');
     expect(field.parentElement).toHaveClass('mondrian-input-group');
-    expect(field.parentElement).toHaveClass('mondrian-input-group-neutral');
+    expect(field.parentElement).toHaveClass('mondrian-input-group-blue');
     expect(screen.getByText('https://')).toHaveClass(
       'mondrian-input-group-slot-start'
     );

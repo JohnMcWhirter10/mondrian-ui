@@ -118,7 +118,7 @@ describe('Tabs', () => {
 
   itAppliesThemeClasses({
     themes: PLANE_THEMES_WITH_GREEN,
-    defaultTheme: 'yellow',
+    defaultTheme: 'blue',
     render: (theme) => (
       <Tabs defaultValue="a" theme={theme}>
         <TabsList>

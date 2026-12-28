@@ -15,7 +15,7 @@ const meta: Meta<typeof PasswordInput> = {
     docs: {
       description: {
         component: `
-A password field and a show/hide button inside one rectangle: a white plane, a black grid, a heavy bottom bar, and a flat swatch of the theme plane. The default plane is noncolor.
+A password field and a show/hide button inside one rectangle: a white plane, a black grid, a heavy bottom bar, and a flat swatch of the theme plane. The default plane is blue.
 
 The button's name is "Show password" or "Hide password". Hover lifts only that cell up and to the left, leaving a hard shadow at its resting spot, and pressing drops it back onto that spot. No color change, and nothing leaves the rectangle. The rectangle does not move. Focus draws the standard outline. Place a Label beside it; this component has no label of its own.
         `,
@@ -28,7 +28,7 @@ The button's name is "Show password" or "Hide password". Hover lifts only that c
       control: 'select',
       options: ['neutral', 'blue', 'red', 'yellow', 'green'],
       description: 'Plane color of the swatch on the bottom bar',
-      table: { defaultValue: { summary: 'neutral' } },
+      table: { defaultValue: { summary: 'blue' } },
     },
     size: {
       control: 'select',
@@ -41,7 +41,7 @@ The button's name is "Show password" or "Hide password". Hover lifts only that c
   },
   args: {
     id: 'password',
-    theme: 'neutral',
+    theme: 'blue',
     size: 'default',
     placeholder: 'Password',
     autoComplete: 'current-password',
@@ -91,7 +91,7 @@ export const Sizes: Story = {
   ),
 };
 
-export const Planes: Story = {
+export const Themes: Story = {
   render: () => (
     <div
       style={{
@@ -124,4 +124,9 @@ export const Invalid: Story = {
 
 export const Disabled: Story = {
   args: { id: 'password-disabled', disabled: true, defaultValue: 'hidden' },
+};
+
+export const Dark: Story = {
+  ...Default,
+  globals: { mode: 'dark' },
 };

@@ -5,7 +5,7 @@ import './PasswordInput.css';
 const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
   (
     {
-      theme = 'neutral',
+      theme = 'blue',
       size = 'default',
       id,
       visible: visibleProp,

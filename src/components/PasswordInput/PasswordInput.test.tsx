@@ -11,7 +11,7 @@ import { PasswordInput } from './index';
 describe('PasswordInput', () => {
   itAppliesThemeClasses({
     themes: PLANE_THEMES_WITH_GREEN,
-    defaultTheme: 'neutral',
+    defaultTheme: 'blue',
     render: (theme) => (
       <PasswordInput id="pw" theme={theme} aria-label="Password" />
     ),

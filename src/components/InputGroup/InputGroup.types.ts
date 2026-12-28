@@ -10,9 +10,8 @@ export type InputGroupProps = Omit<
   'className'
 > & {
   /**
-   * Plane color of the swatch on the bottom bar. The default is the noncolor
-   * grid.
-   * @default "neutral"
+   * Plane color of the swatch on the bottom bar.
+   * @default "blue"
    */
   theme?: ComponentTheme;
 

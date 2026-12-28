@@ -10,14 +10,13 @@ const Grid = React.forwardRef<HTMLDivElement, GridProps>(
       gap = 'none',
       lines = false,
       theme = 'neutral',
-      style,
       ...props
     },
     ref
   ) => {
     const gridClassName = [
       'mondrian-grid',
-      `mondrian-grid-gap-${gap}`,
+      `mondrian-grid-gap-${lines ? 'none' : gap}`,
       `mondrian-grid-${theme}`,
       lines ? 'mondrian-grid-lines' : '',
     ]
@@ -29,11 +28,10 @@ const Grid = React.forwardRef<HTMLDivElement, GridProps>(
         typeof columns === 'number'
           ? `repeat(${columns}, minmax(0, 1fr))`
           : columns,
-      ...style,
     };
 
     return (
-      <div ref={ref} className={gridClassName} style={gridStyle} {...props}>
+      <div {...props} ref={ref} className={gridClassName} style={gridStyle}>
         {children}
       </div>
     );
@@ -43,19 +41,18 @@ const Grid = React.forwardRef<HTMLDivElement, GridProps>(
 Grid.displayName = 'Grid';
 
 const GridItem = React.forwardRef<HTMLDivElement, GridItemProps>(
-  ({ children, span, rowSpan, style, ...props }, ref) => {
+  ({ children, span, rowSpan, ...props }, ref) => {
     const itemStyle: React.CSSProperties = {
       ...(span ? { gridColumn: `span ${span} / span ${span}` } : {}),
       ...(rowSpan ? { gridRow: `span ${rowSpan} / span ${rowSpan}` } : {}),
-      ...style,
     };
 
     return (
       <div
+        {...props}
         ref={ref}
         className="mondrian-grid-item"
         style={itemStyle}
-        {...props}
       >
         {children}
       </div>
