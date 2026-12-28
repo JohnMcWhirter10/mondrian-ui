@@ -60,6 +60,18 @@ const contrastRatio = (a: string, b: string) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
+test('success Badge uses a contrasting pair in both modes and keeps a forced-colors cue', () => {
+  const css = fs.readFileSync(path.join(components, 'Badge/Badge.css'), 'utf8');
+  const [base, forced] = css.split('@media (forced-colors: active)');
+  const success = base.split('.mondrian-badge-green {')[1]?.split('}')[0] ?? '';
+  expect(success).toContain('background-color: var(--mondrian-success)');
+  expect(success).toContain('color: var(--mondrian-black)');
+  expect(forced).toMatch(/\.mondrian-badge-green[^{]*\{[^}]*border-left:[^;]*Highlight/);
+  const tokens = fs.readFileSync(path.resolve(__dirname, '../themes/tokens.css'), 'utf8');
+  const green = tokens.match(/--mondrian-success:\s*(#[0-9a-f]{6})/i)?.[1] ?? '';
+  expect(contrastRatio(green, '#000000')).toBeGreaterThanOrEqual(4.5);
+});
+
 test('structural gray tokens pass WCAG AA in light and dark modes', () => {
   const tokens = fs.readFileSync(
     path.resolve(__dirname, '../themes/tokens.css'),

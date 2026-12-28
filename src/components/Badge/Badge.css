@@ -41,6 +41,11 @@
   color: var(--mondrian-black);
 }
 
+.mondrian-badge-green {
+  background-color: var(--mondrian-success);
+  color: var(--mondrian-black);
+}
+
 /* Noncolor plane follows the mode: black on white, white on black. */
 .mondrian-badge-neutral {
   background-color: var(--mondrian-background);
@@ -57,6 +62,7 @@
   /* Planes drop out in forced colors; keep the theme visible as a bar. */
   .mondrian-badge-red,
   .mondrian-badge-blue,
+  .mondrian-badge-green,
   .mondrian-badge-yellow {
     border-left: var(--mondrian-grid-width-accent) solid Highlight;
   }

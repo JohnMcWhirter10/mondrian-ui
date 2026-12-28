@@ -11,7 +11,7 @@ const meta: Meta<typeof Badge> = {
         component: `
 A static status label drawn as one rectangular plane.
 
-The single rule follows the mode. Each size fits the label with balanced padding. Red, blue, and yellow are the primary planes. Neutral follows the mode. Text stays on the readable side of its plane: white on red and blue, black on yellow and white.
+The single rule follows the mode. Each size fits the label with balanced padding. Red, blue, and yellow are the primary planes. Neutral follows the mode. Reserve green for confirmed success and always state the status in text.
         `,
       },
     },
@@ -20,7 +20,7 @@ The single rule follows the mode. Each size fits the label with balanced padding
   argTypes: {
     theme: {
       control: 'select',
-      options: ['blue', 'neutral', 'red', 'yellow'],
+      options: ['blue', 'neutral', 'red', 'yellow', 'green'],
       description: 'The single color plane behind the label',
       table: {
         defaultValue: { summary: 'blue' },
@@ -50,6 +50,16 @@ export default meta;
 type Story = StoryObj<typeof Badge>;
 
 export const Default: Story = {};
+
+export const ProjectStatus: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+      <Badge theme="green">Deployed</Badge>
+      <Badge theme="yellow">In Progress</Badge>
+      <Badge theme="neutral">Archived</Badge>
+    </div>
+  ),
+};
 
 export const Planes: Story = {
   render: () => (
@@ -124,9 +134,9 @@ export const BesideATitle: Story = {
 export const Themes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-      {(['blue', 'neutral', 'red', 'yellow'] as const).map((theme) => (
+      {(['blue', 'neutral', 'red', 'yellow', 'green'] as const).map((theme) => (
         <Badge key={theme} theme={theme}>
-          {theme}
+          {theme === 'green' ? 'Deployed' : theme}
         </Badge>
       ))}
     </div>

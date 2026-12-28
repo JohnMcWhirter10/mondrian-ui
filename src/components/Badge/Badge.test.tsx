@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import {
-  PLANE_THEMES,
+  PLANE_THEMES_WITH_GREEN,
   itAppliesThemeClasses,
   itForwardsRef,
   itPassesThroughAttributes,
@@ -35,6 +35,14 @@ describe('Badge', () => {
     expect(screen.getByText('Large')).toHaveClass('mondrian-badge-lg');
   });
 
+  test.each(['sm', 'default', 'lg'] as const)('keeps %s success labels static', (size) => {
+    render(<Badge theme="green" size={size}>Deployed</Badge>);
+    const badge = screen.getByText('Deployed');
+    expect(badge).toHaveClass('mondrian-badge-green');
+    expect(badge).not.toHaveAttribute('role');
+    expect(badge).not.toHaveAttribute('aria-live');
+  });
+
   itForwardsRef<HTMLSpanElement>({
     render: (ref) => <Badge ref={ref}>Ref</Badge>,
     tagName: 'SPAN',
@@ -46,7 +54,7 @@ describe('Badge', () => {
   });
 
   itAppliesThemeClasses({
-    themes: PLANE_THEMES,
+    themes: PLANE_THEMES_WITH_GREEN,
     defaultTheme: 'blue',
     render: (theme) => <Badge theme={theme}>Status</Badge>,
     classFor: (theme) => `mondrian-badge-${theme}`,
