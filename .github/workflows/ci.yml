@@ -21,3 +21,12 @@ jobs:
       - run: npm run lint:mondrian:ci
       - run: npm test -- --coverage
       - run: npm run build
+      - name: Verify client directives on both package entries
+        run: |
+          node <<'NODE'
+          const { main, module: esm } = require('./package.json');
+          for (const file of [main, esm]) {
+            const code = require('node:fs').readFileSync(file, 'utf8');
+            require('node:assert').match(code, /^(['"])use client\1;/, file);
+          }
+          NODE

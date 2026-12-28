@@ -31,6 +31,8 @@ export default defineConfig({
       fileName: (format) => path.basename(format === 'es' ? pkg.module : pkg.main),
     },
     rollupOptions: {
+      // The single public entry contains React context and interactive components.
+      output: { banner: "'use client';" },
       // Consumers install dependencies themselves, so none are bundled. Match
       // subpaths too (react/jsx-runtime, @radix-ui/react-slot/...).
       external: (id) =>
