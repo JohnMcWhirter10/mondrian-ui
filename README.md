@@ -12,7 +12,9 @@ npm install mondrian-ui react react-dom
 
 ## Quick Start
 
-Import the stylesheet once, and wrap your app in `ThemeProvider`. Every component reads its colors from it.
+Import `mondrian-ui/style.css` once. It provides static tokens before hydration; ordinary components do not require a provider. Use `ThemeProvider` for `useTheme` and `DarkModeToggle`.
+
+If another library owns color mode, have it set `data-theme="light"` or `data-theme="dark"` on `<html>` instead of mounting a second provider. This also covers portalled content. Without an explicit attribute, the tokens follow the OS. For a saved preference that differs from the OS, set the attribute before first paint (for example, from a server cookie); React reads local storage only after mount.
 
 ```jsx
 import 'mondrian-ui/style.css';
