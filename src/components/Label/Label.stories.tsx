@@ -6,6 +6,7 @@ import { Input } from '../Input/Input';
 const meta: Meta<typeof Label> = {
   title: 'Forms/Label',
   component: Label,
+  tags: ['autodocs'],
   parameters: {
     layout: 'centered',
     docs: {
@@ -118,4 +119,8 @@ export const AsChild: Story = {
       </button>
     </Label>
   ),
+};
+
+export const Dark: Story = {
+  globals: { mode: 'dark' },
 };
