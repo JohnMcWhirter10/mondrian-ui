@@ -36,7 +36,7 @@ const Plane = ({ color }: { color: string }) => (
 
 export const Default: Story = {
   render: (args) => (
-    <div style={{ width: '320px' }}>
+    <div style={{ maxWidth: '320px' }}>
       <AspectRatio {...args}>
         <Plane color="var(--mondrian-blue)" />
       </AspectRatio>

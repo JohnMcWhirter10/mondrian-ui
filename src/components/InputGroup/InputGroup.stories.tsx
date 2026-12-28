@@ -5,8 +5,8 @@ import { Plus } from '../icons/Plus';
 import { InputGroup, InputGroupInput, InputGroupSlot } from './InputGroup';
 
 const frame = {
-  width: '360px',
-  padding: '4px 72px 48px 0',
+  maxWidth: '360px',
+  padding: '4px 0 48px',
 };
 
 const meta: Meta<typeof InputGroup> = {

@@ -19,8 +19,8 @@ export default {
       defaultValue: 200,
     },
     width: {
-      control: 'number',
-      defaultValue: 300,
+      control: 'text',
+      defaultValue: 'min(300px, 100vw - 2rem)',
     },
   },
 };
@@ -74,7 +74,7 @@ export const Default = {
     children: longText,
     theme: 'blue',
     height: 200,
-    width: 300,
+    width: 'min(300px, 100vw - 2rem)',
   },
 };
 
@@ -110,7 +110,7 @@ export const Tall = {
   args: {
     ...Default.args,
     height: 400,
-    width: 200,
+    width: '200px',
   },
 };
 
@@ -118,7 +118,7 @@ export const Wide = {
   args: {
     ...Default.args,
     height: 150,
-    width: 500,
+    width: 'min(500px, 100vw - 2rem)',
   },
 };
 
@@ -127,7 +127,7 @@ export const HorizontalScroll: StoryObj<typeof ScrollArea> = {
   args: {
     theme: 'blue',
     height: 100,
-    width: 300,
+    width: 'min(300px, 100vw - 2rem)',
   },
   render: (args) => (
     <ScrollArea {...args}>

@@ -20,7 +20,7 @@ const meta: Meta<typeof HoverCard> = {
   args: { openDelay: 200 },
   decorators: [
     (Story) => (
-      <div style={{ padding: '6rem 8rem' }}>
+      <div style={{ padding: '6rem min(8rem, 10vw)' }}>
         <Story />
       </div>
     ),

@@ -9,7 +9,7 @@ const meta: Meta<typeof Slider> = {
   args: { defaultValue: [40], 'aria-label': 'Value' },
   decorators: [
     (Story) => (
-      <div style={{ width: 320 }}>
+      <div style={{ width: 'min(320px, 100vw - 2rem)' }}>
         <Story />
       </div>
     ),

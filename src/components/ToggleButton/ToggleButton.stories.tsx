@@ -36,7 +36,7 @@ export const Disabled: Story = { args: { disabled: true } };
 
 export const Themes: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
       {(['blue', 'red', 'yellow', 'green', 'neutral'] as const).map((theme) => (
         <ToggleButton key={theme} theme={theme} defaultPressed>
           {theme}
@@ -48,7 +48,7 @@ export const Themes: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
       {(['sm', 'default', 'lg'] as const).map((size) => (
         <ToggleButton key={size} size={size}>
           {size}
