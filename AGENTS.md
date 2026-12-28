@@ -9,6 +9,7 @@ This is the canonical contributor guide. Read it and one related component befor
 Use the Node version in `.nvmrc` and `npm ci`. Run `npm run storybook` on port 6006. Before review:
 
 ```sh
+npm run typecheck
 npm run lint
 npm run lint:mondrian:ci
 npm test -- --coverage
@@ -28,7 +29,7 @@ npm run build-storybook
 2. In `src/components/Name/` create `Name.tsx`, `Name.types.ts`, `Name.css`, `Name.stories.tsx`, `Name.test.tsx` and `index.ts`. Export values and types locally and from `src/components/index.ts`. Import the CSS in the implementation.
 3. Add a short folder README or a header in the implementation or CSS. Explain when to use it, the alternative, important props, implementation and traps. Include an example; the Default story is the runnable reference.
 4. Write a failing test first. Check roles, labels, refs, keyboard, disabled and controlled behavior where applicable. Reuse the contracts. Add a shared guard for a shared rule. CI runs `src/utils/completeness.test.ts` through Jest. Keep all four global coverage measures at least 80%.
-5. Set `tags: ['autodocs']` and export `Default`, `Themes` if themed, and `Dark` with `globals: { mode: 'dark' }`. Reuse the default render, not a nested provider. Check light, dark and forced colors in the browser, including 320px, keyboard focus and open portals. Check story types separately: the main tsconfig excludes stories.
+5. Set `tags: ['autodocs']` and export `Default`, `Themes` if themed, and `Dark` with `globals: { mode: 'dark' }`. Reuse the default render, not a nested provider. Check light, dark and forced colors in the browser, including 320px, keyboard focus and open portals. `npm run typecheck` includes stories locally and in CI.
 
 ## Rules that affect behavior
 
