@@ -1,39 +1,19 @@
-/*
- * DateField and TimeField share this grid, the size scale, the theme plane,
- * and the focus outline. One border width, so a change to the line lands on
- * all three fields. The calendar and clock glyphs live in DateField.css and
- * TimeField.css.
- *
- * The field is white (black in dark mode) inside a black grid. Verticals are
- * the base weight and the bottom horizontal is the heavy weight. A small
- * flat swatch of the theme plane sits on the bottom bar at the left edge,
- * under the text, so it never covers the value. Hover leaves the field where
- * it is (issue #58). Focus draws the standard outline and moves nothing.
- */
+/* The theme accents focus, never the text. Invalid fields gain a thick left edge. */
 .mondrian-input,
 .mondrian-date-field,
 .mondrian-time-field {
-  /* Asymmetric: tight above, deep below where the swatch sits. */
-  --field-pad-top: var(--mondrian-spacing-small);
-  --field-pad-bottom: var(--mondrian-spacing-large);
-  --field-pad-left: var(--mondrian-spacing-large);
-  --field-swatch: var(--mondrian-spacing-medium);
+  --mondrian-field-inline: var(--mondrian-spacing-regular);
+  padding-block: var(--mondrian-spacing-medium);
+  padding-left: var(--mondrian-field-inline);
+  padding-right: var(--mondrian-picker-padding, var(--mondrian-field-inline));
   --plane: var(--mondrian-border);
   box-sizing: border-box;
   width: 100%;
   min-height: 44px;
   margin: 0;
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0; /* Mondrian uses rectangular shapes */
-  padding: var(--field-pad-top)
-    var(--field-pad-right, var(--mondrian-spacing-medium))
-    var(--field-pad-bottom) var(--field-pad-left);
   background-color: var(--mondrian-background);
-  background-image: linear-gradient(var(--plane), var(--plane));
-  background-repeat: no-repeat;
-  background-position: left bottom;
-  background-size: 28% var(--field-swatch);
   color: var(--mondrian-text);
   font-size: var(--mondrian-font-size-medium);
   font-family: var(--mondrian-font-family);
@@ -42,6 +22,7 @@
 }
 
 .mondrian-input::placeholder {
+  color: var(--mondrian-text);
   font-style: italic;
   white-space: nowrap;
   overflow: hidden;
@@ -53,9 +34,8 @@
 .mondrian-input-sm,
 .mondrian-date-field-sm,
 .mondrian-time-field-sm {
-  --field-pad-bottom: var(--mondrian-spacing-medium);
-  --field-pad-left: var(--mondrian-spacing-medium);
-  --field-swatch: var(--mondrian-spacing-small);
+  --mondrian-field-inline: var(--mondrian-spacing-medium);
+  padding-block: var(--mondrian-spacing-small);
   min-height: 32px;
   font-size: var(--mondrian-font-size-small);
 }
@@ -63,18 +43,12 @@
 .mondrian-input-lg,
 .mondrian-date-field-lg,
 .mondrian-time-field-lg {
-  --field-pad-top: var(--mondrian-spacing-medium);
-  --field-pad-bottom: calc(
-    var(--mondrian-spacing-large) + var(--mondrian-spacing-medium)
-  );
+  --mondrian-field-inline: var(--mondrian-spacing-large);
+  padding-block: var(--mondrian-spacing-regular);
   min-height: 52px;
   font-size: var(--mondrian-font-size-large);
 }
 
-/*
- * Theme planes. The plane is the swatch only. Blue and red are white-text
- * planes and yellow is a black-text plane, but no text sits on the swatch.
- */
 .mondrian-input-blue,
 .mondrian-date-field-blue,
 .mondrian-time-field-blue {
@@ -97,29 +71,17 @@
   --plane: var(--mondrian-success);
 }
 
-/* Neutral is the black (white in dark mode) grid with a black swatch. */
 .mondrian-input-neutral,
 .mondrian-date-field-neutral,
 .mondrian-time-field-neutral {
   --plane: var(--mondrian-border);
 }
 
-/*
- * Invalid. Color is never the only cue: the left vertical doubles to a
- * heavy bar, the swatch runs the full length of the bottom bar, and the
- * state is exposed as aria-invalid. Pair it with an error message via
- * aria-describedby.
- */
 .mondrian-input[aria-invalid='true'],
 .mondrian-date-field[aria-invalid='true'],
 .mondrian-time-field[aria-invalid='true'] {
   --plane: var(--mondrian-error);
-  border-left-width: calc(var(--mondrian-grid-width-heavy) * 2);
-  padding-left: calc(
-    var(--field-pad-left) -
-      (var(--mondrian-grid-width-heavy) * 2 - var(--mondrian-grid-width))
-  );
-  background-size: 100% var(--field-swatch);
+  border-left: var(--mondrian-grid-width-heavy) solid var(--plane);
 }
 
 /* Focus: the standard outline. Nothing moves, nothing shadows. */
@@ -128,28 +90,14 @@
 .mondrian-time-field:focus-visible,
 .mondrian-date-field:focus-within,
 .mondrian-time-field:focus-within {
+  box-shadow: inset 0 calc(-1 * var(--mondrian-grid-width-accent)) var(--plane);
   outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
   outline-offset: var(--mondrian-focus-offset);
 }
 
-/*
- * Disabled: a double rule of two hairlines with a gap between them, a flat
- * plane (no swatch), and regular weight text. The border gets thinner, so
- * the padding grows by the same amount and the field takes exactly the
- * same space as when it is enabled. No dashes, no strikethrough, no opacity.
- */
 .mondrian-input:disabled,
 .mondrian-date-field:disabled,
 .mondrian-time-field:disabled {
-  border-width: 1px;
-  padding: calc(var(--field-pad-top) + calc(var(--mondrian-grid-width) - 1px))
-    calc(
-      var(--field-pad-right, var(--mondrian-spacing-medium)) +
-        calc(var(--mondrian-grid-width) - 1px)
-    )
-    calc(var(--field-pad-bottom) + calc(var(--mondrian-grid-width-heavy) - 1px))
-    calc(var(--field-pad-left) + calc(var(--mondrian-grid-width) - 1px));
-  background-image: none;
   box-shadow:
     inset 0 0 0 1px var(--mondrian-background),
     inset 0 0 0 2px var(--mondrian-border);

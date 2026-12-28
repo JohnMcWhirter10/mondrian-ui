@@ -40,11 +40,22 @@ describe('shared frame', () => {
   });
 });
 
+test.each(['Button', 'Input', 'Textarea', 'Select', 'InputGroup', 'PasswordInput'])(
+  '%s keeps the field clear of decorative bars and disabled padding overrides',
+  name => {
+    const css = fs.readFileSync(path.join(componentsDir, name, `${name}.css`), 'utf8');
+    expect(css).not.toMatch(/\.mondrian-button::before|linear-gradient|--field-swatch/);
+    expect(css).not.toMatch(/disabled[^{]*\{[^}]*padding[^:]*:\s*calc\(/);
+    expect(css).toContain('inset 0 0 0 2px var(--mondrian-border)');
+  }
+);
+
 test('disabled InputOTP divides space equally inside the double rule', () => {
   const css = fs.readFileSync(path.join(componentsDir, 'InputOTP/InputOTP.css'), 'utf8');
   const cell = '.mondrian-input-otp:has(:disabled) .mondrian-input-otp-cell';
   expect(ruleBody(css, cell)).toContain('flex: 1 1 0;');
-  expect(ruleBody(css, cell)).toContain('min-width: 0;');
+  expect(ruleBody(css, '.mondrian-input-otp-cell')).toContain('min-width: 0;');
+  expect(css).toContain('--otp-cell: 42px;');
   expect(ruleBody(css, `${cell}:first-child`)).toContain('padding-left: 2px;');
   expect(ruleBody(css, `${cell}:last-child`)).toContain('padding-right: 2px;');
 });

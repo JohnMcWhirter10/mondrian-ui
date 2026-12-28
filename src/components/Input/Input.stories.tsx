@@ -13,8 +13,8 @@ const meta: Meta<typeof Input> = {
     docs: {
       description: {
         component: `
-          A white plane inside a black grid: base-weight verticals, a heavy bottom bar, and a flat swatch of the theme plane on that bar.
-          Hover does not move it. Focus draws the standard outline. An invalid field (aria-invalid) doubles its left bar and runs the swatch the full length of the bottom bar.
+          A thin frame with a theme accent on focus.
+          Hover does not move it. Focus draws the standard outline. An invalid field (aria-invalid) has a thicker left edge.
           Note: To maintain single responsibility, Labels should be added separately using the Label component.
         `,
       },

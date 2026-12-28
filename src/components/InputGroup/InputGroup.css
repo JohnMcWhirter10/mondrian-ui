@@ -1,16 +1,6 @@
-/*
- * One rectangle. The group owns the black grid, the heavy bottom bar, and
- * the theme swatch. Slots and the field are cells inside it, divided by a
- * single grid line. A nested Input is stripped of its own border so it
- * reads as the same rectangle.
- *
- * Hover does not move the group. Focus draws the standard outline and
- * moves nothing, matching Input.
- */
+/* The theme accents focus, never the text. Invalid fields gain a thick left edge. */
 .mondrian-input-group {
-  --field-pad-top: var(--mondrian-spacing-small);
-  --field-pad-bottom: var(--mondrian-spacing-large);
-  --field-swatch: var(--mondrian-spacing-medium);
+  --mondrian-group-padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-regular);
   --plane: var(--mondrian-border);
   display: flex;
   align-items: stretch;
@@ -19,13 +9,8 @@
   min-height: 44px;
   margin: 0;
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
   background-color: var(--mondrian-background);
-  background-image: linear-gradient(var(--plane), var(--plane));
-  background-repeat: no-repeat;
-  background-position: left bottom;
-  background-size: 28% var(--field-swatch);
   color: var(--mondrian-text);
   font-family: var(--mondrian-font-family);
   font-size: var(--mondrian-font-size-medium);
@@ -43,10 +28,8 @@
   margin: 0;
   border: 0;
   border-radius: 0;
-  padding: var(--field-pad-top) var(--mondrian-spacing-medium)
-    var(--field-pad-bottom);
+  padding: var(--mondrian-group-padding);
   background-color: transparent;
-  background-image: none;
   box-shadow: none;
   color: inherit;
   font: inherit;
@@ -56,6 +39,7 @@
 
 .mondrian-input-group-input::placeholder,
 .mondrian-input-group .mondrian-input::placeholder {
+  color: var(--mondrian-text);
   font-style: italic;
   white-space: nowrap;
   overflow: hidden;
@@ -121,10 +105,6 @@
   cursor: pointer;
 }
 
-.mondrian-input-group-slot .mondrian-button::before {
-  content: none;
-}
-
 /* The cell sits inside the rectangle, so it cannot move down and right
    without leaving the box. Hover lifts it up and to the left with a hard
    shadow left at its resting spot, and the press drops it back onto that
@@ -149,17 +129,13 @@
 }
 
 .mondrian-input-group-sm {
-  --field-pad-bottom: var(--mondrian-spacing-medium);
-  --field-swatch: var(--mondrian-spacing-small);
+  --mondrian-group-padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium);
   min-height: 32px;
   font-size: var(--mondrian-font-size-small);
 }
 
 .mondrian-input-group-lg {
-  --field-pad-top: var(--mondrian-spacing-medium);
-  --field-pad-bottom: calc(
-    var(--mondrian-spacing-large) + var(--mondrian-spacing-medium)
-  );
+  --mondrian-group-padding: var(--mondrian-spacing-regular) var(--mondrian-spacing-large);
   min-height: 52px;
   font-size: var(--mondrian-font-size-large);
 }
@@ -186,23 +162,17 @@
 
 .mondrian-input-group:has([aria-invalid='true']) {
   --plane: var(--mondrian-error);
-  border-left-width: calc(var(--mondrian-grid-width-heavy) * 2);
-  background-size: 100% var(--field-swatch);
+  border-left: var(--mondrian-grid-width-heavy) solid var(--plane);
 }
 
 .mondrian-input-group:has(:focus-visible) {
+  box-shadow: inset 0 calc(-1 * var(--mondrian-grid-width-accent)) var(--plane);
   outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
   outline-offset: var(--mondrian-focus-offset);
 }
 
-/*
- * Disabled: a double rule, a flat plane and regular weight text. The frame
- * gets thinner, so the field gives its padding back and the group takes the
- * same space as when it is enabled. Slot dividers still run edge to edge.
- */
 .mondrian-input-group:has(input:disabled) {
   border-width: 1px;
-  background-image: none;
   box-shadow:
     inset 0 0 0 1px var(--mondrian-background),
     inset 0 0 0 2px var(--mondrian-border);
@@ -222,11 +192,7 @@
 
 .mondrian-input-group:has(input:disabled) .mondrian-input-group-input,
 .mondrian-input-group:has(input:disabled) .mondrian-input {
-  padding: calc(var(--field-pad-top) + calc(var(--mondrian-grid-width) - 1px))
-    var(--mondrian-spacing-medium)
-    calc(var(--field-pad-bottom) + calc(var(--mondrian-grid-width-heavy) - 1px));
   border: 0;
-  background-image: none;
   box-shadow: none;
   color: var(--mondrian-text);
   font-weight: 400;
@@ -260,7 +226,6 @@
 @media (forced-colors: active) {
   .mondrian-input-group {
     border-color: ButtonText;
-    background-image: none;
   }
 
   .mondrian-input-group:has(input:disabled) {

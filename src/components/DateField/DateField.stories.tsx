@@ -15,9 +15,9 @@ const meta: Meta<typeof DateField> = {
     docs: {
       description: {
         component: `
-A native date field that reuses the Input grid: a white plane inside a black line, a heavy bottom bar, and a flat swatch of the theme plane on that bar.
+A native date field that reuses the Input grid: a thin frame with a theme accent on focus.
 
-The value is the browser's string and the glyph opens the browser picker (24px hit box). Hover does not move it. Focus draws the standard outline. An invalid field (aria-invalid) doubles its left bar and runs the swatch the full length of the bottom bar. Place a Label beside it; this component has no label of its own.
+The value is the browser's string and the glyph opens the browser picker (24px hit box). Hover does not move it. Focus draws the standard outline. An invalid field (aria-invalid) has a thicker left edge. Place a Label beside it; this component has no label of its own.
         `,
       },
     },
@@ -27,7 +27,7 @@ The value is the browser's string and the glyph opens the browser picker (24px h
     theme: {
       control: 'select',
       options: ['blue', 'neutral', 'red', 'yellow'],
-      description: 'Plane color of the swatch on the bottom bar',
+      description: 'Accent color inside the focus ring',
       table: { defaultValue: { summary: 'blue' } },
     },
     size: {

@@ -32,15 +32,9 @@
   box-sizing: border-box;
   min-height: 44px;
   min-width: 44px;
-  /* Verticals carry the base line, the horizontal base carries the heavy line. */
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
-  /* Asymmetric: more room below and to the right of the label. */
-  padding: var(--mondrian-spacing-medium)
-    calc(var(--mondrian-spacing-large) * 1.5)
-    calc(var(--mondrian-spacing-medium) + var(--mondrian-spacing-small))
-    var(--mondrian-spacing-large);
+  padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-large);
   background-color: var(--plane);
   color: var(--on-plane);
   font-family: var(--mondrian-font-family);
@@ -50,18 +44,6 @@
   text-decoration: none;
   cursor: pointer;
   transition: box-shadow var(--mondrian-motion-state);
-}
-
-/* A heavy bar rests on the top edge and starts at the left side. Decorative only. */
-.mondrian-button::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--mondrian-grid-width) * -1);
-  left: 0;
-  width: 40%;
-  height: var(--mondrian-grid-width-accent);
-  background-color: var(--mondrian-border);
-  pointer-events: none;
 }
 
 /* Size variants */
@@ -79,17 +61,13 @@
 
 .mondrian-button-sm {
   min-height: 32px;
-  padding: var(--mondrian-spacing-small)
-    calc(var(--mondrian-spacing-medium) * 1.5) var(--mondrian-spacing-medium)
-    var(--mondrian-spacing-medium);
+  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-regular);
   font-size: var(--mondrian-font-size-small);
 }
 
 .mondrian-button-lg {
   min-height: 52px;
-  padding: var(--mondrian-spacing-large) calc(var(--mondrian-spacing-large) * 2)
-    calc(var(--mondrian-spacing-large) + var(--mondrian-spacing-small))
-    calc(var(--mondrian-spacing-large) + var(--mondrian-spacing-small));
+  padding: var(--mondrian-spacing-regular) var(--mondrian-spacing-x-large);
   font-size: var(--mondrian-font-size-large);
 }
 
@@ -117,90 +95,16 @@
   text-underline-offset: 4px;
 }
 
-/*
- * Disabled: plane removed, a double rule of two hairlines, and regular
- * weight text, so it is not only a color change. The border gets thinner,
- * so the padding grows by the same amount and the height stays the same.
- */
+/* The inset double rule leaves the button footprint unchanged. */
 .mondrian-button:disabled,
 .mondrian-button[aria-disabled='true'] {
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
-  border-width: 1px;
-  padding: calc(
-      var(--mondrian-spacing-medium) + calc(var(--mondrian-grid-width) - 1px)
-    )
-    calc(
-      var(--mondrian-spacing-large) * 1.5 +
-        calc(var(--mondrian-grid-width) - 1px)
-    )
-    calc(
-      var(--mondrian-spacing-medium) + var(--mondrian-spacing-small) +
-        calc(var(--mondrian-grid-width-heavy) - 1px)
-    )
-    calc(var(--mondrian-spacing-large) + calc(var(--mondrian-grid-width) - 1px));
   font-weight: 400;
   cursor: not-allowed;
   box-shadow:
     inset 0 0 0 1px var(--mondrian-background),
     inset 0 0 0 2px var(--mondrian-border);
-}
-
-.mondrian-button-xs:disabled,
-.mondrian-button-xs[aria-disabled='true'] {
-  padding: calc(2px + calc(var(--mondrian-grid-width) - 1px))
-    calc(var(--mondrian-spacing-small) + calc(var(--mondrian-grid-width) - 1px))
-    calc(2px + calc(var(--mondrian-grid-width-heavy) - 1px))
-    calc(var(--mondrian-spacing-small) + calc(var(--mondrian-grid-width) - 1px));
-}
-
-.mondrian-button-xs:disabled:has(> svg),
-.mondrian-button-xs[aria-disabled='true']:has(> svg) {
-  padding: calc(2px + calc(var(--mondrian-grid-width) - 1px))
-    calc(6px + calc(var(--mondrian-grid-width) - 1px))
-    calc(2px + calc(var(--mondrian-grid-width-heavy) - 1px))
-    calc(6px + calc(var(--mondrian-grid-width) - 1px));
-}
-
-.mondrian-button-sm:disabled,
-.mondrian-button-sm[aria-disabled='true'] {
-  padding: calc(
-      var(--mondrian-spacing-small) + calc(var(--mondrian-grid-width) - 1px)
-    )
-    calc(
-      var(--mondrian-spacing-medium) * 1.5 +
-        calc(var(--mondrian-grid-width) - 1px)
-    )
-    calc(
-      var(--mondrian-spacing-medium) +
-        calc(var(--mondrian-grid-width-heavy) - 1px)
-    )
-    calc(
-      var(--mondrian-spacing-medium) + calc(var(--mondrian-grid-width) - 1px)
-    );
-}
-
-.mondrian-button-lg:disabled,
-.mondrian-button-lg[aria-disabled='true'] {
-  padding: calc(
-      var(--mondrian-spacing-large) + calc(var(--mondrian-grid-width) - 1px)
-    )
-    calc(
-      var(--mondrian-spacing-large) * 2 + calc(var(--mondrian-grid-width) - 1px)
-    )
-    calc(
-      var(--mondrian-spacing-large) + var(--mondrian-spacing-small) +
-        calc(var(--mondrian-grid-width-heavy) - 1px)
-    )
-    calc(
-      var(--mondrian-spacing-large) + var(--mondrian-spacing-small) +
-        calc(var(--mondrian-grid-width) - 1px)
-    );
-}
-
-.mondrian-button:disabled::before,
-.mondrian-button[aria-disabled='true']::before {
-  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -217,10 +121,6 @@
   .mondrian-button {
     border-color: ButtonText;
     forced-color-adjust: auto;
-  }
-
-  .mondrian-button::before {
-    background-color: ButtonText;
   }
 
   .mondrian-button:disabled,

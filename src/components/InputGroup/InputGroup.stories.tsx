@@ -17,7 +17,7 @@ const meta: Meta<typeof InputGroup> = {
     docs: {
       description: {
         component: `
-A field with start and end slots inside one rectangle: a white plane, a black grid, a heavy bottom bar, and a flat swatch of the theme plane. The default plane is blue.
+A field with start and end slots inside one rectangle: a thin frame with a theme accent on focus.
 
 Slots take an icon, text, or a button as children. A button in a slot is a cell of the grid: it has no border of its own and it does not move the rectangle. Hover leaves the group where it is. Focus draws the standard outline. Place a Label beside the field; the group has no label of its own.
         `,
@@ -29,7 +29,7 @@ Slots take an icon, text, or a button as children. A button in a slot is a cell 
     theme: {
       control: 'select',
       options: ['neutral', 'blue', 'red', 'yellow', 'green'],
-      description: 'Plane color of the swatch on the bottom bar',
+      description: 'Accent color inside the focus ring',
       table: { defaultValue: { summary: 'blue' } },
     },
     size: {
