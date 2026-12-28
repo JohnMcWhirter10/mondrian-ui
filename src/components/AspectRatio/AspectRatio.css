@@ -30,8 +30,8 @@
 }
 
 /* Children fill the frame. */
-.mondrian-aspect-ratio > * > img,
-.mondrian-aspect-ratio > * > video {
+.mondrian-aspect-ratio img,
+.mondrian-aspect-ratio video {
   display: block;
   width: 100%;
   height: 100%;
