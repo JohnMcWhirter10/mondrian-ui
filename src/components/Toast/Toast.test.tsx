@@ -1,8 +1,10 @@
 /** @jsxRuntime classic */
 /** @jsx React.createElement */
 /** @jsxFrag React.Fragment */
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import React from 'react';
-import { act, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithTheme } from '../../test-utils';
 import {
@@ -33,6 +35,22 @@ const renderToast = (
   );
 
 describe('Toast', () => {
+  it('shows a focus outline on the viewport reached with F8', async () => {
+    renderToast();
+    fireEvent.keyDown(document, { key: 'F8', code: 'F8' });
+    expect(screen.getByRole('list')).toHaveFocus();
+
+    const css = readFileSync(join(__dirname, 'Toast.css'), 'utf8');
+    const [normal, forced] = css.split('@media (forced-colors: active)');
+    const selector = '.mondrian-toast-viewport:focus-visible';
+    expect(normal.split(selector)[1]?.split('}')[0] ?? '').toContain(
+      'outline: var(--mondrian-focus-width) solid var(--mondrian-focus)'
+    );
+    expect(forced.split(selector)[1]?.split('}')[0] ?? '').toContain(
+      'outline-color: Highlight'
+    );
+  });
+
   it('shows title, description and action', () => {
     renderToast();
     expect(screen.getByText('Saved')).toBeInTheDocument();

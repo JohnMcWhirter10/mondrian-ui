@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { itForwardsRef } from '../../test-utils';
 import { Label } from '../Label';
@@ -16,6 +16,29 @@ function cells() {
 }
 
 describe('InputOTP', () => {
+  test('omits a disabled code from FormData', () => {
+    render(
+      <form aria-label="Verification">
+        <InputOTP id="code" name="otp" defaultValue="123" disabled />
+      </form>
+    );
+    const form = screen.getByRole<HTMLFormElement>('form');
+    expect(new FormData(form).has('otp')).toBe(false);
+  });
+
+  test('an empty change without keydown removes only the focused character', () => {
+    const onChange = jest.fn();
+    render(<InputOTP id="code" defaultValue="123" onChange={onChange} />);
+    const inputs = cells();
+    inputs[1].focus();
+    fireEvent.change(inputs[1], { target: { value: '' } });
+
+    expect(onChange).toHaveBeenCalledWith('13');
+    expect(inputs[1]).toHaveFocus();
+    expect(inputs[1]).toHaveValue('3');
+    expect(inputs[2]).toHaveValue('');
+  });
+
   test('the external label names the first cell before its position fallback', () => {
     render(
       <>

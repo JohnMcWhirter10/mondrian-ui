@@ -14,6 +14,8 @@ import {
 import { Alert, AlertTitle, AlertDescription } from '../components/Alert';
 
 export const LoginSample = () => {
+  const formId = React.useId();
+  const errorId = `${formId}-error`;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -21,6 +23,7 @@ export const LoginSample = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setSuccess(false);
     setError('');
 
     if (!email || !password) {
@@ -46,7 +49,7 @@ export const LoginSample = () => {
           {error && (
             <Alert theme="red">
               <AlertTitle>Error</AlertTitle>
-              <AlertDescription>{error}</AlertDescription>
+              <AlertDescription id={errorId}>{error}</AlertDescription>
             </Alert>
           )}
 
@@ -59,24 +62,28 @@ export const LoginSample = () => {
             </Alert>
           )}
 
-          <Form id="login-form" onSubmit={handleSubmit}>
-            <Label htmlFor="email">Email</Label>
+          <Form id={formId} onSubmit={handleSubmit}>
+            <Label htmlFor={`${formId}-email`}>Email</Label>
             <Input
-              id="email"
+              id={`${formId}-email`}
               aria-required="true"
               aria-invalid={!!error && !email}
+              aria-describedby={error && !email ? errorId : undefined}
               type="email"
+              autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
             />
 
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor={`${formId}-password`}>Password</Label>
             <Input
-              id="password"
+              id={`${formId}-password`}
               aria-required="true"
               aria-invalid={!!error && !password}
+              aria-describedby={error && !password ? errorId : undefined}
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
@@ -84,7 +91,7 @@ export const LoginSample = () => {
           </Form>
         </CardContent>
         <CardFooter>
-          <Button theme="blue" type="submit" form="login-form">
+          <Button theme="blue" type="submit" form={formId}>
             Login
           </Button>
         </CardFooter>

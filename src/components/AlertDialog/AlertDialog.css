@@ -1,3 +1,8 @@
+/* Keep confirmation actions reachable when zoom limits the dialog height. */
+.mondrian-alert-dialog-content {
+  overflow-y: auto;
+}
+
 /* AlertDialog has no close cell to reserve space for. */
 .mondrian-alert-dialog-content .mondrian-dialog-title {
   padding-right: 0;

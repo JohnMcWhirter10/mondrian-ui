@@ -125,7 +125,8 @@
 
 .mondrian-input-group-slot .mondrian-button:focus-visible,
 .mondrian-input-group-slot button:focus-visible {
-  outline: none;
+  outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
+  outline-offset: calc(-1 * var(--mondrian-focus-width));
 }
 
 .mondrian-input-group-sm {
@@ -234,7 +235,9 @@
     outline-offset: -3px;
   }
 
-  .mondrian-input-group:has(:focus-visible) {
+  .mondrian-input-group:has(:focus-visible),
+  .mondrian-input-group-slot .mondrian-button:focus-visible,
+  .mondrian-input-group-slot button:focus-visible {
     outline-color: Highlight;
   }
 

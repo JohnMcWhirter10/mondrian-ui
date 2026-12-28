@@ -6,6 +6,8 @@ import {
   itPassesThroughAttributes,
 } from '../../test-utils';
 import { RadioGroup, RadioItem } from './Radio';
+import { Disabled, Horizontal, Sizes, Themes } from './Radio.stories';
+import type { RadioGroupProps } from './Radio.types';
 
 describe('Radio Component', () => {
   test('renders RadioGroup and RadioItem with default props', () => {
@@ -18,6 +20,10 @@ describe('Radio Component', () => {
 
     const radioItems = screen.getAllByRole('radio');
     expect(radioItems).toHaveLength(2);
+    expect(screen.getByRole('radiogroup')).toHaveAttribute(
+      'aria-orientation',
+      'vertical'
+    );
   });
 
   test('applies correct size class to RadioItem', () => {
@@ -64,7 +70,23 @@ describe('Radio Component', () => {
 
     const radioGroup = screen.getByTestId('radio-group');
     expect(radioGroup).toHaveClass('mondrian-radio-group-horizontal');
+    expect(screen.getByRole('radiogroup')).toHaveAttribute(
+      'aria-orientation',
+      'horizontal'
+    );
   });
+
+  test.each([Themes, Sizes, Horizontal, Disabled])(
+    'names every group and option in story %#',
+    (story) => {
+      const Example = story.render as React.ComponentType<RadioGroupProps>;
+      render(<Example {...story.args} />);
+      for (const radio of screen.getAllByRole('radio')) {
+        expect(radio).toHaveAccessibleName();
+      }
+      expect(screen.getByRole('radiogroup')).toHaveAccessibleName();
+    }
+  );
 
   test('RadioItem has proper disabled state', () => {
     render(
