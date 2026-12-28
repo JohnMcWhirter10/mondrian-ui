@@ -3,9 +3,10 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.1.0] - 2026-12-28
+## [0.3.0] - 2026-12-28
 
-First release of Mondrian UI for React 18 and 19.
+First public release of Mondrian UI for React 18 and 19. npm already reserved
+`0.1.0` and `0.2.0` from unpublished 2024 uploads, so this release uses `0.3.0`.
 
 ### Added
 
