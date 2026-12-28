@@ -1,16 +1,16 @@
 /**
  * Resizable Component
  *
- * Split panes divided by a black splitter. The splitter is a heavy line with
+ * Split panes divided by a black splitter. The splitter is an accent line with
  * a 44px hit area. Hover and keyboard focus nudge it with the black offset
  * shadow; while dragging it turns red and gains a square grip, so the state
  * is not colour alone. Panel sizes are percentages of the group.
  */
 
 .mondrian-resizable {
-  --mondrian-grip-width: 20px;
+  --mondrian-grip-width: 16px;
   --mondrian-grip-clearance: calc(
-    (var(--mondrian-grip-width) - var(--mondrian-grid-width-heavy)) / 2
+    (var(--mondrian-grip-width) - var(--mondrian-grid-width-accent)) / 2
   );
   --plane: var(--mondrian-blue);
   --on-plane: var(--mondrian-white);
@@ -98,6 +98,7 @@
   min-width: 0;
   min-height: 0;
   overflow: auto;
+  overflow-wrap: anywhere;
   box-sizing: border-box;
   padding: var(--mondrian-spacing-medium);
 }
@@ -138,7 +139,7 @@
 .mondrian-resizable-handle {
   --line: var(--mondrian-border);
   position: relative;
-  flex: 0 0 var(--mondrian-grid-width-heavy);
+  flex: 0 0 var(--mondrian-grid-width-accent);
   background-color: var(--line);
   touch-action: none;
   outline: none;
@@ -200,14 +201,14 @@
   .mondrian-resizable-grip {
   flex-direction: row;
   width: var(--mondrian-grip-width);
-  height: 56px;
+  height: 44px;
 }
 
 .mondrian-resizable-vertical
   > .mondrian-resizable-handle
   .mondrian-resizable-grip {
   flex-direction: column;
-  width: 56px;
+  width: 44px;
   height: var(--mondrian-grip-width);
 }
 
@@ -220,12 +221,12 @@
 .mondrian-resizable-horizontal .mondrian-resizable-grip::before,
 .mondrian-resizable-horizontal .mondrian-resizable-grip::after {
   width: 2px;
-  height: 28px;
+  height: 20px;
 }
 
 .mondrian-resizable-vertical .mondrian-resizable-grip::before,
 .mondrian-resizable-vertical .mondrian-resizable-grip::after {
-  width: 28px;
+  width: 20px;
   height: 2px;
 }
 

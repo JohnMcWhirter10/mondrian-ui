@@ -19,7 +19,7 @@ Grid arranges content without table semantics. By default, items are unlined and
   argTypes: {
     lines: {
       control: 'boolean',
-      description: 'Draw base weight verticals and heavy horizontals',
+      description: 'Draw uniform grid lines',
       table: { defaultValue: { summary: 'false' } },
     },
     theme: {

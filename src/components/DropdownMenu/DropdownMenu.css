@@ -1,12 +1,4 @@
-/**
- * DropdownMenu Component
- *
- * A white plane held by base-weight verticals and heavy horizontals. A colour
- * swatch is pinned over the top-left of the frame and the bottom rule runs
- * to the right edge. A highlighted row inverts to the plane colour AND
- * gains a heavy left bar and an underline, so it is never colour alone.
- * Checked rows carry a glyph. No fades, no motion.
- */
+/* A flush menu frame shared by DropdownMenu, ContextMenu and Menubar. */
 
 /* Plane theme tokens */
 .mondrian-dropdown-trigger,
@@ -56,11 +48,8 @@
   box-sizing: border-box;
   min-height: 44px;
   min-width: 44px;
-  /* Asymmetric: more room to the right and below */
-  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-large)
-    var(--mondrian-spacing-medium) var(--mondrian-spacing-medium);
+  padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-regular);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
@@ -97,12 +86,8 @@
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-top-width: var(--mondrian-grid-width-heavy);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
-  /* Asymmetric: roomier at the bottom */
-  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-small)
-    var(--mondrian-spacing-medium);
+  padding: var(--mondrian-spacing-small);
   z-index: 50;
   transform-origin: var(
     --radix-dropdown-menu-content-transform-origin,
@@ -117,33 +102,6 @@
   min-width: min(180px, calc(100vw - 2rem));
 }
 
-/* Colour swatch pinned over the top-left of the frame */
-.mondrian-dropdown-content::before,
-.mondrian-dropdown-sub-content::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--mondrian-grid-width-accent) * -1);
-  left: calc(var(--mondrian-grid-width) * -1);
-  width: 40px;
-  height: var(--mondrian-grid-width-accent);
-  background-color: var(--plane);
-  pointer-events: none;
-}
-
-/* Bottom rule runs to the right edge */
-.mondrian-dropdown-content::after {
-  content: '';
-  position: absolute;
-  bottom: calc(var(--mondrian-grid-width-accent) * -1);
-  left: 35%;
-  right: 0;
-  height: var(--mondrian-grid-width-accent);
-  background-color: var(--mondrian-border);
-  pointer-events: none;
-}
-
-/* Tall menus scroll inside the frame, so the swatch and rules on the frame
-   itself are never clipped and the menu never leaves the screen. */
 .mondrian-dropdown-scroll {
   max-height: calc(
     var(
@@ -247,12 +205,12 @@
   color: var(--mondrian-text);
 }
 
-/* Separator: heavy horizontal line (border so it survives forced colors) */
+/* Separator: thin horizontal line (border so it survives forced colors) */
 .mondrian-dropdown-separator {
   height: 0;
   margin: var(--mondrian-spacing-small) 0;
   border: 0;
-  border-top: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
 }
 
 .mondrian-dropdown-group {
@@ -265,12 +223,6 @@
   .mondrian-dropdown-sub-content,
   .mondrian-dropdown-separator {
     border-color: CanvasText;
-  }
-  .mondrian-dropdown-content::before,
-  .mondrian-dropdown-content::after,
-  .mondrian-dropdown-sub-content::before {
-    background-color: CanvasText;
-    forced-color-adjust: none;
   }
   .mondrian-dropdown-item[data-highlighted],
   .mondrian-dropdown-checkbox-item[data-highlighted],

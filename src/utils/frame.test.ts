@@ -1,11 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-/**
- * Bars and panels share one frame: a thin line on all four sides with a heavy
- * bottom rule. Open compositions (Accordion, Collapsible, Empty, Table) are
- * deliberate and not listed here.
- */
+/* Controls keep a weighted base; navigation uses a uniform frame. */
 const componentsDir = path.resolve(__dirname, '../components');
 
 const framed: Array<[string, string]> = [
@@ -34,9 +30,12 @@ describe('shared frame', () => {
     expect(body).toMatch(
       /border:\s*var\(--mondrian-grid-width\)\s+solid\s+var\(--mondrian-border\)/
     );
-    expect(body).toMatch(
-      /border-bottom(-width)?:\s*var\(--mondrian-grid-width-heavy\)/
-    );
+    const heavy = /border-bottom(-width)?:\s*var\(--mondrian-grid-width-heavy\)/;
+    if (['Combobox', 'Slider', 'ColorPicker'].includes(name)) {
+      expect(body).toMatch(heavy);
+    } else {
+      expect(body).not.toMatch(heavy);
+    }
   });
 });
 
@@ -140,4 +139,38 @@ test('component shadows never project to the left', () => {
 test.each(['Collapsible', 'Tabs'])('%s hover shadow falls down and right', (name) => {
   const css = fs.readFileSync(path.join(componentsDir, name, `${name}.css`), 'utf8');
   expect(css).toMatch(/:hover[^{]*\{[^}]*box-shadow:\s*var\(--mondrian-shadow-offset\)\s+var\(--mondrian-shadow-offset\)\s+0 var\(--mondrian-shadow\)/);
+});
+
+test.each([
+  ['Tabs', ".mondrian-tabs-trigger[data-state='active']"],
+  ['Sidebar', '.mondrian-sidebar-item[data-active]'],
+  ['NavigationMenu', ".mondrian-navigation-menu-link[aria-current='page']"],
+  ['Accordion', ".mondrian-accordion-trigger[data-state='open']"],
+  ['Collapsible', ".mondrian-collapsible-trigger[data-state='open']"],
+])('%s uses a theme edge instead of filling the active row', (name, selector) => {
+  const css = fs.readFileSync(path.join(componentsDir, name, `${name}.css`), 'utf8');
+  const active = ruleBody(css, selector);
+  expect(active).toMatch(/(?:border-(?:left|bottom)-color:|box-shadow: inset [^;]+) var\(--plane\)/);
+  expect(active).not.toContain('background-color: var(--plane)');
+});
+
+test('Tabs wrap so keyboard focus cannot land outside a scrollport', () => {
+  const tabs = fs.readFileSync(path.join(componentsDir, 'Tabs/Tabs.css'), 'utf8');
+  expect(ruleBody(tabs, '.mondrian-tabs-list')).toContain('flex-wrap: wrap');
+  expect(ruleBody(tabs, '.mondrian-tabs-list')).toContain('gap: var(--mondrian-grid-width)');
+});
+
+test('Breadcrumb links have a 44px target', () => {
+  const crumbs = fs.readFileSync(path.join(componentsDir, 'Breadcrumb/Breadcrumb.css'), 'utf8');
+  expect(ruleBody(crumbs, '.mondrian-breadcrumb-link')).toContain('min-width: 44px');
+});
+
+test('Resizable keeps a wide hit area on a slim splitter', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Resizable/Resizable.css'), 'utf8');
+  expect(ruleBody(css, '.mondrian-resizable-handle')).toContain('flex: 0 0 var(--mondrian-grid-width-accent)');
+  expect(ruleBody(css, '.mondrian-resizable-panel')).toContain('overflow-wrap: anywhere');
+  for (const [orientation, dimension] of [['horizontal', 'width'], ['vertical', 'height']]) {
+    const hit = `.mondrian-resizable-${orientation} > .mondrian-resizable-handle::before`;
+    expect(ruleBody(css, hit)).toContain(`${dimension}: 44px`);
+  }
 });

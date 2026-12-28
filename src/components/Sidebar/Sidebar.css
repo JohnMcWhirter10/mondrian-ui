@@ -1,8 +1,8 @@
 /**
  * Sidebar Component
  *
- * A rectangular column with a heavy black rule on the edge facing the page.
- * Active item: plane fill plus a heavy bar on the leading edge (non-colour
+ * A rectangular column with a thin rule on the edge facing the page.
+ * Active item: bold label and a theme bar on the leading edge (non-colour
  * cue) and aria-current. Collapsed state narrows to an icon strip.
  *
  * The row layout never changes between expanded and collapsed. Every icon
@@ -14,10 +14,9 @@
 
 .mondrian-sidebar {
   --plane: var(--mondrian-blue);
-  --on-plane: var(--mondrian-white);
   --rail: 56px;
   /* Width of the strip's usable area, and the line icons and the toggle sit on. */
-  --rail-inner: calc(var(--rail) - var(--mondrian-grid-width-heavy));
+  --rail-inner: calc(var(--rail) - var(--mondrian-grid-width));
   --rail-axis: calc(
     var(--mondrian-grid-width-heavy) +
       (var(--rail-inner) - var(--mondrian-grid-width-heavy)) / 2
@@ -32,7 +31,7 @@
   min-height: 100%;
   flex: 0 0 auto;
   min-width: 0;
-  border-right: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  border-right: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-radius: 0;
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
@@ -41,23 +40,18 @@
 
 .mondrian-sidebar.blue {
   --plane: var(--mondrian-blue);
-  --on-plane: var(--mondrian-white);
 }
 .mondrian-sidebar.red {
   --plane: var(--mondrian-red);
-  --on-plane: var(--mondrian-white);
 }
 .mondrian-sidebar.yellow {
   --plane: var(--mondrian-yellow);
-  --on-plane: var(--mondrian-black);
 }
 .mondrian-sidebar.green {
   --plane: var(--mondrian-success);
-  --on-plane: var(--mondrian-black);
 }
 .mondrian-sidebar.neutral {
   --plane: var(--mondrian-border);
-  --on-plane: var(--mondrian-background);
 }
 
 .mondrian-sidebar-collapsed {
@@ -172,9 +166,9 @@
 }
 
 .mondrian-sidebar-item[data-active] {
-  border-left-color: var(--mondrian-border);
-  background-color: var(--plane);
-  color: var(--on-plane);
+  border-left-color: var(--plane);
+  text-decoration: underline;
+  text-underline-offset: var(--mondrian-spacing-small);
   font-weight: bold;
 }
 
@@ -355,9 +349,7 @@
   max-width: min(280px, calc(100vw - 2rem));
   padding: var(--mondrian-spacing-small) 0 var(--mondrian-spacing-medium);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-top-width: var(--mondrian-grid-width-heavy);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
-  /* The sidebar's heavy rule is this panel's left edge. */
+  /* The sidebar's rule is this panel's left edge. */
   border-left-width: 0;
   border-radius: 0;
   background-color: var(--mondrian-background);
@@ -369,11 +361,6 @@
   border-left-width: var(--mondrian-grid-width);
   border-right-width: 0;
   --mondrian-sidebar-reveal-from: inset(0 0 0 100%);
-}
-
-.mondrian-sidebar-sub-panel .mondrian-sidebar-item[data-active] {
-  background-color: var(--plane);
-  color: var(--on-plane);
 }
 
 @media (prefers-reduced-motion: no-preference) {

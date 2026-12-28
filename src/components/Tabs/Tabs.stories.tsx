@@ -10,7 +10,7 @@ const meta: Meta<typeof Tabs> = {
     docs: {
       description: {
         component:
-          'A view switcher built on `@radix-ui/react-tabs`. The list sits on a heavy black rule, the active trigger is the one filled plane, and the panel shares the list border. Arrow keys, Home and End come from Radix; only the active panel is rendered.',
+          'A view switcher built on `@radix-ui/react-tabs`. The active trigger has a theme edge and underline. The panel shares the list border. Arrow keys, Home and End come from Radix; only the active panel is rendered.',
       },
     },
   },

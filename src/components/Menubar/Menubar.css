@@ -1,8 +1,4 @@
-/*
- * Menubar: triggers sit on one heavy black rule. The open trigger fills with
- * the plane colour and is underlined, so state is never colour alone. Open
- * menus share the DropdownMenu frame and rows (imported in Menubar.tsx).
- */
+/* Menubar shares the dropdown panel and highlights the open trigger. */
 .mondrian-menubar {
   --plane: var(--mondrian-blue);
   --on-plane: var(--mondrian-white);
@@ -10,9 +6,7 @@
   align-items: stretch;
   box-sizing: border-box;
   background-color: var(--mondrian-background);
-  /* Full frame, heavy bottom: same as Tabs and Toolbar */
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
   color: var(--mondrian-text);
   font-family: var(--mondrian-font-family);
@@ -37,6 +31,7 @@
 .mondrian-menubar-trigger {
   box-sizing: border-box;
   min-height: 44px;
+  min-width: 44px;
   padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium);
   border: 0;
   border-radius: 0;

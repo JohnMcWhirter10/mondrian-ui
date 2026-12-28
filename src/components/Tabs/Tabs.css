@@ -1,14 +1,7 @@
-/**
- * Tabs Component
- *
- * The list sits on a heavy black rule; the active trigger is the one filled
- * plane. The content panel shares the same border as the list. Active state
- * is the fill and aria-selected, never motion.
- */
+/* Tabs: the selected item keeps its underline and a theme edge. */
 
 .mondrian-tabs {
   --plane: var(--mondrian-yellow);
-  --on-plane: var(--mondrian-black);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -22,37 +15,33 @@
 
 .mondrian-tabs-blue {
   --plane: var(--mondrian-blue);
-  --on-plane: var(--mondrian-white);
 }
 .mondrian-tabs-red {
   --plane: var(--mondrian-red);
-  --on-plane: var(--mondrian-white);
 }
 .mondrian-tabs-yellow {
   --plane: var(--mondrian-yellow);
-  --on-plane: var(--mondrian-black);
 }
 .mondrian-tabs-green {
   --plane: var(--mondrian-success);
-  --on-plane: var(--mondrian-black);
 }
 .mondrian-tabs-neutral {
   --plane: var(--mondrian-text);
-  --on-plane: var(--mondrian-background);
 }
 
 .mondrian-tabs-list {
   display: flex;
   flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--mondrian-grid-width);
+  background-color: var(--mondrian-border);
   box-sizing: border-box;
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
 }
 
 .mondrian-tabs-list[data-orientation='vertical'] {
   flex-direction: column;
-  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-right: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  flex-wrap: nowrap;
 }
 
 .mondrian-tabs-trigger {
@@ -62,8 +51,9 @@
   box-sizing: border-box;
   min-height: 44px;
   min-width: 44px;
-  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-large)
-    var(--mondrian-spacing-medium) var(--mondrian-spacing-medium);
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+  padding: var(--mondrian-spacing-medium);
   border: 0;
   border-radius: 0;
   background-color: var(--mondrian-background);
@@ -74,18 +64,6 @@
   cursor: pointer;
 }
 
-/* Triggers share vertical borders */
-.mondrian-tabs-trigger + .mondrian-tabs-trigger {
-  border-left: var(--mondrian-grid-width) solid var(--mondrian-border);
-}
-
-.mondrian-tabs-list[data-orientation='vertical']
-  .mondrian-tabs-trigger
-  + .mondrian-tabs-trigger {
-  border-left: 0;
-  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
-}
-
 .mondrian-tabs-trigger:hover:not(:disabled):not([data-state='active']) {
   box-shadow: var(--mondrian-shadow-offset) var(--mondrian-shadow-offset) 0 var(--mondrian-shadow);
 }
@@ -94,8 +72,7 @@
   text-decoration: underline;
   text-decoration-thickness: var(--mondrian-grid-width);
   text-underline-offset: 4px;
-  background-color: var(--plane);
-  color: var(--on-plane);
+  box-shadow: inset 0 calc(-1 * var(--mondrian-grid-width-heavy)) 0 var(--plane);
 }
 
 .mondrian-tabs-trigger:focus-visible {
@@ -114,9 +91,7 @@
 .mondrian-tabs-content {
   box-sizing: border-box;
   flex: 1 1 auto;
-  padding: var(--mondrian-spacing-medium)
-    calc(var(--mondrian-spacing-large) * 2)
-    calc(var(--mondrian-spacing-large) * 1.5) var(--mondrian-spacing-large);
+  padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-regular);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-top: 0;
   background-color: var(--mondrian-background);
@@ -134,12 +109,19 @@
 }
 
 @media (forced-colors: active) {
-  .mondrian-tabs-list,
-  .mondrian-tabs-content,
-  .mondrian-tabs-trigger + .mondrian-tabs-trigger {
+  .mondrian-tabs-list {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+    border-color: CanvasText;
+  }
+  .mondrian-tabs-trigger {
+    forced-color-adjust: auto;
+  }
+  .mondrian-tabs-content {
     border-color: CanvasText;
   }
   .mondrian-tabs-trigger[data-state='active'] {
+    box-shadow: none;
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;

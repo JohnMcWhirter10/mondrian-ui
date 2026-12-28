@@ -19,11 +19,11 @@ const meta: Meta<typeof Menubar> = {
   component: Menubar,
   tags: ['autodocs'],
   parameters: {
-    layout: 'centered',
+    layout: 'padded',
     docs: {
       description: {
         component:
-          'A persistent horizontal application menu built on `@radix-ui/react-menubar`. Triggers sit on one heavy black rule and the open trigger fills with the plane colour and is underlined. Menus reuse the `DropdownMenu` item styles. Left and right arrows move across menus, up and down move within one.',
+          'A persistent horizontal application menu built on `@radix-ui/react-menubar`. Triggers share a thin frame and the open trigger fills with the plane colour and is underlined. Menus reuse the `DropdownMenu` item styles. Left and right arrows move across menus, up and down move within one.',
       },
     },
   },
@@ -40,7 +40,7 @@ type Story = StoryObj<typeof Menubar>;
 
 export const Basic: Story = {
   render: (args) => (
-    <div style={{ width: 'min(420px, calc(100vw - 32px))', minHeight: 260 }}>
+    <div style={{ maxWidth: 420, marginInline: 'auto', minHeight: 260 }}>
       <Menubar aria-label="Application" {...args}>
         <MenubarMenu>
           <MenubarTrigger>File</MenubarTrigger>
