@@ -106,6 +106,21 @@ describe('Pagination', () => {
     expect(onPageChange).toHaveBeenLastCalledWith(5);
   });
 
+  it('does not submit an enclosing form when paging', async () => {
+    const user = userEvent.setup();
+    const onSubmit = jest.fn((event) => event.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Pagination page={2} pageCount={3} onPageChange={() => {}} />
+      </form>
+    );
+
+    for (const name of ['Previous', 'Next', 'Page 3']) {
+      await user.click(screen.getByRole('button', { name }));
+    }
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it('collapses long ranges with a hidden ellipsis', () => {
     const { container } = render(
       <Pagination page={10} pageCount={20} onPageChange={() => {}} />

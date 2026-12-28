@@ -19,6 +19,7 @@ interface PanelLimits {
 interface GroupContext {
   direction: 'horizontal' | 'vertical';
   sizes: number[];
+  panelIds: string[];
   limits: React.MutableRefObject<PanelLimits[]>;
   groupRef: React.RefObject<HTMLDivElement>;
   resize: (handle: number, next: number) => void;
@@ -68,6 +69,8 @@ const Resizable = React.forwardRef<HTMLDivElement, ResizableProps>(
       isPanel
     ) as React.ReactElement<ResizablePanelProps>[];
 
+    const groupId = React.useId();
+    const panelIds = panels.map((panel, i) => panel.props.id || `${groupId}-panel-${i}`);
     const [sizes, setSizes] = React.useState(() => initialSizes(panels));
     const limits = React.useRef<PanelLimits[]>([]);
     limits.current = panels.map((p) => ({
@@ -101,7 +104,7 @@ const Resizable = React.forwardRef<HTMLDivElement, ResizableProps>(
     let panelIndex = -1;
     return (
       <GroupCtx.Provider
-        value={{ direction, sizes: current, limits, groupRef, resize }}
+        value={{ direction, sizes: current, panelIds, limits, groupRef, resize }}
       >
         <div
           ref={groupRef}
@@ -142,6 +145,7 @@ const ResizablePanel = React.forwardRef<HTMLDivElement, ResizablePanelProps>(
         className="mondrian-resizable-panel"
         data-size={Math.round(size * 100) / 100}
         {...props}
+        id={group?.panelIds[index] ?? props.id}
         style={{ flexBasis: `${size}%` }}
       />
     );
@@ -211,6 +215,7 @@ const ResizableHandle = React.forwardRef<HTMLDivElement, ResizableHandleProps>(
         role="separator"
         tabIndex={0}
         aria-label={ariaLabel}
+        aria-controls={group.panelIds[index]}
         aria-orientation={horizontal ? 'vertical' : 'horizontal'}
         aria-valuenow={Math.round(value)}
         aria-valuemin={Math.round(min)}

@@ -1,3 +1,5 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
@@ -38,6 +40,27 @@ function Group({
 }
 
 describe('InputGroup', () => {
+  test('outlines the focused slot button independently of the group', async () => {
+    const user = userEvent.setup();
+    render(<Group />);
+    await user.tab();
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Go' })).toHaveFocus();
+
+    const css = readFileSync(join(__dirname, 'InputGroup.css'), 'utf8');
+    const [normal, forced] = css.split('@media (forced-colors: active)');
+    for (const button of ['.mondrian-button', 'button']) {
+      const selector = `.mondrian-input-group-slot ${button}:focus-visible`;
+      expect(normal.split(selector)[1]?.split('}')[0] ?? '').toContain(
+        'outline: var(--mondrian-focus-width) solid var(--mondrian-focus)'
+      );
+      expect(forced.split(selector)[1]?.split('}')[0] ?? '').toContain(
+        'outline-color: Highlight'
+      );
+    }
+  });
+
   itAppliesThemeClasses({
     themes: PLANE_THEMES_WITH_GREEN,
     defaultTheme: 'blue',

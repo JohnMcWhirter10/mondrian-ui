@@ -36,6 +36,18 @@ describe('Progress', () => {
     });
   });
 
+  test.each([
+    [-5, 0, '0%'],
+    [90, 80, '100%'],
+  ])('clamps %i for both the fill and accessible value', (value, now, text) => {
+    render(<Progress value={value} max={80} aria-label="Upload" />);
+    expect(screen.getByRole('progressbar')).toHaveAttribute(
+      'aria-valuenow',
+      String(now)
+    );
+    expect(screen.getByText(text)).toBeInTheDocument();
+  });
+
   test('is indeterminate without a value', () => {
     render(<Progress aria-label="Loading" />);
 

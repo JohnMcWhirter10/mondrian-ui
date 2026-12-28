@@ -14,6 +14,7 @@ import {
 import './Sidebar.css';
 
 interface SidebarState {
+  sidebarId?: string;
   collapsed: boolean;
   width: 'auto' | 'icon' | 'full';
 }
@@ -25,13 +26,14 @@ const SidebarContext = React.createContext<SidebarState>({
 /**
  * App column. `width` picks the rule: `auto` lets the user collapse it,
  * `icon` and `full` pin it. State comes from Radix Collapsible (open =
- * expanded), so the toggle gets aria-expanded and aria-controls for free.
+ * expanded). The toggle controls the always-mounted aside.
  * Collapsed is an icon strip; labels stay in the DOM for screen readers.
  */
 const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
   (
     {
       children,
+      id,
       theme = 'blue',
       width = 'auto',
       collapsed,
@@ -41,6 +43,8 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
     },
     ref
   ) => {
+    const generatedId = React.useId();
+    const sidebarId = id ?? generatedId;
     const [inner, setInner] = React.useState(defaultCollapsed);
     const isCollapsed =
       width === 'icon' ? true : width === 'full' ? false : (collapsed ?? inner);
@@ -57,6 +61,7 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
         onOpenChange={handleOpenChange}
       >
         <aside
+          id={sidebarId}
           ref={ref}
           className={[
             'mondrian-sidebar',
@@ -67,7 +72,9 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
             .join(' ')}
           {...props}
         >
-          <SidebarContext.Provider value={{ collapsed: isCollapsed, width }}>
+          <SidebarContext.Provider
+            value={{ collapsed: isCollapsed, width, sidebarId }}
+          >
             {children}
           </SidebarContext.Provider>
         </aside>
@@ -163,7 +170,7 @@ const SidebarToggle = React.forwardRef<HTMLButtonElement, SidebarToggleProps>(
     },
     ref
   ) => {
-    const { collapsed, width } = React.useContext(SidebarContext);
+    const { collapsed, width, sidebarId } = React.useContext(SidebarContext);
     const open = !collapsed;
     // A pinned sidebar has nothing to toggle.
     if (width !== 'auto') return null;
@@ -172,6 +179,7 @@ const SidebarToggle = React.forwardRef<HTMLButtonElement, SidebarToggleProps>(
       <CollapsiblePrimitive.Trigger
         ref={ref}
         className="mondrian-sidebar-toggle"
+        aria-controls={sidebarId}
         aria-label={ariaLabel ?? (open ? collapseLabel : expandLabel)}
         {...props}
       >
@@ -235,7 +243,12 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
     // A fixed panel would be left behind by scrolling or resizing.
     React.useEffect(() => {
       if (!open) return;
-      const close = () => setOpen(false);
+      const close = () => {
+        if (panelRef.current?.contains(document.activeElement)) {
+          rowRef.current?.focus({ preventScroll: true });
+        }
+        setOpen(false);
+      };
       window.addEventListener('scroll', close, true);
       window.addEventListener('resize', close);
       return () => {
@@ -249,7 +262,9 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
     };
     const hideSoon = () => {
       clearTimeout(timer.current);
-      timer.current = setTimeout(() => setOpen(false), 120);
+      timer.current = setTimeout(() => {
+        if (!panelRef.current?.contains(document.activeElement)) setOpen(false);
+      }, 120);
     };
     React.useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -260,7 +275,10 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
           ?.focus()
       );
 
-    const closeAndReturn = () => {
+    const handleCloseKey = (e: React.KeyboardEvent) => {
+      if (!open || (e.key !== 'Escape' && e.key !== 'ArrowLeft')) return;
+      e.preventDefault();
+      e.stopPropagation();
       hide();
       rowRef.current?.focus();
     };
@@ -290,7 +308,7 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
               e.preventDefault();
               show();
               focusFirst();
-            } else if (e.key === 'Escape') hide();
+            } else handleCloseKey(e);
           }}
         >
           {label}
@@ -304,12 +322,7 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
             className="mondrian-sidebar-sub-panel"
             data-side={pos.flipped ? 'left' : 'right'}
             style={{ top: pos.top, left: pos.left }}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape' || e.key === 'ArrowLeft') {
-                e.preventDefault();
-                closeAndReturn();
-              }
-            }}
+            onKeyDown={handleCloseKey}
           >
             {children}
           </div>

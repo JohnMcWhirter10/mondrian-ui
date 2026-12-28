@@ -1,6 +1,8 @@
 /** @jsxRuntime classic */
 /** @jsx React.createElement */
 import * as React from 'react';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
@@ -58,6 +60,13 @@ describe('AlertDialog', () => {
     const dialog = await screen.findByRole('alertdialog');
     expect(dialog).toHaveAccessibleName('Delete project?');
     expect(dialog).toHaveAccessibleDescription('This cannot be undone.');
+  });
+
+  it('allows the height-limited frame to scroll on short screens', () => {
+    const css = readFileSync(join(__dirname, 'AlertDialog.css'), 'utf8');
+    expect(css).toMatch(
+      /\.mondrian-alert-dialog-content\s*\{[^}]*overflow-y:\s*auto/
+    );
   });
 
   it('focuses the cancel button first', async () => {

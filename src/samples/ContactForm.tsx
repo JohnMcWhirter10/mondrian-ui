@@ -24,6 +24,8 @@ import {
 import { Alert, AlertTitle, AlertDescription } from '../components/Alert';
 
 export const ContactFormSample = () => {
+  const formId = React.useId();
+  const errorId = `${formId}-error`;
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -59,6 +61,7 @@ export const ContactFormSample = () => {
       !formData.subject ||
       !formData.message
     ) {
+      setSubmitted(false);
       setError('Please fill in all required fields');
       return;
     }
@@ -81,7 +84,7 @@ export const ContactFormSample = () => {
           {error && (
             <Alert theme="red">
               <AlertTitle>Error</AlertTitle>
-              <AlertDescription>{error}</AlertDescription>
+              <AlertDescription id={errorId}>{error}</AlertDescription>
             </Alert>
           )}
 
@@ -94,14 +97,16 @@ export const ContactFormSample = () => {
             </Alert>
           )}
 
-          <Form id="contact-form" onSubmit={handleSubmit}>
+          <Form id={formId} onSubmit={handleSubmit}>
             <div>
-              <Label htmlFor="name">Name *</Label>
+              <Label htmlFor={`${formId}-name`}>Name *</Label>
               <Input
-                id="name"
+                id={`${formId}-name`}
                 aria-required="true"
                 aria-invalid={!!error && !formData.name}
+                aria-describedby={error && !formData.name ? errorId : undefined}
                 name="name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Your name"
@@ -109,12 +114,14 @@ export const ContactFormSample = () => {
             </div>
 
             <div>
-              <Label htmlFor="email">Email *</Label>
+              <Label htmlFor={`${formId}-email`}>Email *</Label>
               <Input
-                id="email"
+                id={`${formId}-email`}
                 aria-required="true"
                 aria-invalid={!!error && !formData.email}
+                aria-describedby={error && !formData.email ? errorId : undefined}
                 name="email"
+                autoComplete="email"
                 type="email"
                 value={formData.email}
                 onChange={handleChange}
@@ -123,15 +130,16 @@ export const ContactFormSample = () => {
             </div>
 
             <div>
-              <Label htmlFor="subject">Subject *</Label>
+              <Label htmlFor={`${formId}-subject`}>Subject *</Label>
               <Select
                 value={formData.subject}
                 onValueChange={handleSelectChange}
               >
                 <SelectTrigger
-                  id="subject"
+                  id={`${formId}-subject`}
                   aria-required="true"
                   aria-invalid={!!error && !formData.subject}
+                  aria-describedby={error && !formData.subject ? errorId : undefined}
                 >
                   <SelectValue placeholder="Select a subject" />
                 </SelectTrigger>
@@ -145,11 +153,12 @@ export const ContactFormSample = () => {
             </div>
 
             <div>
-              <Label htmlFor="message">Message *</Label>
+              <Label htmlFor={`${formId}-message`}>Message *</Label>
               <Textarea
-                id="message"
+                id={`${formId}-message`}
                 aria-required="true"
                 aria-invalid={!!error && !formData.message}
+                aria-describedby={error && !formData.message ? errorId : undefined}
                 name="message"
                 rows={5}
                 value={formData.message}
@@ -159,16 +168,16 @@ export const ContactFormSample = () => {
             </div>
             <div>
               <Checkbox
-                id="subscribe"
+                id={`${formId}-subscribe`}
                 checked={formData.subscribe}
                 onCheckedChange={handleCheckboxChange}
               />
-              <Label htmlFor="subscribe">Subscribe to our newsletter</Label>
+              <Label htmlFor={`${formId}-subscribe`}>Subscribe to our newsletter</Label>
             </div>
           </Form>
         </CardContent>
         <CardFooter>
-          <Button theme="blue" type="submit" form="contact-form">
+          <Button theme="blue" type="submit" form={formId}>
             Send Message
           </Button>
           <Button

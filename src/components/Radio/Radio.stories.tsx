@@ -21,18 +21,18 @@ export const Basic: Story = {
   },
   render: (args) => (
     <RadioGroup aria-label="Options" {...args}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <RadioItem value="option1" aria-label="Option 1" />
-        <span>Option 1</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <RadioItem value="option2" aria-label="Option 2" />
-        <span>Option 2</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <RadioItem value="option3" aria-label="Option 3" />
-        <span>Option 3</span>
-      </div>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <RadioItem value="option1" />
+        Option 1
+      </label>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <RadioItem value="option2" />
+        Option 2
+      </label>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <RadioItem value="option3" />
+        Option 3
+      </label>
     </RadioGroup>
   ),
 };
@@ -45,27 +45,27 @@ export const Themes: Story = {
     defaultValue: 'blue',
   },
   render: (args) => (
-    <RadioGroup {...args}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+    <RadioGroup aria-label="Themes" {...args}>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <RadioItem value="blue" theme="blue" />
-        <span>Blue Theme</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        Blue Theme
+      </label>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <RadioItem value="red" theme="red" />
-        <span>Red Theme</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        Red Theme
+      </label>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <RadioItem value="yellow" theme="yellow" />
-        <span>Yellow Theme</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        Yellow Theme
+      </label>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <RadioItem value="green" theme="green" />
-        <span>Green Theme</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        Green Theme
+      </label>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <RadioItem value="neutral" theme="neutral" />
-        <span>Neutral Theme</span>
-      </div>
+        Neutral Theme
+      </label>
     </RadioGroup>
   ),
 };
@@ -76,45 +76,30 @@ export const Sizes: Story = {
     defaultValue: 'default',
   },
   render: (args) => (
-    <RadioGroup {...args}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+    <RadioGroup aria-label="Sizes" {...args}>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <RadioItem value="sm" size="sm" />
-        <span>Small</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        Small
+      </label>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <RadioItem value="default" />
-        <span>Default</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        Default
+      </label>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <RadioItem value="lg" size="lg" />
-        <span>Large</span>
-      </div>
+        Large
+      </label>
     </RadioGroup>
   ),
 };
 
 // RadioGroup with horizontal orientation
 export const Horizontal: Story = {
+  ...Basic,
   args: {
-    defaultValue: 'option1',
+    ...Basic.args,
     orientation: 'horizontal',
   },
-  render: (args) => (
-    <RadioGroup {...args}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <RadioItem value="option1" />
-        <span>Option 1</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <RadioItem value="option2" />
-        <span>Option 2</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <RadioItem value="option3" />
-        <span>Option 3</span>
-      </div>
-    </RadioGroup>
-  ),
 };
 
 // RadioGroup with disabled items
@@ -123,15 +108,15 @@ export const Disabled: Story = {
     defaultValue: 'option1',
   },
   render: (args) => (
-    <RadioGroup {...args}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+    <RadioGroup aria-label="Options" {...args}>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <RadioItem value="option1" />
-        <span>Enabled</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        Enabled
+      </label>
+      <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <RadioItem value="option2" disabled />
-        <span>Disabled</span>
-      </div>
+        Disabled
+      </label>
     </RadioGroup>
   ),
 };

@@ -41,7 +41,6 @@ const meta: Meta<typeof Label> = {
   },
   args: {
     children: 'Label Text',
-    htmlFor: 'sample-input',
   },
 };
 
@@ -69,11 +68,11 @@ export const WithInput: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-      <Label size="sm" htmlFor="small-input">
+      <Label size="sm">
         Small Label
       </Label>
-      <Label htmlFor="default-input">Default Label</Label>
-      <Label size="lg" htmlFor="large-input">
+      <Label>Default Label</Label>
+      <Label size="lg">
         Large Label
       </Label>
     </div>
@@ -83,19 +82,19 @@ export const Sizes: Story = {
 export const Themes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-      <Label theme="blue" htmlFor="blue-input">
+      <Label theme="blue">
         Blue Theme
       </Label>
-      <Label theme="neutral" htmlFor="neutral-input">
+      <Label theme="neutral">
         Neutral Theme
       </Label>
-      <Label theme="red" htmlFor="red-input">
+      <Label theme="red">
         Red Theme
       </Label>
-      <Label theme="green" htmlFor="green-input">
+      <Label theme="green">
         Green Theme
       </Label>
-      <Label theme="yellow" htmlFor="yellow-input">
+      <Label theme="yellow">
         Yellow Theme
       </Label>
     </div>

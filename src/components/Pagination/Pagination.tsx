@@ -60,6 +60,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
 
     const previous = (
       <Button
+        type="button"
         theme="neutral"
         size={buttonSize}
         aria-label={isCompact ? 'Previous' : undefined}
@@ -71,6 +72,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
     );
     const next = (
       <Button
+        type="button"
         theme="neutral"
         size={buttonSize}
         aria-label={isCompact ? 'Next' : undefined}
@@ -105,6 +107,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               typeof item === 'number' ? (
                 <li key={item}>
                   <Button
+                    type="button"
                     theme={item === current ? theme : 'neutral'}
                     size={buttonSize}
                     aria-current={item === current ? 'page' : undefined}

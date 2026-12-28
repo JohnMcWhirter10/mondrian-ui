@@ -18,12 +18,23 @@ const Checkbox = React.forwardRef<
     .filter(Boolean)
     .join(' ');
 
-  const indicatorClassName = 'mondrian-checkbox-indicator';
+  const [uncontrolledChecked, setUncontrolledChecked] = React.useState(
+    props.defaultChecked
+  );
+  const checked = props.checked ?? uncontrolledChecked;
 
   return (
-    <CheckboxPrimitive.Root ref={ref} className={rootClassName} {...props}>
-      <CheckboxPrimitive.Indicator className={indicatorClassName}>
-        {props.checked === 'indeterminate' ? <Dash /> : <Check />}
+    <CheckboxPrimitive.Root
+      ref={ref}
+      className={rootClassName}
+      {...props}
+      onCheckedChange={(next) => {
+        if (props.checked === undefined) setUncontrolledChecked(next);
+        props.onCheckedChange?.(next);
+      }}
+    >
+      <CheckboxPrimitive.Indicator className="mondrian-checkbox-indicator">
+        {checked === 'indeterminate' ? <Dash /> : <Check />}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

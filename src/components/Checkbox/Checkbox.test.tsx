@@ -48,6 +48,17 @@ describe('Checkbox', () => {
     expect(dash.length).not.toBe(5);
   });
 
+  test('shows a dash for an uncontrolled mixed checkbox until toggled', () => {
+    render(<Checkbox aria-label="Some" defaultChecked="indeterminate" />);
+    const box = screen.getByRole('checkbox');
+    expect(box).toBePartiallyChecked();
+    expect(box.querySelectorAll('rect')).toHaveLength(1);
+
+    fireEvent.click(box);
+    expect(box).toBeChecked();
+    expect(box.querySelectorAll('rect')).toHaveLength(5);
+  });
+
   test('calls onCheckedChange', () => {
     const onChange = jest.fn();
     render(<Checkbox aria-label="Accept" onCheckedChange={onChange} />);

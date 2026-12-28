@@ -57,6 +57,21 @@ describe('Sidebar', () => {
     );
   });
 
+  it.each([undefined, 'navigation'])(
+    'targets the sidebar in both states (id: %s)',
+    (id) => {
+      renderSidebar({ id });
+      const aside = screen.getByRole('complementary');
+      const toggle = screen.getByRole('button', { name: 'Collapse sidebar' });
+      const target = aside.id;
+      expect(target).toBeTruthy();
+      expect(toggle).toHaveAttribute('aria-controls', target);
+      fireEvent.click(toggle);
+      expect(toggle).toHaveAttribute('aria-controls', target);
+      expect(document.getElementById(target)).toBe(aside);
+    }
+  );
+
   it('keeps item labels in the DOM when collapsed', () => {
     renderSidebar({ defaultCollapsed: true });
     expect(screen.getByRole('button', { name: 'Home' })).toBeInTheDocument();
@@ -208,6 +223,21 @@ describe('Sidebar', () => {
       jest.useRealTimers();
     });
 
+    it('keeps keyboard focus when the pointer leaves', () => {
+      jest.useFakeTimers();
+      try {
+        renderSub();
+        const row = screen.getByRole('button', { name: 'Projects' });
+        row.focus();
+        fireEvent.keyDown(row, { key: 'ArrowRight' });
+        fireEvent.pointerLeave(row);
+        act(() => jest.advanceTimersByTime(200));
+        expect(screen.getByRole('button', { name: 'Alpha' })).toHaveFocus();
+      } finally {
+        jest.useRealTimers();
+      }
+    });
+
     it('opens with ArrowRight and closes with Escape, returning focus', () => {
       renderSub();
       const parent = screen.getByRole('button', { name: 'Projects' });
@@ -240,6 +270,19 @@ describe('Sidebar', () => {
       });
     });
 
+    it.each(['scroll', 'resize'])(
+      'returns panel focus to its row on %s',
+      (event) => {
+        renderSub();
+        const row = screen.getByRole('button', { name: 'Projects' });
+        fireEvent.click(row);
+        screen.getByRole('button', { name: 'Alpha' }).focus();
+        fireEvent(window, new Event(event));
+        expect(screen.queryByText('Alpha')).toBeNull();
+        expect(row).toHaveFocus();
+      }
+    );
+
     it('closes when the page scrolls', () => {
       renderSub();
       fireEvent.click(screen.getByRole('button', { name: 'Projects' }));
@@ -250,20 +293,33 @@ describe('Sidebar', () => {
       expect(screen.queryByText('Alpha')).toBeNull();
     });
 
-    it('supports a fan-out inside a fan-out', () => {
-      render(
-        <Sidebar aria-label="Main">
-          <SidebarSub label="Projects">
-            <SidebarSub label="Archive">
-              <SidebarItem>Old</SidebarItem>
+    it.each(['Escape', 'ArrowLeft'])(
+      '%s closes only the innermost open panel',
+      (key) => {
+        render(
+          <Sidebar aria-label="Main">
+            <SidebarSub label="Projects">
+              <SidebarSub label="Archive">
+                <SidebarItem>Old</SidebarItem>
+              </SidebarSub>
             </SidebarSub>
-          </SidebarSub>
-        </Sidebar>
-      );
-      fireEvent.click(screen.getByRole('button', { name: 'Projects' }));
-      fireEvent.click(screen.getByRole('button', { name: 'Archive' }));
-      expect(screen.getByText('Old')).toBeInTheDocument();
-    });
+          </Sidebar>
+        );
+        fireEvent.click(screen.getByRole('button', { name: 'Projects' }));
+        const archive = screen.getByRole('button', { name: 'Archive' });
+        fireEvent.click(archive);
+        const old = screen.getByRole('button', { name: 'Old' });
+        old.focus();
+        fireEvent.keyDown(old, { key });
+        expect(old).not.toBeInTheDocument();
+        expect(archive).toHaveFocus();
+
+        fireEvent.click(archive);
+        fireEvent.keyDown(archive, { key });
+        expect(archive).toHaveAttribute('aria-expanded', 'false');
+        expect(archive).toHaveFocus();
+      }
+    );
 
     it('does not open when disabled', () => {
       renderSub({ disabled: true });

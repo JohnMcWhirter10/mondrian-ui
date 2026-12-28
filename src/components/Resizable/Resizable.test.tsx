@@ -239,3 +239,19 @@ describe('Resizable', () => {
     expect(group()).not.toHaveClass('mondrian-resizable-active-red');
   });
 });
+
+it('links each keyboard splitter to its primary panel and preserves caller ids', () => {
+  render(
+    <Resizable>
+      <ResizablePanel id="tree">Tree</ResizablePanel>
+      <ResizableHandle aria-label="Resize tree" />
+      <ResizablePanel>Editor</ResizablePanel>
+      <ResizableHandle aria-label="Resize editor" />
+      <ResizablePanel>Preview</ResizablePanel>
+    </Resizable>
+  );
+  const [tree, editor] = screen.getAllByRole('separator');
+  expect(tree).toHaveAttribute('aria-controls', 'tree');
+  const target = editor.getAttribute('aria-controls');
+  expect(document.getElementById(target ?? '')).toBe(screen.getByText('Editor'));
+});

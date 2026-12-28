@@ -43,7 +43,36 @@ const ContextMenuTrigger = React.forwardRef<
   React.ElementRef<typeof P.Trigger>,
   ContextMenuTriggerProps
 >((props, ref) => (
-  <P.Trigger className="mondrian-context-trigger" ref={ref} {...props} />
+  <P.Trigger
+    className="mondrian-context-trigger"
+    ref={ref}
+    tabIndex={props.disabled || props.asChild ? undefined : 0}
+    {...props}
+    onKeyDown={(event) => {
+      props.onKeyDown?.(event);
+      if (
+        event.defaultPrevented ||
+        props.disabled ||
+        event.target !== event.currentTarget
+      ) return;
+      if (
+        event.key === 'ContextMenu' ||
+        (event.shiftKey && event.key === 'F10')
+      ) {
+        event.preventDefault();
+        // Radix anchors the menu at the contextmenu event coordinates.
+        const { left, bottom } = event.currentTarget.getBoundingClientRect();
+        event.currentTarget.dispatchEvent(
+          new MouseEvent('contextmenu', {
+            bubbles: true,
+            cancelable: true,
+            clientX: left,
+            clientY: bottom,
+          })
+        );
+      }
+    }}
+  />
 ));
 ContextMenuTrigger.displayName = 'ContextMenuTrigger';
 

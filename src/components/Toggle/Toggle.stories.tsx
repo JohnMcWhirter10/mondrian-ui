@@ -45,6 +45,7 @@ type Story = StoryObj<typeof Toggle>;
 export const Default: Story = {
   args: {
     id: 'default-toggle',
+    'aria-label': 'Enable notifications',
   },
 };
 
@@ -103,6 +104,7 @@ export const Blue: Story = {
   args: {
     theme: 'blue',
     id: 'blue-toggle',
+    'aria-label': 'Enable notifications',
     defaultChecked: true,
   },
 };
@@ -111,6 +113,7 @@ export const Neutral: Story = {
   args: {
     theme: 'neutral',
     id: 'neutral-toggle',
+    'aria-label': 'Enable notifications',
     defaultChecked: true,
   },
 };
@@ -119,6 +122,7 @@ export const Red: Story = {
   args: {
     theme: 'red',
     id: 'red-toggle',
+    'aria-label': 'Enable notifications',
     defaultChecked: true,
   },
 };
@@ -128,6 +132,7 @@ export const Green: Story = {
   args: {
     theme: 'green',
     id: 'green-toggle',
+    'aria-label': 'Enable notifications',
     defaultChecked: true,
   },
 };
@@ -136,6 +141,7 @@ export const Yellow: Story = {
   args: {
     theme: 'yellow',
     id: 'yellow-toggle',
+    'aria-label': 'Enable notifications',
     defaultChecked: true,
   },
 };
@@ -145,6 +151,7 @@ export const Small: Story = {
   args: {
     size: 'sm',
     id: 'small-toggle',
+    'aria-label': 'Enable notifications',
   },
 };
 
@@ -152,6 +159,7 @@ export const Large: Story = {
   args: {
     size: 'lg',
     id: 'large-toggle',
+    'aria-label': 'Enable notifications',
   },
 };
 
@@ -160,6 +168,7 @@ export const Disabled: Story = {
   args: {
     disabled: true,
     id: 'disabled-toggle',
+    'aria-label': 'Enable notifications',
   },
 };
 

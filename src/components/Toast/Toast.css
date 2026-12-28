@@ -22,8 +22,12 @@
   margin: 0;
   padding: var(--mondrian-spacing-large);
   list-style: none;
-  outline: none;
   pointer-events: none;
+}
+
+.mondrian-toast-viewport:focus-visible {
+  outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
+  outline-offset: calc(-1 * var(--mondrian-focus-width));
 }
 
 .mondrian-toast-viewport > * {
@@ -228,6 +232,9 @@
 }
 
 @media (forced-colors: active) {
+  .mondrian-toast-viewport:focus-visible {
+    outline-color: Highlight;
+  }
   .mondrian-toast {
     border-color: CanvasText;
   }

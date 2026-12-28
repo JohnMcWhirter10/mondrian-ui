@@ -44,7 +44,7 @@ export const Default: Story = {
       <PopoverTrigger asChild>
         <Button>Open popover</Button>
       </PopoverTrigger>
-      <PopoverContent {...args}>
+      <PopoverContent aria-label="Grid dimensions" {...args}>
         <p style={{ margin: '0 0 0.75rem' }}>
           Dimensions are set on the grid, not by taste.
         </p>
@@ -66,7 +66,9 @@ export const Placement: Story = {
           <PopoverTrigger asChild>
             <Button theme="neutral">{side}</Button>
           </PopoverTrigger>
-          <PopoverContent side={side}>Opens on the {side}.</PopoverContent>
+          <PopoverContent side={side} aria-label={`${side} placement`}>
+            Opens on the {side}.
+          </PopoverContent>
         </Popover>
       ))}
     </div>
@@ -91,7 +93,7 @@ export const WithAnchor: Story = {
           <Button size="sm">Toggle</Button>
         </PopoverTrigger>
       </div>
-      <PopoverContent>
+      <PopoverContent aria-label="Anchor position">
         Positioned against the anchor, not the trigger.
       </PopoverContent>
     </Popover>

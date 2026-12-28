@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
   ContextMenu,
@@ -36,6 +36,22 @@ const Basic = ({
 );
 
 describe('ContextMenu', () => {
+  it.each(['{Shift>}{F10}{/Shift}', '{ContextMenu}'])(
+    'opens from the keyboard with %s and restores focus on Escape',
+    async (keys) => {
+      const user = userEvent.setup();
+      render(<Basic />);
+      const trigger = screen.getByText('Right click here');
+      await user.tab();
+      expect(trigger).toHaveFocus();
+      await user.keyboard(keys);
+      expect(screen.getByRole('menuitem', { name: 'Copy' })).toHaveFocus();
+      await user.keyboard('{Escape}');
+      expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+      await waitFor(() => expect(trigger).toHaveFocus());
+    }
+  );
+
   it('stays closed until the contextmenu event', () => {
     render(<Basic />);
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();

@@ -1,6 +1,7 @@
 /** @jsxRuntime classic */
 /** @jsx React.createElement */
 import * as React from 'react';
+import { Default, Placement, WithAnchor } from './Popover.stories';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { itForwardsRef, renderWithTheme } from '../../test-utils';
@@ -95,4 +96,15 @@ describe('Popover', () => {
       className: 'mondrian-popover-content',
     });
   });
+});
+
+it.each([
+  [Default, 'Open popover'],
+  [Placement, 'top'],
+  [WithAnchor, 'Toggle'],
+] as const)('names the dialog in example %#', async (story, trigger) => {
+  const Example = story.render as React.FC;
+  renderWithTheme(<Example />);
+  await userEvent.click(screen.getByRole('button', { name: trigger }));
+  expect(await screen.findByRole('dialog')).toHaveAccessibleName();
 });

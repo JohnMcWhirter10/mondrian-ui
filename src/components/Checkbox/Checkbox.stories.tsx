@@ -56,6 +56,7 @@ type Story = StoryObj<typeof Checkbox>;
 export const Default: Story = {
   args: {
     id: 'default-checkbox',
+    'aria-label': 'Receive updates',
   },
 };
 
@@ -63,6 +64,7 @@ export const Default: Story = {
 export const Checked: Story = {
   args: {
     id: 'checked-checkbox',
+    'aria-label': 'Receive updates',
     defaultChecked: true,
   },
 };
@@ -107,6 +109,7 @@ export const Sizes: Story = {
 export const Disabled: Story = {
   args: {
     id: 'disabled-checkbox',
+    'aria-label': 'Receive updates',
     disabled: true,
   },
 };

@@ -122,6 +122,10 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
       // the browser appended to it, so drop the old character once.
       const incoming = sanitize(event.target.value);
       const old = cellsFrom(latest.current, count)[index];
+      if (old && event.target.value === '') {
+        commit(removeAt(latest.current, index));
+        return;
+      }
       if (old && incoming.length > 1) {
         const at = incoming.indexOf(old);
         if (at !== -1) incoming.splice(at, 1);
@@ -246,7 +250,9 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
         aria-invalid={ariaInvalid}
         aria-disabled={disabled || undefined}
       >
-        {name ? <input type="hidden" name={name} value={current} /> : null}
+        {name ? (
+          <input type="hidden" name={name} value={current} disabled={disabled} />
+        ) : null}
         {cells.map((char, index) => (
           <input
             key={index}

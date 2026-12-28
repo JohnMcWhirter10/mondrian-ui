@@ -29,6 +29,7 @@ const RadioGroup = React.forwardRef<
     return (
       <RadioGroupPrimitive.Root
         ref={ref}
+        orientation={orientation}
         className={groupClassName}
         {...props}
       />

@@ -27,18 +27,19 @@ const Progress = React.forwardRef<
       .filter(Boolean)
       .join(' ');
 
-    const isDeterminate =
-      typeof value === 'number' && Number.isFinite(value) && max > 0;
-    const percent = isDeterminate
-      ? Math.min(100, Math.max(0, (value / max) * 100))
-      : 0;
+    const clampedValue =
+      typeof value === 'number' && Number.isFinite(value) && max > 0
+        ? Math.min(max, Math.max(0, value))
+        : null;
+    const isDeterminate = clampedValue !== null;
+    const percent = isDeterminate ? (clampedValue / max) * 100 : 0;
 
     return (
       <div className="mondrian-progress-wrap">
         <ProgressPrimitive.Root
           ref={ref}
           className={progressClassName}
-          value={value}
+          value={clampedValue}
           max={max}
           {...props}
         >
