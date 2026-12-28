@@ -10,7 +10,7 @@ First tagged version. Prepared for release; not yet published.
 ### Added
 
 - Components: Button, Input, Textarea, DateField, TimeField, Checkbox, Toggle,
-  RadioGroup, Select, Label, Box, Card, Alert, Badge, Accordion, Collapsible,
+  RadioGroup, Select, Combobox, Label, Box, Card, Alert, Badge, Accordion, Collapsible,
   Dialog, DropdownMenu, Tooltip, ScrollArea, Separator, AspectRatio, Avatar,
   Skeleton, Kbd, Heading, Text, Loader, Progress, Empty, Grid, Breadcrumb, Table.
 - `ThemeProvider` with `mode` (`light`, `dark`, `system`) and `useTheme`.

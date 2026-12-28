@@ -9,6 +9,7 @@ import * as path from 'path';
 const componentsDir = path.resolve(__dirname, '../components');
 
 const framed: Array<[string, string]> = [
+  ['Combobox', '.mondrian-combobox'],
   ['Tabs', '.mondrian-tabs-list'],
   ['Toolbar', '.mondrian-toolbar'],
   ['Menubar', '.mondrian-menubar'],
@@ -37,6 +38,11 @@ describe('shared frame', () => {
       /border-bottom(-width)?:\s*var\(--mondrian-grid-width-heavy\)/
     );
   });
+});
+
+test('Combobox options have a 44px hit target', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Combobox/Combobox.css'), 'utf8');
+  expect(ruleBody(css, ".mondrian-combobox [role='option']")).toMatch(/min-height:\s*44px/);
 });
 
 describe('split pane contrast', () => {

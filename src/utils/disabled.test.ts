@@ -18,7 +18,7 @@ test('disabled controls never fade, use dashed borders or strike out text', () =
 });
 
 test.each([
-  'Checkbox', 'Radio', 'Toggle', 'ToggleButton', 'ButtonGroup', 'ColorPicker',
+  'Combobox', 'Checkbox', 'Radio', 'Toggle', 'ToggleButton', 'ButtonGroup', 'ColorPicker',
   'Slider', 'DropdownMenu', 'Select', 'Accordion', 'Collapsible', 'Menubar', 'Tabs',
 ])('%s has a disabled double rule and forced-colors fallback', (name) => {
   const [normal, forced] = readCss(`${name}/${name}.css`).split('@media (forced-colors: active)');
