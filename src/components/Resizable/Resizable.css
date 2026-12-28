@@ -8,6 +8,10 @@
  */
 
 .mondrian-resizable {
+  --mondrian-grip-width: 20px;
+  --mondrian-grip-clearance: calc(
+    (var(--mondrian-grip-width) - var(--mondrian-grid-width-heavy)) / 2
+  );
   --plane: var(--mondrian-blue);
   --on-plane: var(--mondrian-white);
   --active: var(--mondrian-red);
@@ -37,10 +41,10 @@
 }
 .mondrian-resizable.green {
   --plane: var(--mondrian-success);
-  --on-plane: var(--mondrian-white);
+  --on-plane: var(--mondrian-black);
 }
 .mondrian-resizable.neutral {
-  --plane: var(--mondrian-text);
+  --plane: var(--mondrian-border);
   --on-plane: var(--mondrian-background);
 }
 
@@ -58,10 +62,10 @@
 }
 .mondrian-resizable-active-green {
   --active: var(--mondrian-success);
-  --on-active: var(--mondrian-white);
+  --on-active: var(--mondrian-black);
 }
 .mondrian-resizable-active-neutral {
-  --active: var(--mondrian-text);
+  --active: var(--mondrian-border);
   --on-active: var(--mondrian-background);
 }
 
@@ -102,13 +106,13 @@
 .mondrian-resizable-horizontal
   > .mondrian-resizable-handle
   + .mondrian-resizable-panel:not(:has(> .mondrian-resizable:only-child)) {
-  padding-left: calc(var(--mondrian-spacing-medium) + 8px);
+  padding-left: calc(var(--mondrian-spacing-medium) + var(--mondrian-grip-clearance));
 }
 
 .mondrian-resizable-vertical
   > .mondrian-resizable-handle
   + .mondrian-resizable-panel:not(:has(> .mondrian-resizable:only-child)) {
-  padding-top: calc(var(--mondrian-spacing-medium) + 8px);
+  padding-top: calc(var(--mondrian-spacing-medium) + var(--mondrian-grip-clearance));
 }
 
 /*
@@ -120,7 +124,7 @@
   + .mondrian-resizable-panel
   > .mondrian-resizable:only-child
   > .mondrian-resizable-panel {
-  padding-left: calc(var(--mondrian-spacing-medium) + 8px);
+  padding-left: calc(var(--mondrian-spacing-medium) + var(--mondrian-grip-clearance));
 }
 
 .mondrian-resizable-vertical
@@ -128,7 +132,7 @@
   + .mondrian-resizable-panel
   > .mondrian-resizable:only-child
   > .mondrian-resizable-panel {
-  padding-top: calc(var(--mondrian-spacing-medium) + 8px);
+  padding-top: calc(var(--mondrian-spacing-medium) + var(--mondrian-grip-clearance));
 }
 
 .mondrian-resizable-handle {
@@ -195,7 +199,7 @@
   > .mondrian-resizable-handle
   .mondrian-resizable-grip {
   flex-direction: row;
-  width: 20px;
+  width: var(--mondrian-grip-width);
   height: 56px;
 }
 
@@ -204,7 +208,7 @@
   .mondrian-resizable-grip {
   flex-direction: column;
   width: 56px;
-  height: 20px;
+  height: var(--mondrian-grip-width);
 }
 
 .mondrian-resizable-grip::before,
@@ -256,12 +260,10 @@
   .mondrian-resizable-grip {
     background-color: Canvas;
     border-color: CanvasText;
-  }
-  .mondrian-resizable-grip::before,
-  .mondrian-resizable-grip::after {
-    background-color: CanvasText;
+    color: CanvasText;
   }
   .mondrian-resizable-handle[data-dragging] .mondrian-resizable-grip {
     background-color: Highlight;
+    color: HighlightText;
   }
 }

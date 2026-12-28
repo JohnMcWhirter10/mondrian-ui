@@ -39,6 +39,52 @@ describe('shared frame', () => {
   });
 });
 
+describe('split pane contrast', () => {
+  const css = fs.readFileSync(
+    path.join(componentsDir, 'Resizable/Resizable.css'),
+    'utf8'
+  );
+  test('dragged grip marks follow the forced highlight foreground', () => {
+    const forced = css.split('@media (forced-colors: active)')[1];
+    const grip = '.mondrian-resizable-grip';
+    expect(ruleBody(forced, `.mondrian-resizable-handle[data-dragging] ${grip}`))
+      .toContain('color: HighlightText');
+    expect(ruleBody(css, `${grip}::after`)).toContain('background-color: currentColor');
+  });
+
+  test.each(['.mondrian-resizable.', '.mondrian-resizable-active-'])(
+    '%s uses black grip marks on success and the border token for neutral',
+    (prefix) => {
+      expect(ruleBody(css, `${prefix}green`)).toContain('var(--mondrian-black)');
+      expect(ruleBody(css, `${prefix}neutral`)).toContain('var(--mondrian-border)');
+    }
+  );
+});
+
+test('Sidebar focus stays inside the scrolling frame', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Sidebar/Sidebar.css'), 'utf8');
+  const focus = ruleBody(
+    css.replace(/,\s*/g, ','),
+    '.mondrian-sidebar-item:focus-visible,.mondrian-sidebar-toggle:focus-visible'
+  );
+  expect(focus).toContain('outline-offset: calc(-1 * var(--mondrian-focus-width))');
+});
+
+test('fan-out rows compensate for the disabled frame only once', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Sidebar/Sidebar.css'), 'utf8');
+  const icon = '.mondrian-sidebar-item:disabled .mondrian-sidebar-item-icon';
+  expect(ruleBody(css, `.mondrian-sidebar-sub-panel ${icon}`)).toContain('padding-left: 0');
+});
+
+test('Sidebar keeps disabled double rules and fan-out borders in forced colors', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Sidebar/Sidebar.css'), 'utf8');
+  const forced = css.split('@media (forced-colors: active)')[1];
+  const disabled = ruleBody(forced, '.mondrian-sidebar-item:disabled');
+  expect(disabled).toContain('border-color: GrayText');
+  expect(disabled).toContain('outline: 1px solid GrayText');
+  expect(ruleBody(forced, '.mondrian-sidebar-sub-panel')).toContain('border-color: CanvasText');
+});
+
 describe('no gradients', () => {
   test.each(['Slider', 'ColorPicker'])('%s CSS has no gradients', (name) => {
     const css = fs.readFileSync(

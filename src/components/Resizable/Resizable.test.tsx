@@ -47,6 +47,13 @@ describe('Resizable', () => {
     expect(panels().map((p) => p.style.flexBasis)).toEqual(['40%', '60%']);
   });
 
+  it('keeps control of panel sizing even with untyped styling props', () => {
+    // @ts-expect-error Panel layout is internal, even for JavaScript callers.
+    setup({}, { style: { padding: 0 } });
+    expect(panels()[0].style.flexBasis).toBe('40%');
+    expect(panels()[0].style.padding).toBe('');
+  });
+
   it('shares leftover space between panels without a default size', () => {
     render(
       <Resizable>
@@ -134,6 +141,24 @@ describe('Resizable', () => {
     expect(sep).not.toHaveAttribute('data-dragging');
     fireEvent.pointerMove(sep, { clientX: 700, pointerId: 1 });
     expect(sep).toHaveAttribute('aria-valuenow', '50');
+  });
+
+  it('ignores zero height, clamps vertical drags and stops on cancel', () => {
+    const onLayout = jest.fn();
+    setup({ direction: 'vertical', onLayout }, { maxSize: 55 });
+    const sep = screen.getByRole('separator');
+    fireEvent.pointerDown(sep, { clientY: 100 });
+    fireEvent.pointerMove(sep, { clientY: 120 });
+    expect(onLayout).not.toHaveBeenCalled();
+    screen.getByRole('group').getBoundingClientRect = () =>
+      ({ height: 200 }) as DOMRect;
+    fireEvent.pointerMove(sep, { clientY: 150 });
+    expect(onLayout).toHaveBeenCalledWith([55, 45]);
+    fireEvent.pointerMove(sep, { clientY: 160 });
+    fireEvent.pointerCancel(sep);
+    fireEvent.pointerMove(sep, { clientY: 100 });
+    expect(onLayout).toHaveBeenCalledTimes(1);
+    expect(sep).not.toHaveAttribute('data-dragging');
   });
 
   it('ignores unrelated keys', () => {

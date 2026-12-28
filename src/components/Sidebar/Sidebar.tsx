@@ -194,7 +194,7 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
     ref
   ) => {
     const [open, setOpen] = React.useState(false);
-    const [pos, setPos] = React.useState({ top: 0, left: 0 });
+    const [pos, setPos] = React.useState({ top: 0, left: 0, flipped: false });
     const rowRef = React.useRef<HTMLButtonElement>(null);
     const panelRef = React.useRef<HTMLDivElement>(null);
     const timer = React.useRef<ReturnType<typeof setTimeout>>();
@@ -203,10 +203,6 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
     const show = () => {
       clearTimeout(timer.current);
       if (disabled) return;
-      const row = rowRef.current?.getBoundingClientRect();
-      // Start at the sidebar's outer edge, past its heavy rule.
-      const edge = rowRef.current?.closest('aside')?.getBoundingClientRect();
-      if (row) setPos({ top: row.top, left: (edge ?? row).right });
       setOpen(true);
     };
 
@@ -225,10 +221,15 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
       if (top + box.height > window.innerHeight - edge) {
         top = Math.max(edge, window.innerHeight - edge - box.height);
       }
-      if (left + box.width > window.innerWidth - edge) {
+      const flipped = left + box.width > window.innerWidth - edge;
+      if (flipped) {
         left = Math.max(edge, sideBox.left - box.width);
       }
-      setPos((p) => (p.top === top && p.left === left ? p : { top, left }));
+      setPos((p) =>
+        p.top === top && p.left === left && p.flipped === flipped
+          ? p
+          : { top, left, flipped }
+      );
     }, [open]);
 
     // A fixed panel would be left behind by scrolling or resizing.
@@ -280,7 +281,6 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
           icon={icon}
           active={active}
           disabled={disabled}
-          aria-haspopup="true"
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
           data-parent=""
@@ -302,6 +302,7 @@ const SidebarSub = React.forwardRef<HTMLDivElement, SidebarSubProps>(
             role="group"
             aria-label={label}
             className="mondrian-sidebar-sub-panel"
+            data-side={pos.flipped ? 'left' : 'right'}
             style={{ top: pos.top, left: pos.left }}
             onKeyDown={(e) => {
               if (e.key === 'Escape' || e.key === 'ArrowLeft') {

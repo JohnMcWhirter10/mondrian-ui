@@ -33,7 +33,7 @@ export type ResizableProps = Omit<
 
 export type ResizablePanelProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * Starting size as a percentage. Panels without one share what is left.

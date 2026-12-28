@@ -141,8 +141,8 @@ const ResizablePanel = React.forwardRef<HTMLDivElement, ResizablePanelProps>(
         ref={ref}
         className="mondrian-resizable-panel"
         data-size={Math.round(size * 100) / 100}
-        style={{ flexBasis: `${size}%` }}
         {...props}
+        style={{ flexBasis: `${size}%` }}
       />
     );
   }

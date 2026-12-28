@@ -168,7 +168,7 @@
 .mondrian-sidebar-item:focus-visible,
 .mondrian-sidebar-toggle:focus-visible {
   outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
-  outline-offset: var(--mondrian-focus-offset);
+  outline-offset: calc(-1 * var(--mondrian-focus-width));
 }
 
 .mondrian-sidebar-item[data-active] {
@@ -204,6 +204,11 @@
     var(--rail-inner) - var(--mondrian-grid-width-heavy) + var(--frame-give)
   );
   padding-left: var(--frame-give);
+}
+
+.mondrian-sidebar-sub-panel .mondrian-sidebar-item:disabled .mondrian-sidebar-item-icon {
+  width: calc(var(--rail-inner) - var(--mondrian-grid-width-heavy));
+  padding-left: 0;
 }
 
 .mondrian-sidebar-sub-panel .mondrian-sidebar-item:disabled {
@@ -361,6 +366,12 @@
   box-shadow: 4px 4px 0 var(--mondrian-shadow);
 }
 
+.mondrian-sidebar-sub-panel[data-side='left'] {
+  border-left-width: var(--mondrian-grid-width);
+  border-right-width: 0;
+  --mondrian-sidebar-reveal-from: inset(0 0 0 100%);
+}
+
 .mondrian-sidebar-sub-panel .mondrian-sidebar-item[data-active] {
   background-color: var(--plane);
   color: var(--on-plane);
@@ -374,7 +385,7 @@
 
 @keyframes mondrian-sidebar-sub-in {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: var(--mondrian-sidebar-reveal-from, inset(0 100% 0 0));
   }
   to {
     clip-path: inset(0 0 0 0);
@@ -390,7 +401,8 @@
   .mondrian-sidebar,
   .mondrian-sidebar-header,
   .mondrian-sidebar-footer,
-  .mondrian-sidebar-toggle {
+  .mondrian-sidebar-toggle,
+  .mondrian-sidebar-sub-panel {
     border-color: CanvasText;
   }
   .mondrian-sidebar-item[data-active] {
@@ -398,5 +410,12 @@
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
+  }
+  .mondrian-sidebar-toggle:disabled,
+  .mondrian-sidebar-item:disabled {
+    border-color: GrayText;
+    color: GrayText;
+    outline: 1px solid GrayText;
+    outline-offset: -3px;
   }
 }

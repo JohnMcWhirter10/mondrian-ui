@@ -165,7 +165,7 @@ describe('Sidebar', () => {
     it('is closed until hovered, then fans out the children', () => {
       renderSub();
       const parent = screen.getByRole('button', { name: 'Projects' });
-      expect(parent).toHaveAttribute('aria-haspopup', 'true');
+      expect(parent).not.toHaveAttribute('aria-haspopup');
       expect(parent).toHaveAttribute('aria-expanded', 'false');
       expect(screen.queryByText('Alpha')).toBeNull();
       fireEvent.pointerEnter(parent.parentElement as HTMLElement);
@@ -174,6 +174,23 @@ describe('Sidebar', () => {
       ).toBeInTheDocument();
       expect(screen.getByText('Alpha')).toBeInTheDocument();
       expect(parent).toHaveAttribute('aria-expanded', 'true');
+      const panel = screen.getByRole('group', { name: 'Projects' });
+      expect(parent).toHaveAttribute('aria-controls', panel.id);
+      expect(panel).toHaveAttribute('data-side', 'right');
+    });
+
+    it('keeps a flipped panel inside the viewport on repeated opens', () => {
+      renderSub();
+      const row = screen.getByRole('button', { name: 'Projects' });
+      const side = row.closest('aside') as HTMLElement;
+      side.getBoundingClientRect = () =>
+        ({ left: 500, right: window.innerWidth }) as DOMRect;
+      fireEvent.click(row);
+      const panel = screen.getByRole('group', { name: 'Projects' });
+      expect(panel).toHaveAttribute('data-side', 'left');
+      expect(panel.style.left).toBe('500px');
+      fireEvent.click(row);
+      expect(panel.style.left).toBe('500px');
     });
 
     it('closes shortly after the pointer leaves', () => {
