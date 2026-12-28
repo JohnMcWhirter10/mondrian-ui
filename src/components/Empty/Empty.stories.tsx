@@ -12,7 +12,7 @@ const meta: Meta<typeof Empty> = {
         component: `
 A rectangular empty-state frame for lists and tables with no content.
 
-One black-bordered plane with asymmetric spacing and left-aligned content. A yellow strip runs along the left edge. Compose it from \`EmptyTitle\`, \`EmptyDescription\`, and \`EmptyActions\`.
+A framed plane with balanced spacing, left-aligned content and a themed leading rule. Compose it from \`EmptyTitle\`, \`EmptyDescription\`, and \`EmptyActions\`.
         `,
       },
     },

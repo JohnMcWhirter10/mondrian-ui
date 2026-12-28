@@ -2,19 +2,13 @@
   --plane: var(--mondrian-background);
   --on-plane: var(--mondrian-text);
   display: inline-flex;
-  align-items: flex-start;
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
   min-width: calc(var(--mondrian-spacing-large) * 2);
-  /* Horizontals heavy, verticals base. */
-  border-style: solid;
-  border-color: var(--mondrian-border);
-  border-width: var(--mondrian-grid-width) var(--mondrian-grid-width)
-    var(--mondrian-grid-width-heavy);
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-radius: 0;
-  /* Asymmetric: label rests in the upper left, more room below. */
-  padding: 0 var(--mondrian-spacing-medium) var(--mondrian-spacing-small)
-    var(--mondrian-spacing-small);
+  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium);
   background-color: var(--plane);
   color: var(--on-plane);
   font-family: var(--mondrian-font-family);

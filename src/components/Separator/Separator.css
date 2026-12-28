@@ -24,47 +24,34 @@
   --plane: var(--mondrian-border);
 }
 
-/* Horizontals are heavy. */
 .mondrian-separator-horizontal {
   width: 100%;
-  height: var(--mondrian-grid-width-heavy);
+  height: var(--mondrian-grid-width-accent);
 }
 
-/* Verticals are the base weight. */
 .mondrian-separator-vertical {
   align-self: stretch;
-  width: var(--mondrian-grid-width);
+  width: var(--mondrian-grid-width-accent);
   height: auto;
   min-height: 100%;
 }
 
-/* Decorative cap pinned to the start of the line, thicker than the line. */
+/* Keep a continuous contrast rule alongside each themed segment. */
 .mondrian-separator::before {
   content: '';
   position: absolute;
+  inset: 0;
   background-color: var(--plane);
-  pointer-events: none;
 }
 
 .mondrian-separator-horizontal::before {
-  top: calc(var(--mondrian-grid-width-heavy) * -1);
-  left: 0;
-  width: calc(var(--mondrian-spacing-large) * 3);
-  height: calc(var(--mondrian-grid-width-heavy) * 3);
+  width: min(100%, var(--mondrian-spacing-xx-large));
+  height: var(--mondrian-grid-width);
 }
 
 .mondrian-separator-vertical::before {
-  top: 0;
-  left: calc(var(--mondrian-grid-width) * -1);
-  width: calc(var(--mondrian-grid-width) * 3);
-  height: calc(var(--mondrian-spacing-large) * 3);
-}
-
-/* Colored caps need a line behind them to hold a 3:1 edge on white. */
-.mondrian-separator-red::before,
-.mondrian-separator-blue::before,
-.mondrian-separator-yellow::before {
-  box-shadow: 0 0 0 var(--mondrian-grid-width) var(--mondrian-border);
+  width: var(--mondrian-grid-width);
+  height: min(100%, var(--mondrian-spacing-xx-large));
 }
 
 @media (forced-colors: active) {
@@ -72,6 +59,5 @@
   .mondrian-separator::before {
     forced-color-adjust: none;
     background-color: CanvasText;
-    box-shadow: none;
   }
 }

@@ -11,7 +11,7 @@ const meta: Meta<typeof Kbd> = {
         component: `
 A small rectangular keyboard-key label on the native \`kbd\` element.
 
-Black grid on white, with a heavy bottom rule and an upper-left label. Keys in a group sit side by side with a gap from the spacing variables.
+A flat key with a centered label and a single outline. Keys in a group sit side by side with a gap from the spacing variables.
         `,
       },
     },

@@ -9,9 +9,7 @@ const meta: Meta<typeof Separator> = {
     docs: {
       description: {
         component: `
-A solid line in the line color, horizontal (heavy weight) or vertical (base weight).
-
-The line is black and the same weight in light and dark. A decorative separator is purely visual and drops its role; set \`decorative={false}\` to expose it to assistive technology.
+A horizontal or vertical rule with a flush themed segment. The line follows the current mode. A decorative separator is purely visual and drops its role; set \`decorative={false}\` to expose it to assistive technology.
         `,
       },
     },
