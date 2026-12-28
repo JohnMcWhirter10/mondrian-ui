@@ -55,6 +55,7 @@
   --mondrian-shadow: var(--mondrian-text);
 }
 
+html:not([data-theme]),
 [data-theme='light'],
 [data-theme='dark'] {
   background-color: var(--mondrian-background);

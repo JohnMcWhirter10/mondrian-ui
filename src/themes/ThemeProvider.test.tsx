@@ -20,6 +20,16 @@ const cssVar = (name: string) =>
 describe('ThemeProvider mode', () => {
   test('provides base tokens without React and restores the host mode on unmount', () => {
     expect(cssVar('--mondrian-grid-width')).toBe('2px');
+    const canvas = Array.from(sheet.sheet!.cssRules).find(
+      (rule): rule is CSSStyleRule =>
+        rule instanceof CSSStyleRule &&
+        document.documentElement.matches(rule.selectorText) &&
+        !!rule.style.getPropertyValue('background-color')
+    );
+    expect(canvas?.style.getPropertyValue('background-color')).toBe(
+      'var(--mondrian-background)'
+    );
+    expect(canvas?.style.color).toBe('var(--mondrian-text)');
     document.documentElement.dataset.theme = 'dark';
     const { unmount } = render(<ThemeProvider mode="light">x</ThemeProvider>);
     expect(modeOnRoot()).toBe('light');
