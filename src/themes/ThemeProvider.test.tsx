@@ -19,7 +19,17 @@ const cssVar = (name: string) =>
 
 describe('ThemeProvider mode', () => {
   test('provides base tokens without React and restores the host mode on unmount', () => {
-    expect(cssVar('--mondrian-grid-width')).toBe('2px');
+    expect(cssVar('--mondrian-grid-width')).toBe('1px');
+    expect(cssVar('--mondrian-grid-width-heavy')).toBe('3px');
+    expect(cssVar('--mondrian-grid-width-accent')).toBe('2px');
+    expect(cssVar('--mondrian-shadow-offset')).toBe('2px');
+    expect(cssVar('--mondrian-surface-muted')).toBe('#F5F5F5');
+    expect(cssVar('--mondrian-border-subtle')).toBe('#888888');
+    expect(cssVar('--mondrian-text-muted')).toBe('#595959');
+    expect(cssVar('--mondrian-font-family')).toMatch(/^system-ui/);
+    expect(cssVar('--mondrian-spacing-regular')).toBe('12px');
+    expect(cssVar('--mondrian-spacing-x-large')).toBe('24px');
+    expect(cssVar('--mondrian-spacing-xx-large')).toBe('32px');
     const canvas = Array.from(sheet.sheet!.cssRules).find(
       (rule): rule is CSSStyleRule =>
         rule instanceof CSSStyleRule &&

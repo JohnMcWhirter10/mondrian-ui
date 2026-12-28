@@ -1,7 +1,5 @@
 /*
- * One row of squares sharing a black grid. The frame adds 7px of border
- * (2 above, 5 below), so the cells are 7px shorter than the Input scale and
- * the whole row is 32, 44 or 52px tall like Input. The cells never change color.
+ * One row of squares sharing a grid. The cells never change color.
  * Hover and focus thicken the cell's own border inward, using an inset
  * line that grows toward the center, so the row never gets bigger and
  * nothing is drawn outside it. Focus is the thicker of the two, which is
@@ -94,6 +92,9 @@
 }
 
 .mondrian-input-otp:has(:disabled) .mondrian-input-otp-cell {
+  /* Divide the space left after the dividers and inset frame. */
+  flex: 1 1 0;
+  min-width: 0;
   height: calc(
     var(--otp-cell) + calc(var(--mondrian-grid-width) - 1px) +
       calc(var(--mondrian-grid-width-heavy) - 1px)
@@ -109,9 +110,12 @@
   cursor: not-allowed;
 }
 
-.mondrian-input-otp:has(:disabled) .mondrian-input-otp-cell:first-child,
+.mondrian-input-otp:has(:disabled) .mondrian-input-otp-cell:first-child {
+  padding-left: 2px;
+}
+
 .mondrian-input-otp:has(:disabled) .mondrian-input-otp-cell:last-child {
-  width: calc(var(--otp-cell) + calc(var(--mondrian-grid-width) - 1px));
+  padding-right: 2px;
 }
 
 .mondrian-input-otp[aria-invalid='true'] {

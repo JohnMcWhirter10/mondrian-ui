@@ -132,8 +132,8 @@
 .mondrian-input-group-slot
   .mondrian-button:hover:not(:disabled, [aria-disabled='true']),
 .mondrian-input-group-slot button:hover:not(:disabled) {
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
-  transform: translate(-4px, -4px);
+  box-shadow: var(--mondrian-shadow-offset) var(--mondrian-shadow-offset) 0 var(--mondrian-shadow);
+  transform: translate(calc(-1 * var(--mondrian-shadow-offset)), calc(-1 * var(--mondrian-shadow-offset)));
 }
 
 .mondrian-input-group-slot
@@ -276,6 +276,6 @@
   .mondrian-input-group-slot
     .mondrian-button:hover:not(:disabled, [aria-disabled='true']),
   .mondrian-input-group-slot button:hover:not(:disabled) {
-    box-shadow: 4px 4px 0 ButtonText;
+    box-shadow: var(--mondrian-shadow-offset) var(--mondrian-shadow-offset) 0 ButtonText;
   }
 }

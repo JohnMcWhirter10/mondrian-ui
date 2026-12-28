@@ -104,7 +104,7 @@
 }
 
 .mondrian-radio-item:hover:not([data-disabled]) {
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
+  box-shadow: var(--mondrian-shadow-offset) var(--mondrian-shadow-offset) 0 var(--mondrian-shadow);
 }
 
 .mondrian-radio-item:focus-visible {

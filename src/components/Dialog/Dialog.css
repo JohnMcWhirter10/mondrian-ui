@@ -68,11 +68,11 @@
 }
 
 .mondrian-dialog-trigger:hover {
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
+  box-shadow: var(--mondrian-shadow-offset) var(--mondrian-shadow-offset) 0 var(--mondrian-shadow);
 }
 
 .mondrian-dialog-trigger:active:not(:disabled) {
-  transform: translate(4px, 4px);
+  transform: translate(var(--mondrian-shadow-offset), var(--mondrian-shadow-offset));
   box-shadow: 0 0 0 var(--mondrian-shadow);
 }
 
