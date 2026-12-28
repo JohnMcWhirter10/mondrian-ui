@@ -185,3 +185,5 @@ const ThemedCollapsibles = () => (
 export const Themes: Story = {
   render: () => <ThemedCollapsibles />,
 };
+
+export const Dark: Story = { ...Default, globals: { mode: 'dark' } };

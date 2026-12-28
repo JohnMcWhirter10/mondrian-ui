@@ -88,3 +88,31 @@ export const Dark: Story = {
   ...Destructive,
   globals: { mode: 'dark' },
 };
+
+export const Default: Story = { ...Destructive };
+
+export const Themes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+      {(['blue', 'red', 'yellow', 'neutral'] as const).map((theme) => (
+        <AlertDialog key={theme}>
+          <AlertDialogTrigger asChild>
+            <Button theme={theme}>{theme}</Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent theme={theme}>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Apply changes?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This updates the published view.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction theme={theme}>Apply</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      ))}
+    </div>
+  ),
+};

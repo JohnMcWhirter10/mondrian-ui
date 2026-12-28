@@ -89,3 +89,26 @@ export const Dark: Story = {
   ...Default,
   globals: { mode: 'dark' },
 };
+
+export const Themes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+      {(['blue', 'red', 'yellow', 'neutral'] as const).map((theme) => (
+        <Drawer key={theme}>
+          <DrawerTrigger theme={theme}>{theme}</DrawerTrigger>
+          <DrawerContent theme={theme}>
+            <DrawerHeader>
+              <DrawerTitle>Filters</DrawerTitle>
+              <DrawerDescription>Narrow the list of results.</DrawerDescription>
+            </DrawerHeader>
+            <DrawerFooter>
+              <DrawerClose asChild>
+                <Button theme={theme}>Apply</Button>
+              </DrawerClose>
+            </DrawerFooter>
+          </DrawerContent>
+        </Drawer>
+      ))}
+    </div>
+  ),
+};

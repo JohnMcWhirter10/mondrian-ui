@@ -109,3 +109,5 @@ export const Dark: Story = {
   ...Blue,
   globals: { mode: 'dark' },
 };
+
+export const Default: Story = { args: { children: 'Save' } };

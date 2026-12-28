@@ -122,6 +122,7 @@ const IconsDisplay = () => {
           gap: '24px',
           marginBottom: '40px',
           alignItems: 'flex-end',
+          flexWrap: 'wrap',
         }}
       >
         {[16, 24, 32, 48].map((size) => (
@@ -191,8 +192,9 @@ const IconsDisplay = () => {
 const meta: Meta = {
   title: 'Foundations/Icons',
   component: IconsDisplay,
+  tags: ['autodocs'],
   parameters: {
-    layout: 'centered',
+    layout: 'padded',
     docs: {
       description: {
         component:
@@ -207,3 +209,7 @@ export default meta;
 type Story = StoryObj<typeof IconsDisplay>;
 
 export const AllIcons: Story = {};
+
+export const Default: Story = { ...AllIcons };
+
+export const Dark: Story = { ...Default, globals: { mode: 'dark' } };

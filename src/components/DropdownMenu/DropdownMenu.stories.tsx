@@ -234,3 +234,7 @@ const ThemedMenus = () => (
 export const Themes: Story = {
   render: () => <ThemedMenus />,
 };
+
+export const Default: Story = { ...Basic };
+
+export const Dark: Story = { ...Default, globals: { mode: 'dark' } };
