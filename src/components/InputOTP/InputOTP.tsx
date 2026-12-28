@@ -263,7 +263,8 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
             value={char}
             disabled={disabled}
             aria-invalid={ariaInvalid}
-            aria-label={`Character ${index + 1} of ${count}`}
+            title={index === 0 ? `Character 1 of ${count}` : undefined}
+            aria-label={index === 0 ? undefined : `Character ${index + 1} of ${count}`}
             onChange={(event) => onCellChange(index, event)}
             onKeyDown={(event) => onKeyDown(index, event)}
             onPaste={(event) => onPaste(index, event)}

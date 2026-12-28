@@ -20,7 +20,7 @@
 
 .mondrian-slider {
   --slider-thumb: 24px;
-  --slider-track: var(--mondrian-spacing-medium);
+  --mondrian-slider-track: var(--mondrian-spacing-medium);
   position: relative;
   display: flex;
   align-items: center;
@@ -46,7 +46,7 @@
   flex-grow: 1;
   /* content-box: the track size is the inside, borders sit outside it. */
   box-sizing: content-box;
-  height: var(--slider-track);
+  height: var(--mondrian-slider-track);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
@@ -55,7 +55,7 @@
 }
 
 .mondrian-slider[data-orientation='vertical'] .mondrian-slider-track {
-  width: var(--slider-track);
+  width: var(--mondrian-slider-track);
   height: auto;
   border-bottom-width: var(--mondrian-grid-width);
   border-right-width: var(--mondrian-grid-width-heavy);
@@ -128,10 +128,17 @@
   outline-offset: var(--mondrian-focus-offset);
 }
 
-/* Disabled: dashed line, no opacity fade. */
 .mondrian-slider[data-disabled] .mondrian-slider-track,
 .mondrian-slider[data-disabled] .mondrian-slider-thumb {
-  border-style: dashed;
+  border: 3px double var(--mondrian-border);
+}
+
+/* Keep the same outer track thickness in both orientations. */
+.mondrian-slider[data-disabled] .mondrian-slider-track {
+  --mondrian-slider-track: calc(
+    var(--mondrian-spacing-medium) + var(--mondrian-grid-width) +
+      var(--mondrian-grid-width-heavy) - 6px
+  );
 }
 
 .mondrian-slider[data-disabled] .mondrian-slider-thumb {
@@ -166,5 +173,11 @@
   .mondrian-slider[data-disabled] .mondrian-slider-track,
   .mondrian-slider[data-disabled] .mondrian-slider-thumb {
     border-color: GrayText;
+  }
+
+  .mondrian-slider[data-disabled] .mondrian-slider-range,
+  .mondrian-slider[data-disabled] .mondrian-slider-thumb::after {
+    forced-color-adjust: none;
+    background-color: GrayText;
   }
 }

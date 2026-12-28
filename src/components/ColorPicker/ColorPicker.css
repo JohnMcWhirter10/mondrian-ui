@@ -92,12 +92,11 @@
   cursor: not-allowed;
 }
 
-/* Disabled: dashed line, the same cue as Checkbox, Radio and Toggle. */
 .mondrian-color-picker-item[data-disabled]::after {
   content: '';
   position: absolute;
   inset: 4px;
-  border: var(--mondrian-grid-width) dashed var(--on-swatch);
+  border: 3px double var(--on-swatch);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -116,5 +115,9 @@
   .mondrian-color-picker-indicator {
     color: CanvasText;
     background-color: Canvas;
+  }
+  .mondrian-color-picker-item[data-disabled]::after {
+    border-color: GrayText;
+    box-shadow: 0 0 0 1px Canvas, inset 0 0 0 1px Canvas;
   }
 }

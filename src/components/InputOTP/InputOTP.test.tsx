@@ -1,6 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { itForwardsRef } from '../../test-utils';
+import { Label } from '../Label';
 import { InputOTP } from './index';
 
 // React 18 flushes the keystroke update after user-event's own act scope.
@@ -15,6 +16,17 @@ function cells() {
 }
 
 describe('InputOTP', () => {
+  test('the external label names the first cell before its position fallback', () => {
+    render(
+      <>
+        <Label htmlFor="otp">Security code</Label>
+        <InputOTP id="otp" />
+      </>
+    );
+    expect(screen.getByRole('textbox', { name: 'Security code' })).toBe(cells()[0]);
+    expect(cells()[1]).toHaveAccessibleName('Character 2 of 6');
+  });
+
   itForwardsRef<HTMLInputElement>({
     render: (ref) => <InputOTP ref={ref} id="code" />,
     tagName: 'INPUT',
@@ -30,7 +42,7 @@ describe('InputOTP', () => {
     expect(inputs[1]).toHaveAttribute('id', 'code-1');
     expect(inputs[0]).toHaveAttribute('autocomplete', 'one-time-code');
     expect(inputs[1]).toHaveAttribute('autocomplete', 'off');
-    expect(inputs[0]).toHaveAttribute('aria-label', 'Character 1 of 6');
+    expect(inputs[0]).toHaveAccessibleName('Character 1 of 6');
     expect(inputs[5]).toHaveAttribute('aria-label', 'Character 6 of 6');
     expect(
       screen.getByRole('group', { name: 'Verification code' })

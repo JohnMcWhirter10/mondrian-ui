@@ -66,6 +66,8 @@
 }
 
 .mondrian-menubar-trigger[data-disabled] {
+  outline: 3px double currentColor;
+  outline-offset: -3px;
   cursor: not-allowed;
 }
 
@@ -77,5 +79,8 @@
   .mondrian-menubar-trigger[data-highlighted],
   .mondrian-menubar-trigger[data-state='open'] {
     outline: 2px solid Highlight;
+  }
+  .mondrian-menubar-trigger[data-disabled] {
+    color: GrayText;
   }
 }

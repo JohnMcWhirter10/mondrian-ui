@@ -1,19 +1,17 @@
 import React, { useState } from 'react';
+import { Box } from '../components/Box';
+import { Button } from '../components/Button';
+import { Form } from '../components/Form';
+import { Input } from '../components/Input';
+import { Label } from '../components/Label';
 import {
-  Box,
-  Button,
-  Form,
-  Input,
-  Label,
   Card,
   CardHeader,
   CardTitle,
   CardContent,
   CardFooter,
-  Alert,
-  AlertTitle,
-  AlertDescription,
-} from '../components';
+} from '../components/Card';
+import { Alert, AlertTitle, AlertDescription } from '../components/Alert';
 
 export const LoginSample = () => {
   const [email, setEmail] = useState('');
@@ -65,6 +63,8 @@ export const LoginSample = () => {
             <Label htmlFor="email">Email</Label>
             <Input
               id="email"
+              aria-required="true"
+              aria-invalid={!!error && !email}
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -74,6 +74,8 @@ export const LoginSample = () => {
             <Label htmlFor="password">Password</Label>
             <Input
               id="password"
+              aria-required="true"
+              aria-invalid={!!error && !password}
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}

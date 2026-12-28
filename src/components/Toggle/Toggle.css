@@ -103,9 +103,12 @@
   outline-offset: var(--mondrian-focus-offset);
 }
 
-/* Disabled: dashed line and a not-allowed cursor, no opacity fade. */
 .mondrian-toggle-track[data-disabled] {
-  border-style: dashed;
+  --thumb: calc(var(--toggle-h) - 6px);
+  border-width: 1px;
+  background-color: var(--mondrian-background);
+  outline: 1px solid var(--mondrian-border);
+  outline-offset: -3px;
   cursor: not-allowed;
 }
 
@@ -146,6 +149,15 @@
   }
 }
 
+.mondrian-toggle-track[data-disabled] .mondrian-toggle-thumb {
+  top: 2px;
+  left: 2px;
+}
+
+.mondrian-toggle-track[data-disabled][data-state='checked'] .mondrian-toggle-thumb {
+  left: calc(100% - var(--thumb) - 2px);
+}
+
 @media (forced-colors: active) {
   .mondrian-toggle-track,
   .mondrian-toggle-thumb {
@@ -159,5 +171,11 @@
   .mondrian-toggle-track[data-disabled],
   .mondrian-toggle-track[data-disabled] .mondrian-toggle-thumb {
     border-color: GrayText;
+    outline-color: GrayText;
+  }
+
+  .mondrian-toggle-track[data-disabled] .mondrian-toggle-thumb::after {
+    forced-color-adjust: none;
+    background-color: GrayText;
   }
 }

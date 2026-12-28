@@ -105,6 +105,9 @@
 }
 
 .mondrian-collapsible-trigger:disabled {
+  box-shadow: none;
+  outline: 3px double currentColor;
+  outline-offset: -3px;
   cursor: not-allowed;
 }
 
@@ -184,5 +187,8 @@
   .mondrian-collapsible-trigger[data-state='open'] {
     box-shadow: none;
     border-right: 6px solid CanvasText;
+  }
+  .mondrian-collapsible-trigger:disabled {
+    color: GrayText;
   }
 }

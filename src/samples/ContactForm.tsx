@@ -1,27 +1,27 @@
 import React, { useState } from 'react';
+import { Box } from '../components/Box';
+import { Form } from '../components/Form';
+import { Button } from '../components/Button';
+import { Input } from '../components/Input';
+import { Textarea } from '../components/Textarea';
+import { Label } from '../components/Label';
+import { Checkbox } from '../components/Checkbox';
 import {
-  Box,
-  Form,
-  Button,
-  Input,
-  Textarea,
-  Label,
-  Checkbox,
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
+} from '../components/Select';
+import {
   Card,
   CardHeader,
   CardTitle,
   CardDescription,
   CardContent,
   CardFooter,
-  Alert,
-  AlertTitle,
-  AlertDescription,
-} from '../components';
+} from '../components/Card';
+import { Alert, AlertTitle, AlertDescription } from '../components/Alert';
 
 export const ContactFormSample = () => {
   const [formData, setFormData] = useState({
@@ -99,6 +99,8 @@ export const ContactFormSample = () => {
               <Label htmlFor="name">Name *</Label>
               <Input
                 id="name"
+                aria-required="true"
+                aria-invalid={!!error && !formData.name}
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
@@ -110,6 +112,8 @@ export const ContactFormSample = () => {
               <Label htmlFor="email">Email *</Label>
               <Input
                 id="email"
+                aria-required="true"
+                aria-invalid={!!error && !formData.email}
                 name="email"
                 type="email"
                 value={formData.email}
@@ -124,7 +128,11 @@ export const ContactFormSample = () => {
                 value={formData.subject}
                 onValueChange={handleSelectChange}
               >
-                <SelectTrigger id="subject">
+                <SelectTrigger
+                  id="subject"
+                  aria-required="true"
+                  aria-invalid={!!error && !formData.subject}
+                >
                   <SelectValue placeholder="Select a subject" />
                 </SelectTrigger>
                 <SelectContent>
@@ -140,6 +148,8 @@ export const ContactFormSample = () => {
               <Label htmlFor="message">Message *</Label>
               <Textarea
                 id="message"
+                aria-required="true"
+                aria-invalid={!!error && !formData.message}
                 name="message"
                 rows={5}
                 value={formData.message}

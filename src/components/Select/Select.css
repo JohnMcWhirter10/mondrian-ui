@@ -231,6 +231,8 @@
 }
 
 .mondrian-select-item[data-disabled] {
+  outline: 3px double currentColor;
+  outline-offset: -3px;
   cursor: not-allowed;
 }
 
@@ -280,6 +282,8 @@
 
   .mondrian-select-trigger[data-disabled] {
     border-color: GrayText;
+    outline: 1px solid GrayText;
+    outline-offset: -3px;
     color: GrayText;
   }
 
@@ -291,5 +295,8 @@
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
+  }
+  .mondrian-select-item[data-disabled] {
+    color: GrayText;
   }
 }
