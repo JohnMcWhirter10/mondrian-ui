@@ -93,9 +93,8 @@ function checkCSSCompliance(directory) {
     const issues = [];
 
     // Check for hardcoded colors
-    const isTokensFile = path
-      .normalize(file)
-      .endsWith(path.join('themes', 'tokens.css'));
+    const isTokensFile =
+      path.resolve(file) === path.resolve(__dirname, '../themes/tokens.css');
     const allowedColors = isTokensFile
       ? [...GUIDELINES.ALLOWED_COLORS, ...GUIDELINES.TOKENS_ONLY_GRAYS]
       : GUIDELINES.ALLOWED_COLORS;
