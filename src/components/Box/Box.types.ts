@@ -18,7 +18,7 @@ export type BoxProps = Omit<
   variant?: BoxVariant;
 
   /**
-   * Color of the cap at the end of the heavy top bar. Neutral is black
+   * Color of the top edge. Neutral is black
    * (white in dark mode).
    * @default "neutral"
    */

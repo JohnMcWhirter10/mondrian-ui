@@ -9,6 +9,29 @@ const css = (name: string) =>
     )
     .replace(/\/\*[\s\S]*?\*\//g, '');
 
+test('adjacent dialog header and footer share one divider', () => {
+  expect(css('Dialog')).toMatch(
+    /\.mondrian-dialog-header \+ \.mondrian-dialog-footer\s*\{[^}]*border-top: 0;/
+  );
+});
+
+test('Toast actions invert the current theme on hover', () => {
+  const toast = css('Toast');
+  expect(toast).toMatch(
+    /\.mondrian-toast-action\s*\{[^}]*background-color: var\(--mondrian-background\);\s*color: var\(--mondrian-text\)/
+  );
+  expect(toast).toMatch(
+    /\.mondrian-toast-action:hover,\s*\.mondrian-toast-close:hover\s*\{\s*background-color: var\(--mondrian-text\);\s*color: var\(--mondrian-background\)/
+  );
+});
+
+test('Toast countdown remains visible in forced colors', () => {
+  const forced = css('Toast').split('@media (forced-colors: active)')[1];
+  expect(forced).toMatch(
+    /\.mondrian-toast-progress\s*\{[^}]*background-color: CanvasText;[^}]*forced-color-adjust: none/
+  );
+});
+
 test.each([
   'Box',
   'Card',

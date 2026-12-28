@@ -1,10 +1,4 @@
-/**
- * AlertDialog Component
- *
- * Shares the Dialog overlay and frame (see Dialog.css). The only addition is
- * that there is no close cell, so the top rule can run to the right edge.
- */
-
-.mondrian-alert-dialog-content::before {
-  right: 0;
+/* AlertDialog has no close cell to reserve space for. */
+.mondrian-alert-dialog-content .mondrian-dialog-title {
+  padding-right: 0;
 }

@@ -6,13 +6,8 @@ import * as path from 'path';
  * the lines run to the edge of the canvas and stop; they do not hang past it.
  * Decoration that overshot the box was clipped by overflow containers
  * (ScrollArea, Dialog body, menus) and created page-level horizontal scroll.
- *
- * Card, Alert and Box keep a bar past their edge, but they reserve that room
- * with a margin and size themselves to the remaining width, so they stay
- * inside the parent. Every other component must stay flush.
  */
 const componentsDir = path.resolve(__dirname, '../components');
-const RESERVES_ROOM = ['Card', 'Alert', 'Box'];
 
 const cssFiles = fs
   .readdirSync(componentsDir, { withFileTypes: true })
@@ -59,8 +54,12 @@ describe('component edges', () => {
     );
   });
 
-  test.each(cssFiles)('$name: no horizontal overshoot', ({ name, file }) => {
-    if (RESERVES_ROOM.includes(name)) return;
+  test.each(['Card', 'Box', 'Alert', 'Dialog'])('%s keeps its frame flush', name => {
+    const css = fs.readFileSync(path.join(componentsDir, name, `${name}.css`), 'utf8');
+    expect(css).not.toMatch(/--bar-overshoot|:{1,2}(before|after)\b/);
+  });
+
+  test.each(cssFiles)('$name: no horizontal overshoot', ({ file }) => {
     const css = fs.readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     const offenders = [
       ...css.matchAll(/(?<![-\w])(left|right)\s*:\s*([^;]+);/g),

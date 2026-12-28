@@ -1,71 +1,35 @@
-/*
- * Box: a rectangular plane with a heavy horizontal bar across the top that
- * runs past the right edge, ending in a small cap pinned to the corner.
- * The cap takes the `theme` color (black when neutral). Lines are black in
- * light mode and white in dark mode.
- */
+/* The theme edge stays inside the box, including in full-width layouts. */
 .mondrian-box {
   --pad: var(--mondrian-spacing-medium);
-  --bar: var(--mondrian-border);
-  --cap: var(--mondrian-border);
-  --bar-overshoot: 10px;
+  --mondrian-box-edge: var(--mondrian-border);
 
   display: block;
   position: relative;
   box-sizing: border-box;
-  /* Leave room for the bar to run past the right edge. */
-  margin-right: var(--bar-overshoot);
+  min-width: 0;
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-top: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  border-top: var(--mondrian-grid-width-heavy) solid var(--mondrian-box-edge);
   border-radius: 0;
-  /* Asymmetric padding: more room below and on the left than above and right. */
-  padding: var(--pad) var(--pad) calc(var(--pad) * 1.75) calc(var(--pad) * 1.25);
+  padding: var(--pad);
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
   font-family: var(--mondrian-font-family);
 }
 
-/* Heavy bar continues past the right edge. */
-.mondrian-box:before {
-  content: '';
-  position: absolute;
-  top: calc(var(--mondrian-grid-width-heavy) * -1);
-  left: 30%;
-  right: calc(var(--bar-overshoot) * -1 - var(--mondrian-grid-width));
-  height: var(--mondrian-grid-width-heavy);
-  background-color: var(--bar);
-  pointer-events: none;
-}
-
-/* Small corner cap in the theme color. */
-.mondrian-box:after {
-  content: '';
-  position: absolute;
-  top: calc(var(--mondrian-grid-width-heavy) * -1);
-  right: calc(var(--bar-overshoot) * -1 - var(--mondrian-grid-width));
-  width: calc(var(--mondrian-spacing-medium) * 1.5);
-  height: calc(
-    var(--mondrian-grid-width-heavy) + var(--mondrian-spacing-small)
-  );
-  background-color: var(--cap);
-  pointer-events: none;
-}
-
-/* Theme: color of the cap */
 .mondrian-box-theme-neutral {
-  --cap: var(--mondrian-border);
+  --mondrian-box-edge: var(--mondrian-border);
 }
 
 .mondrian-box-theme-blue {
-  --cap: var(--mondrian-blue);
+  --mondrian-box-edge: var(--mondrian-blue);
 }
 
 .mondrian-box-theme-red {
-  --cap: var(--mondrian-red);
+  --mondrian-box-edge: var(--mondrian-red);
 }
 
 .mondrian-box-theme-yellow {
-  --cap: var(--mondrian-yellow);
+  --mondrian-box-edge: var(--mondrian-yellow);
 }
 
 /* Size variants */
@@ -85,9 +49,8 @@
   --pad: var(--mondrian-spacing-x-large);
 }
 
-/* Full width modifier (accounts for the right-hand overshoot margin) */
 .mondrian-box-full-width {
-  width: calc(100% - var(--bar-overshoot));
+  width: 100%;
 }
 
 /* Flex container modifier */
@@ -95,10 +58,8 @@
   display: flex;
 }
 
-/* No border modifier: the frame goes, the heavy bar stays. */
 .mondrian-box-no-border {
   border-width: 0;
-  border-top: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
 }
 
 /* Planes */
@@ -140,10 +101,5 @@
 @media (forced-colors: active) {
   .mondrian-box {
     border-color: CanvasText;
-  }
-
-  .mondrian-box:before,
-  .mondrian-box:after {
-    background-color: CanvasText;
   }
 }

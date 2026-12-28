@@ -1,41 +1,19 @@
-/*
- * Alert: a white field under a heavy horizontal bar that runs past the right
- * edge, with one small plane (the severity label) pinned to the top-left corner.
- * Severity is carried by the label text, the glyph, and the heavy bar, so color
- * is never the only signal.
- */
+/* The severity label carries text and an icon in addition to color. */
 .mondrian-alert {
   --plane: var(--mondrian-background);
   --on-plane: var(--mondrian-text);
-  --bar-overshoot: 16px;
 
   position: relative;
   box-sizing: border-box;
-  width: calc(100% - var(--bar-overshoot));
-  margin: var(--mondrian-spacing-medium) var(--bar-overshoot)
-    var(--mondrian-spacing-large) 0;
-  /* More room on the right and bottom than on the left and top. */
-  padding: 0 calc(var(--mondrian-spacing-large) * 2)
-    calc(var(--mondrian-spacing-large) * 1.5) var(--mondrian-spacing-large);
+  width: 100%;
+  margin: var(--mondrian-spacing-medium) 0;
+  padding: 0 var(--mondrian-spacing-large) var(--mondrian-spacing-large);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-top: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
   border-radius: 0;
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
   font-family: var(--mondrian-font-family);
   overflow-wrap: anywhere;
-}
-
-/* The heavy bar continues past the right edge. */
-.mondrian-alert:before {
-  content: '';
-  position: absolute;
-  top: calc(var(--mondrian-grid-width-heavy) * -1);
-  left: 40%;
-  right: calc(var(--bar-overshoot) * -1 - var(--mondrian-grid-width));
-  height: var(--mondrian-grid-width-heavy);
-  background-color: var(--mondrian-border);
-  pointer-events: none;
 }
 
 /* Severity label: the small plane pinned to the top-left corner. */
@@ -82,7 +60,6 @@
 /* Size variants */
 .mondrian-alert-sm {
   font-size: var(--mondrian-font-size-small);
-  padding-right: calc(var(--mondrian-spacing-medium) * 2);
 }
 
 .mondrian-alert-sm > svg {
@@ -150,10 +127,6 @@
 @media (forced-colors: active) {
   .mondrian-alert {
     border-color: CanvasText;
-  }
-
-  .mondrian-alert:before {
-    background-color: CanvasText;
   }
 
   .mondrian-alert-label {

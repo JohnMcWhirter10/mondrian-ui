@@ -18,11 +18,8 @@
   border-top-width: 0;
   border-bottom-width: 0;
   /* top padding clears the close cell */
-  padding: calc(
-      var(--mondrian-dialog-close-size) + var(--mondrian-spacing-medium)
-    )
-    var(--mondrian-spacing-medium) var(--mondrian-spacing-large)
-    var(--mondrian-spacing-large);
+  padding: var(--mondrian-spacing-large);
+  padding-top: calc(var(--mondrian-dialog-close-size) + var(--mondrian-spacing-medium));
 }
 
 .mondrian-dialog-content[data-side='right'] {
@@ -50,10 +47,8 @@
   max-height: none;
 }
 
-/* No dialog top rule or corner swatch on a full-height panel */
-.mondrian-dialog-content[data-side]::before,
-.mondrian-dialog-content[data-side]::after {
-  content: none;
+.mondrian-dialog-content[data-side] .mondrian-dialog-title {
+  padding-right: 0;
 }
 
 /* Header is the colour plane */
