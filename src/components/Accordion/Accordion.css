@@ -36,7 +36,7 @@
 }
 
 .mondrian-accordion-item + .mondrian-accordion-item {
-  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border-subtle);
 }
 
 .mondrian-accordion-header {

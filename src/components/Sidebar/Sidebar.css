@@ -167,9 +167,13 @@
 
 .mondrian-sidebar-item[data-active] {
   border-left-color: var(--plane);
-  text-decoration: underline;
-  text-underline-offset: var(--mondrian-spacing-small);
   font-weight: bold;
+}
+
+.mondrian-sidebar-item[data-active] .mondrian-sidebar-item-label {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding-bottom: 2px;
 }
 
 /*

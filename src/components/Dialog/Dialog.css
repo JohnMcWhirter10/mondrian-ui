@@ -173,7 +173,7 @@
   flex-direction: column;
   margin-bottom: var(--mondrian-spacing-large);
   padding-bottom: var(--mondrian-spacing-medium);
-  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border-subtle);
 }
 
 .mondrian-dialog-footer {
@@ -183,7 +183,7 @@
   gap: var(--mondrian-spacing-medium);
   margin-top: var(--mondrian-spacing-large);
   padding-top: var(--mondrian-spacing-medium);
-  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border-subtle);
 }
 
 .mondrian-dialog-header + .mondrian-dialog-footer {

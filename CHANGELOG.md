@@ -3,6 +3,18 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — Milestone 7: Modernization
+
+Sleeker, calmer Neoplasticism (`1px / 3px / 2px` grid, flush frames, balanced padding, WCAG-verified De Stijl structural grays, and `2px` hover-shadow offset), deleting over 800 net lines of decorative CSS.
+
+### Changed
+- **Theme tokens (#140, PR #146):** grid weights `2px/5px/3px` → `1px/3px/2px`, `--mondrian-shadow-offset: 2px` across all 17 shadow-bearing stylesheets, native `system-ui` stack, extended `12/24/32px` spacing, and three `tokens.css`-only structural gray pairs (`--mondrian-surface-muted`, `--mondrian-border-subtle`, `--mondrian-text-muted`).
+- **Actions & Form controls (#141, PR #147):** removed protruding `Button` top bar and 7 field swatches, balanced padding, simplified disabled border-width math, restored `InputOTP` to `44px`.
+- **Surfaces & Overlays (#142, PR #148):** flush `1px` frames with `3px` accent edges across `Card`, `Box`, `Alert`, `Dialog`, `AlertDialog`, `Drawer`, `Popover`, `HoverCard`, `Tooltip`, and `Toast`; fixed adjacent `AlertDialog` doubled divider and dark-mode `Toast` hover inversion.
+- **Navigation, Menus, Disclosure & Data (#143, PR #149):** flush frames and accent-edge active indicators across `Tabs`, `Sidebar`, `NavigationMenu`, `Accordion`, `Collapsible`, `Breadcrumb`, `DropdownMenu`/`ContextMenu`/`Menubar`, `Table`, `Grid`, `Toolbar`, and `Resizable`; wrapped `Tabs` preserve `1px` grid seams at `240px`.
+- **Content, Feedback & Utilities (#144, PR #150):** removed `Skeleton` gradients and `AspectRatio`/`Empty` projecting stubs, compact label-fitted `Badge` and `Kbd`, flush `Separator`, `Progress`, `Loader`, `Avatar`, `ScrollArea`, and `Typography`.
+- **Wrap-up (#145):** applied `--mondrian-text-muted` to placeholders, `--mondrian-border-subtle` to internal dividers (`Card`, `Dialog`, `DropdownMenu`, `Table`, `Accordion`), `--mondrian-surface-muted` to `Card` headers, fixed active `Sidebar` underline selector on `.mondrian-sidebar-item-label`, updated `AGENTS.md`, and added guard assertions.
+
 ## [0.3.0] - 2026-12-28
 
 First public release of Mondrian UI for React 18 and 19. npm already reserved
