@@ -31,7 +31,7 @@ type Story = StoryObj<typeof Select>;
 export const Default: Story = {
   render: () => (
     <Select>
-      <SelectTrigger>
+      <SelectTrigger aria-label="Option">
         <SelectValue placeholder="Select an option" />
       </SelectTrigger>
       <SelectContent>
@@ -190,4 +190,8 @@ export const Invalid: Story = {
       </span>
     </div>
   ),
+};
+export const Dark: Story = {
+  ...Default,
+  globals: { mode: 'dark' },
 };

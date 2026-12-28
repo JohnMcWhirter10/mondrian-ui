@@ -21,22 +21,24 @@ export const Basic: Story = {
     defaultValue: 'option1',
   },
   render: (args) => (
-    <RadioGroup {...args}>
+    <RadioGroup aria-label="Options" {...args}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <RadioItem value="option1" />
+        <RadioItem value="option1" aria-label="Option 1" />
         <span>Option 1</span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <RadioItem value="option2" />
+        <RadioItem value="option2" aria-label="Option 2" />
         <span>Option 2</span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <RadioItem value="option3" />
+        <RadioItem value="option3" aria-label="Option 3" />
         <span>Option 3</span>
       </div>
     </RadioGroup>
   ),
 };
+
+export const Default: Story = { ...Basic };
 
 // RadioGroup with different themes
 export const Themes: Story = {
@@ -133,4 +135,8 @@ export const Disabled: Story = {
       </div>
     </RadioGroup>
   ),
+};
+export const Dark: Story = {
+  ...Default,
+  globals: { mode: 'dark' },
 };
