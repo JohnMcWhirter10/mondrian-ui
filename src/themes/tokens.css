@@ -83,3 +83,22 @@ html[data-theme] body {
   position: relative;
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
 }
+
+/* Scoped to descendants. Keep a length for controls that combine the offset with percentages. */
+[data-mondrian-interaction='flat'] {
+  --mondrian-shadow-offset: 0px;
+}
+
+[data-mondrian-interaction='flat'] :is(.mondrian-button, .mondrian-dialog-trigger, .mondrian-tabs-trigger):hover:not([aria-pressed='true']):not(:active):not(:disabled, [aria-disabled='true']):not([data-state='active']) {
+  box-shadow: inset 0 0 0 var(--mondrian-grid-width) currentColor;
+}
+
+[data-mondrian-interaction='flat'] :is(.mondrian-button, .mondrian-dialog-trigger, .mondrian-tabs-trigger):is(:active, [aria-pressed='true']):not(:disabled, [aria-disabled='true']):not([data-state='active']) {
+  box-shadow: inset 0 0 0 var(--mondrian-grid-width-heavy) currentColor;
+}
+
+@media (forced-colors: active) {
+  [data-mondrian-interaction='flat'] :is(.mondrian-button, .mondrian-dialog-trigger, .mondrian-tabs-trigger):is(:hover, :active):not(:disabled, [aria-disabled='true']):not([data-state='active']) {
+    text-decoration: underline double;
+  }
+}

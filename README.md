@@ -136,6 +136,15 @@ Drawer scroll locking uses a separate stylesheet. In Next.js 16.2.12 with Turbop
 
 Nonces do not authorize `style` attributes. `style-src-attr 'none'` blocks server-rendered geometry on Grid, GridItem, Progress, ResizablePanel, Skeleton and ScrollArea, plus some Radix internals (including the hidden switch input). Sidebar submenu position and Toast progress duration are set on the client and worked in Chromium under that policy. Verify layout and interactions separately from stylesheet loading.
 
+### Flat interactions
+
+Wrap controls in `<section data-mondrian-interaction="flat">…</section>`.
+This sets `--mondrian-shadow-offset: 0px` for descendants, removing token-based
+hover projection and press movement. Button, DialogTrigger and inactive tabs
+use an inset rule instead (a double underline in forced colors). Input and
+Textarea already stay still. Focus rings, active tabs and disabled rules remain
+independent. Portals outside the section do not inherit it. See **Forms → Button → Flat Interactions**.
+
 ## Linter Tool
 
 A CSS linter checks the components against the Mondrian rules:
