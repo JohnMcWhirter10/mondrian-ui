@@ -4,6 +4,7 @@ import { writeStoredDarkMode } from '../../themes/darkModeStorage';
 import { Label } from '../Label/Label';
 import { Toggle } from '../Toggle/Toggle';
 import { DarkModeToggleProps } from './DarkModeToggle.types';
+import './DarkModeToggle.css';
 
 /**
  * A switch bound to `useTheme().setDarkMode`. The choice is saved in
@@ -28,7 +29,7 @@ const DarkModeToggle = React.forwardRef<HTMLButtonElement, DarkModeToggleProps>(
           checked={current.isDarkMode}
           onCheckedChange={handleChange}
         />
-        {children}
+        <span className="mondrian-dark-mode-toggle-text">{children}</span>
       </Label>
     );
   }

@@ -17,7 +17,7 @@ const meta: Meta<typeof PopoverContent> = {
     docs: {
       description: {
         component:
-          'A rectangle with a black border and a black offset shadow, wrapping `@radix-ui/react-popover`. It follows `side` and `align` from Radix, and focus returns to the trigger on close. No fades, no motion.',
+          'A rectangle with a black border and a heavy bottom rule, wrapping `@radix-ui/react-popover`. It follows `side` and `align` from Radix, and focus returns to the trigger on close. No fades, no motion.',
       },
     },
   },

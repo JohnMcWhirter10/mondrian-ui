@@ -15,6 +15,9 @@ describe('DarkModeToggle', () => {
 
   test('is a switch named by its children', () => {
     renderToggle();
+    expect(screen.getByText('Dark mode')).toHaveClass(
+      'mondrian-dark-mode-toggle-text'
+    );
     expect(
       screen.getByRole('switch', { name: 'Dark mode' })
     ).toBeInTheDocument();

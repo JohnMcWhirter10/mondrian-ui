@@ -193,7 +193,6 @@
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
   pointer-events: auto;
   margin-top: var(--mondrian-spacing-small);
 }
