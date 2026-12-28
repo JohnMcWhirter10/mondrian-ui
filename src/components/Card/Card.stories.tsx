@@ -311,19 +311,10 @@ export const WithMultipleActions: Story = {
         </p>
       </CardContent>
       <CardFooter>
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'flex-end',
-            gap: 'var(--mondrian-spacing-medium)',
-          }}
-        >
-          <Button theme="neutral" size="sm">
-            Cancel
-          </Button>
-          <Button size="sm">Confirm</Button>
-        </div>
+        <Button theme="neutral" size="sm">
+          Cancel
+        </Button>
+        <Button size="sm">Confirm</Button>
       </CardFooter>
     </Card>
   ),

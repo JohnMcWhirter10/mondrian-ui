@@ -12,7 +12,7 @@ const meta: Meta<typeof Kbd> = {
         component: `
 A small rectangular keyboard-key label on the native \`kbd\` element.
 
-Black grid on white, with a black offset shadow so it reads as a physical key. Keys in a group sit side by side with a gap from the spacing variables.
+Black grid on white, with a heavy bottom rule and an upper-left label. Keys in a group sit side by side with a gap from the spacing variables.
         `,
       },
     },
@@ -58,4 +58,8 @@ export const Themes: Story = {
       ))}
     </div>
   ),
+};
+
+export const Dark: Story = {
+  globals: { mode: 'dark' },
 };

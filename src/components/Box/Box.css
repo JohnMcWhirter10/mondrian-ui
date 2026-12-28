@@ -23,8 +23,6 @@
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
   font-family: var(--mondrian-font-family);
-  /* Hard offset shadow only. */
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
 }
 
 /* Heavy bar continues past the right edge. */
@@ -132,7 +130,6 @@
 .mondrian-box.transparent {
   background-color: transparent;
   color: inherit;
-  box-shadow: none;
 }
 
 .mondrian-box:focus-visible {
@@ -143,7 +140,6 @@
 @media (forced-colors: active) {
   .mondrian-box {
     border-color: CanvasText;
-    box-shadow: none;
   }
 
   .mondrian-box:before,
