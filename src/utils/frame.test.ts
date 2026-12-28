@@ -48,3 +48,19 @@ describe('no gradients', () => {
     expect(css).not.toMatch(/gradient\(/);
   });
 });
+
+test('component shadows never project to the left', () => {
+  const files = fs.readdirSync(componentsDir, { recursive: true, encoding: 'utf8' });
+  const violations = files.filter((name) => {
+    if (!name.endsWith('.css')) return false;
+    const css = fs.readFileSync(path.join(componentsDir, name), 'utf8');
+    const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
+    return /box-shadow\s*:(?:[^;}]*,)?\s*(?:inset\s+)?-[\d.]+px/.test(rules);
+  });
+  expect(violations).toEqual([]);
+});
+
+test.each(['Collapsible', 'Tabs'])('%s hover shadow falls down and right', (name) => {
+  const css = fs.readFileSync(path.join(componentsDir, name, `${name}.css`), 'utf8');
+  expect(css).toMatch(/:hover[^{]*\{[^}]*box-shadow:\s*4px 4px 0 var\(--mondrian-shadow\)/);
+});

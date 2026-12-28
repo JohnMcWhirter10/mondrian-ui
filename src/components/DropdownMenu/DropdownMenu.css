@@ -37,7 +37,7 @@
 .mondrian-dropdown-content.green,
 .mondrian-dropdown-sub-content.green {
   --plane: var(--mondrian-success);
-  --on-plane: var(--mondrian-white);
+  --on-plane: var(--mondrian-black);
 }
 .mondrian-dropdown-trigger.neutral,
 .mondrian-dropdown-content.neutral,

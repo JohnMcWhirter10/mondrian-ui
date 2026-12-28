@@ -26,7 +26,7 @@
 .mondrian-dialog-trigger.green,
 .mondrian-dialog-content.green {
   --mondrian-dialog-plane: var(--mondrian-success);
-  --mondrian-dialog-on-plane: var(--mondrian-white);
+  --mondrian-dialog-on-plane: var(--mondrian-black);
 }
 .mondrian-dialog-trigger.neutral,
 .mondrian-dialog-content.neutral {

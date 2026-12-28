@@ -115,11 +115,4 @@
   .mondrian-table-footer .mondrian-table-cell {
     border-top-color: Highlight;
   }
-
-  .mondrian-table-header .mondrian-table-head::before,
-  .mondrian-table-header .mondrian-table-head::after,
-  .mondrian-table-body .mondrian-table-cell::after,
-  .mondrian-table-footer .mondrian-table-cell::after {
-    background-color: CanvasText;
-  }
 }

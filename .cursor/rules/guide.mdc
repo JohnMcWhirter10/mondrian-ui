@@ -27,9 +27,9 @@ globs: ["src/components/**/*.tsx", "src/components/**/*.css", "src/themes/**/*.t
 
 1. **No Styling Customization**
    - The library is strictly a styling implementation of Mondrian principles with NO flexibility
-   - NEVER expose `className` prop in ANY component's public API
-   - ALWAYS use `Omit<ComponentProps, 'className'>` in component type definitions
-   - Styling variations should ONLY be available through strictly defined theme and size props
+   - Do not expose `className` or `style` in public component APIs.
+   - Use `Omit<ComponentProps, 'className' | 'style'>` when inheriting element or primitive props.
+   - Limit styling variants to `theme`, `activeTheme` (for pressed or dragged controls), and `size`.
    - All styling decisions must be made internally according to Mondrian principles
    - Component functionality should be prioritized in the public API, not styling customization
 
@@ -44,9 +44,8 @@ globs: ["src/components/**/*.tsx", "src/components/**/*.css", "src/themes/**/*.t
    - A well-designed component is concise and focuses solely on applying Mondrian styling
 
 3. **ID Usage**
-   - Do not generate unique IDs internally - always pass through the user-provided ID
-   - For components that require internal IDs, make the ID prop required in the public API
-   - Handle ID relationships (like form labels) carefully to maintain correct accessibility
+   - Always pass through a caller-provided `id`. Require `id` when a component needs a public target, including a form control paired with a label via `htmlFor`.
+   - Reserve `React.useId()` for private ARIA wiring between parts owned by the same component (for example, a disclosure button's `aria-controls` and its panel). Never use it to replace a caller's `id`.
 
 4. **Consistency Over Flexibility**
    - When in doubt, choose the option that enforces Mondrian principles over user preference

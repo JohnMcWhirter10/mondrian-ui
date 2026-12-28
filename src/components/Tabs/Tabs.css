@@ -87,7 +87,7 @@
 }
 
 .mondrian-tabs-trigger:hover:not(:disabled):not([data-state='active']) {
-  box-shadow: -4px 4px 0 var(--mondrian-shadow);
+  box-shadow: 4px 4px 0 var(--mondrian-shadow);
 }
 
 .mondrian-tabs-trigger[data-state='active'] {

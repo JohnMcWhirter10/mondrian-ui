@@ -39,11 +39,13 @@ Components never render their own labels. Put a `Label` beside the control and c
 
 Exported from `mondrian-ui`:
 
-- **Actions and inputs:** `Button`, `Input`, `Textarea`, `DateField`, `TimeField`, `Checkbox`, `Toggle`, `RadioGroup`, `RadioItem`, `Select` parts, `Label`
-- **Overlays and menus:** `Dialog` parts (including `DialogHeader`, `DialogFooter`), `DropdownMenu` parts, `Tooltip` parts
+- **Actions:** `Button`, `ButtonGroup` parts, `ToggleButton`, `Toolbar` parts, `DarkModeToggle`
+- **Forms:** `Form`, `Input`, `InputGroup` parts, `InputOTP`, `PasswordInput`, `Textarea`, `DateField`, `TimeField`, `Checkbox`, `Toggle`, `RadioGroup`, `RadioItem`, `Select` parts, `Slider`, `ColorPicker`, `Label`
+- **Overlays and menus:** `Dialog` parts (including `DialogHeader`, `DialogFooter`), `AlertDialog` parts, `Drawer` parts, `Popover` parts, `HoverCard` parts, `DropdownMenu` parts, `ContextMenu` parts, `Tooltip` parts
+- **Navigation:** `Menubar` parts, `NavigationMenu` parts, `Tabs` parts, `Pagination`
 - **Disclosure:** `Accordion` parts, `Collapsible` parts
 - **Layout and surfaces:** `Box`, `Card` parts, `Grid`, `GridItem`, `Separator`, `AspectRatio`, `ScrollArea`, `Empty` parts, `Table` parts
-- **Feedback:** `Alert` parts, `Badge`, `Loader`, `Progress`, `Skeleton`
+- **Feedback:** `Toast` parts, `Alert` parts, `Badge`, `Loader`, `Progress`, `Skeleton`
 - **Content:** `Heading`, `Text`, `Kbd`, `Avatar` parts, `Breadcrumb` parts
 - **Accessibility:** `VisuallyHidden`
 - **Icons:** `Square`, `SquareAlert`, `Plus`, `Dash`, `Check`, `Cross`, `Menu`, and the four `Mondrian*Arrow` icons
@@ -112,7 +114,7 @@ Each component's props are documented in Storybook (`npm run storybook`).
 
 Use `useTheme()` inside the provider to read the current mode.
 
-There is no dark mode toggle component. Build one with your own control, and pass its value to `mode`.
+Render `<DarkModeToggle>Dark mode</DarkModeToggle>` inside `ThemeProvider` to switch modes and save the preference in local storage.
 
 ## Styling
 
