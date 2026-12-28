@@ -14,6 +14,13 @@ export default defineConfig({
     react(),
     dts({
       insertTypesEntry: true,
+      exclude: [
+        '**/*.stories.*',
+        '**/*.test.*',
+        'src/test-utils/**',
+        'src/samples/**',
+        'src/setupTests.ts',
+      ],
     }),
   ],
   build: {
@@ -21,7 +28,7 @@ export default defineConfig({
       entry: path.resolve(__dirname, 'src/index.ts'),
       name: 'mondrian-ui',
       formats: ['es', 'cjs'],
-      fileName: (format) => `mondrian-ui.${format}.js`,
+      fileName: (format) => path.basename(format === 'es' ? pkg.module : pkg.main),
     },
     rollupOptions: {
       // Consumers install dependencies themselves, so none are bundled. Match

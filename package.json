@@ -13,7 +13,7 @@
     "url": "https://github.com/JohnMcWhirter10/mondrian-ui/issues"
   },
   "main": "dist/mondrian-ui.cjs.js",
-  "module": "dist/mondrian-ui.es.js",
+  "module": "dist/mondrian-ui.mjs",
   "types": "dist/index.d.ts",
   "sideEffects": [
     "**/*.css"
@@ -21,7 +21,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/mondrian-ui.es.js",
+      "import": "./dist/mondrian-ui.mjs",
       "require": "./dist/mondrian-ui.cjs.js"
     },
     "./style.css": "./dist/mondrian-ui.css",
