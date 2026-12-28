@@ -1,4 +1,3 @@
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '../Table';
 import { Grid, GridItem } from './Grid';

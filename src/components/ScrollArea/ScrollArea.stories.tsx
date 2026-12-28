@@ -1,4 +1,4 @@
-import React from 'react';
+import type { StoryObj } from '@storybook/react-vite';
 import { ScrollArea } from './ScrollArea';
 
 export default {
@@ -123,7 +123,7 @@ export const Wide = {
 };
 
 // Example with horizontal scrolling content
-export const HorizontalScroll = {
+export const HorizontalScroll: StoryObj<typeof ScrollArea> = {
   args: {
     theme: 'blue',
     height: 100,

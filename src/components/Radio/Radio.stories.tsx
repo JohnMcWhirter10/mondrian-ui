@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RadioGroup, RadioItem } from './Radio';
-import React from 'react';
 
 // Define metadata for the Radio stories
 const meta: Meta<typeof RadioGroup> = {

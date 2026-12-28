@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import React from 'react';
 import { Alert, AlertTitle, AlertDescription } from './Alert';
 import { SquareAlert, Plus, Dash, MondrianRightArrow } from '../icons';
 

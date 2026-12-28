@@ -3,11 +3,10 @@ import { ComponentTheme } from '../../themes';
 
 export type AccordionTheme = ComponentTheme;
 
-export type AccordionProps = Omit<
-  | AccordionPrimitive.AccordionSingleProps
-  | AccordionPrimitive.AccordionMultipleProps,
-  'className' | 'style'
-> & {
+export type AccordionProps = (
+  | Omit<AccordionPrimitive.AccordionSingleProps, 'className' | 'style'>
+  | Omit<AccordionPrimitive.AccordionMultipleProps, 'className' | 'style'>
+) & {
   /**
    * Determines the accordion's visual style
    * @default "blue"
