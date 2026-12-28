@@ -2,7 +2,7 @@
  * Card, after Composition II (1930):
  * one dominant plane (the header), one small corner swatch (top right),
  * and one heavy horizontal bar that runs past the left edge.
- * Lines are black (white in dark mode). No radius, no soft shadow, no fades.
+ * Lines are black (white in dark mode). No radius, no depth, no fades.
  */
 .mondrian-card {
   --plane: var(--mondrian-background);
@@ -23,8 +23,6 @@
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
   font-family: var(--mondrian-font-family);
-  /* Hard offset shadow only. */
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
 }
 
 /* Size variants */
@@ -131,6 +129,10 @@
 
 .mondrian-card-footer {
   position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--mondrian-spacing-medium);
   padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-medium)
     calc(var(--mondrian-spacing-large) * 1.5)
     calc(var(--mondrian-spacing-large) * 1.5);
@@ -140,7 +142,6 @@
 @media (forced-colors: active) {
   .mondrian-card {
     border-color: CanvasText;
-    box-shadow: none;
   }
 
   .mondrian-card:after {

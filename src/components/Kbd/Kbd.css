@@ -17,8 +17,6 @@
     var(--mondrian-spacing-small);
   background-color: var(--plane);
   color: var(--on-plane);
-  box-shadow: var(--mondrian-spacing-small) var(--mondrian-spacing-small) 0
-    var(--mondrian-border);
   font-family: var(--mondrian-font-family);
   font-size: var(--mondrian-font-size-small);
   font-weight: 700;
@@ -46,7 +44,7 @@
   --on-plane: var(--mondrian-text);
 }
 
-/* Keys in a row sit apart by a spacing step, leaving room for the shadow. */
+/* Keys in a row sit apart by a spacing step. */
 .mondrian-kbd + .mondrian-kbd {
   margin-left: var(--mondrian-spacing-medium);
 }
@@ -56,6 +54,5 @@
     border-color: CanvasText;
     background-color: Canvas;
     color: CanvasText;
-    box-shadow: none;
   }
 }

@@ -363,7 +363,6 @@
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
   font-family: var(--mondrian-font-family);
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
 }
 
 .mondrian-sidebar-sub-panel[data-side='left'] {

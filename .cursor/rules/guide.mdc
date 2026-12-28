@@ -68,7 +68,7 @@ globs: ["src/components/**/*.tsx", "src/components/**/*.css", "src/themes/**/*.t
    - Hover/focus states must maintain Mondrian aesthetics
    - State changes should use:
      - Transforms (slight movement is preferred)
-     - Box-shadows with BLACK only
+     - Allow hard black `4px 4px 0` shadows only on hover or equivalent keyboard focus, with press-in feedback; no static elevation on panels or controls.
      - No opacity changes or blurs
 
 ## ThemeProvider Implementation
