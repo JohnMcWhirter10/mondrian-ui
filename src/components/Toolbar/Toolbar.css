@@ -17,6 +17,27 @@
   font-family: var(--mondrian-font-family);
 }
 
+.mondrian-toolbar[data-orientation='horizontal'] {
+  max-width: 100%;
+  flex-wrap: wrap;
+  row-gap: var(--mondrian-grid-width);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* The first rule sits behind the frame; later rules fill the row gap. */
+.mondrian-toolbar[data-orientation='horizontal'] > * {
+  box-sizing: border-box;
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
+  margin-top: calc(var(--mondrian-grid-width) * -1);
+  min-height: calc(44px + var(--mondrian-grid-width));
+}
+
+.mondrian-toolbar[data-orientation='horizontal'] .mondrian-toolbar-item,
+.mondrian-toolbar[data-orientation='horizontal'] .mondrian-toolbar-toggle-group {
+  flex-grow: 1;
+}
+
 .mondrian-toolbar[data-orientation='vertical'] {
   flex-direction: column;
 }
@@ -85,6 +106,13 @@
   outline-offset: calc(var(--mondrian-focus-width) * -1);
 }
 
+.mondrian-toolbar[data-orientation='horizontal']
+  > .mondrian-toolbar-item:focus-visible {
+  outline-offset: calc(
+    -1 * (var(--mondrian-focus-width) + var(--mondrian-grid-width))
+  );
+}
+
 .mondrian-toolbar-item:disabled,
 .mondrian-toolbar-item[aria-disabled='true'] {
   background-color: var(--mondrian-background);
@@ -123,6 +151,7 @@
 
 @media (forced-colors: active) {
   .mondrian-toolbar,
+  .mondrian-toolbar[data-orientation='horizontal'] > *,
   .mondrian-toolbar-item {
     border-color: CanvasText;
   }

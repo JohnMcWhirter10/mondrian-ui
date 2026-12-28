@@ -29,6 +29,36 @@ const cssFiles = fs
 const ON_BORDER = /^calc\(var\(--mondrian-grid-width(-heavy)?\) \* -1\)$/;
 
 describe('component edges', () => {
+  test('horizontal toolbars wrap with a grid rule between rows', () => {
+    const css = fs.readFileSync(
+      path.join(componentsDir, 'Toolbar/Toolbar.css'),
+      'utf8'
+    );
+    const horizontal = css
+      .split(".mondrian-toolbar[data-orientation='horizontal'] {")[1]
+      ?.split('}')[0];
+    expect(horizontal).toContain('flex-wrap: wrap');
+    expect(horizontal).toContain('row-gap: var(--mondrian-grid-width)');
+    expect(horizontal).toContain('overflow-x: auto');
+    expect(horizontal).toContain('overflow-y: hidden');
+  });
+
+  test('direct horizontal toolbar items inset focus past the row rule', () => {
+    const css = fs.readFileSync(
+      path.join(componentsDir, 'Toolbar/Toolbar.css'),
+      'utf8'
+    );
+    const focus = css
+      .replace(/\s+/g, ' ')
+      .split(
+        ".mondrian-toolbar[data-orientation='horizontal'] > .mondrian-toolbar-item:focus-visible {"
+      )[1]
+      ?.split('}')[0];
+    expect(focus?.replace(/\s/g, '')).toContain(
+      'outline-offset:calc(-1*(var(--mondrian-focus-width)+var(--mondrian-grid-width)))'
+    );
+  });
+
   test.each(cssFiles)('$name: no horizontal overshoot', ({ name, file }) => {
     if (RESERVES_ROOM.includes(name)) return;
     const css = fs.readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
