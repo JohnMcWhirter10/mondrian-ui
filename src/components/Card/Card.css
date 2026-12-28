@@ -42,7 +42,8 @@
 
 .mondrian-card-header {
   padding: var(--mondrian-spacing-large);
-  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
+  background-color: var(--mondrian-surface-muted);
+  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border-subtle);
 }
 
 .mondrian-card-title {
@@ -73,7 +74,7 @@
   justify-content: flex-end;
   gap: var(--mondrian-spacing-medium);
   padding: var(--mondrian-spacing-regular) var(--mondrian-spacing-large);
-  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border-subtle);
 }
 
 @media (forced-colors: active) {

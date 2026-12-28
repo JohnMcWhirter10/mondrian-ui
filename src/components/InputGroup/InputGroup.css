@@ -39,7 +39,7 @@
 
 .mondrian-input-group-input::placeholder,
 .mondrian-input-group .mondrian-input::placeholder {
-  color: var(--mondrian-text);
+  color: var(--mondrian-text-muted);
   font-style: italic;
   white-space: nowrap;
   overflow: hidden;

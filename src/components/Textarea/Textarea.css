@@ -19,7 +19,7 @@
 }
 
 .mondrian-textarea::placeholder {
-  color: var(--mondrian-text);
+  color: var(--mondrian-text-muted);
   font-style: italic;
 }
 

@@ -55,7 +55,7 @@
   box-sizing: border-box;
   border: 0;
   border-radius: 0;
-  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border-subtle);
   padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-regular);
   text-align: left;
   vertical-align: top;

@@ -174,3 +174,33 @@ test('Resizable keeps a wide hit area on a slim splitter', () => {
     expect(ruleBody(css, hit)).toContain(`${dimension}: 44px`);
   }
 });
+
+test('Sidebar underlines the active label span without clipping it', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Sidebar/Sidebar.css'), 'utf8');
+  expect(ruleBody(css, '.mondrian-sidebar-item[data-active]')).not.toContain('text-decoration: underline');
+  const label = ruleBody(css, '.mondrian-sidebar-item[data-active] .mondrian-sidebar-item-label');
+  expect(label).toContain('text-decoration: underline');
+  expect(label).toContain('padding-bottom: 2px');
+});
+
+test.each([
+  ['Input', '.mondrian-input::placeholder'],
+  ['Textarea', '.mondrian-textarea::placeholder'],
+  ['PasswordInput', '.mondrian-password-input-field::placeholder'],
+  ['InputGroup', '.mondrian-input-group-input::placeholder,\n.mondrian-input-group .mondrian-input::placeholder'],
+])('%s uses muted text for placeholders', (name, selector) => {
+  const css = fs.readFileSync(path.join(componentsDir, name, `${name}.css`), 'utf8');
+  expect(ruleBody(css, selector)).toContain('color: var(--mondrian-text-muted)');
+});
+
+test.each([
+  ['Card', '.mondrian-card-header', 'border-bottom'],
+  ['Card', '.mondrian-card-footer', 'border-top'],
+  ['Dialog', '.mondrian-dialog-header', 'border-bottom'],
+  ['Dialog', '.mondrian-dialog-footer', 'border-top'],
+  ['DropdownMenu', '.mondrian-dropdown-separator', 'border-top'],
+  ['Accordion', '.mondrian-accordion-item + .mondrian-accordion-item', 'border-top'],
+])('%s %s uses a subtle internal divider', (name, selector, prop) => {
+  const css = fs.readFileSync(path.join(componentsDir, name, `${name}.css`), 'utf8');
+  expect(ruleBody(css, selector)).toContain(`${prop}: var(--mondrian-grid-width) solid var(--mondrian-border-subtle)`);
+});

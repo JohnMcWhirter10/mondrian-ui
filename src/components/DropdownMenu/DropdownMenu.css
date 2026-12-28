@@ -210,7 +210,7 @@
   height: 0;
   margin: var(--mondrian-spacing-small) 0;
   border: 0;
-  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border-subtle);
 }
 
 .mondrian-dropdown-group {
