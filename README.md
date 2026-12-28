@@ -124,7 +124,7 @@ Render `<DarkModeToggle>Dark mode</DarkModeToggle>` inside `ThemeProvider` to sw
 
 ## Styling
 
-Components expose no `className` prop. Appearance is set only through the `theme` and `size` props, so the Mondrian rules hold everywhere. Read `src/docs/MONDRIAN_COMPONENT_GUIDELINES.md` for the rules.
+Use `theme`, `size` and, where supported, `activeTheme` instead of `className` or `style`. See the [contributor guide](AGENTS.md) for the rules.
 
 ## Linter Tool
 
