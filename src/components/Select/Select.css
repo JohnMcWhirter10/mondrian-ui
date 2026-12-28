@@ -189,7 +189,7 @@
 
 .mondrian-select-content-green {
   --plane: var(--mondrian-success);
-  --on-plane: var(--mondrian-white);
+  --on-plane: var(--mondrian-black);
 }
 
 /* Neutral inverts: black on white becomes white on black. */

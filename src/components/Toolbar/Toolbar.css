@@ -80,19 +80,34 @@
   text-decoration: underline;
 }
 
-.mondrian-toolbar-item[data-state='on'] {
-  background-color: var(--mondrian-text);
-  color: var(--mondrian-background);
-}
-
 .mondrian-toolbar-item:focus-visible {
   outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
   outline-offset: calc(var(--mondrian-focus-width) * -1);
 }
 
-.mondrian-toolbar-item:disabled {
-  color: GrayText;
+.mondrian-toolbar-item:disabled,
+.mondrian-toolbar-item[aria-disabled='true'] {
+  background-color: var(--mondrian-background);
+  color: var(--mondrian-text);
+  font-weight: 400;
+  box-shadow:
+    inset 0 0 0 1px var(--mondrian-border),
+    inset 0 0 0 2px var(--mondrian-background),
+    inset 0 0 0 3px var(--mondrian-border);
   cursor: not-allowed;
+}
+
+.mondrian-toolbar-item[data-state='on'] {
+  background-color: var(--mondrian-text);
+  color: var(--mondrian-background);
+}
+
+.mondrian-toolbar-item[data-state='on']:is(:disabled, [aria-disabled='true']) {
+  text-decoration: underline;
+  box-shadow:
+    inset 0 0 0 1px currentColor,
+    inset 0 0 0 2px var(--mondrian-text),
+    inset 0 0 0 3px currentColor;
 }
 
 .mondrian-toolbar-separator {
@@ -115,9 +130,24 @@
     background-color: CanvasText;
     forced-color-adjust: none;
   }
+  .mondrian-toolbar-item:disabled,
+  .mondrian-toolbar-item[aria-disabled='true'] {
+    forced-color-adjust: auto;
+    background-color: Canvas;
+    color: GrayText;
+    outline: 3px double currentColor;
+    outline-offset: -3px;
+  }
   .mondrian-toolbar-item[data-state='on'] {
     background-color: Highlight;
     color: HighlightText;
     forced-color-adjust: none;
+  }
+  .mondrian-toolbar-item[data-state='on']:is(:disabled, [aria-disabled='true']) {
+    box-shadow: none;
+  }
+  .mondrian-toolbar-item[aria-disabled='true']:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -5px;
   }
 }

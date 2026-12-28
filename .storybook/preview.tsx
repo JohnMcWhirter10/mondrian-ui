@@ -15,6 +15,7 @@ const preview: Preview = {
           'Foundations',
           'Layout',
           'Content',
+          'Actions',
           'Forms',
           'Navigation',
           'Disclosure',

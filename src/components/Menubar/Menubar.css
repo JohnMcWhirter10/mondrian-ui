@@ -27,7 +27,7 @@
 }
 .mondrian-menubar.green {
   --plane: var(--mondrian-success);
-  --on-plane: var(--mondrian-white);
+  --on-plane: var(--mondrian-black);
 }
 .mondrian-menubar.neutral {
   --plane: var(--mondrian-text);
