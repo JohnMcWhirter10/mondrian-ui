@@ -1,36 +1,86 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
+import { useTheme } from './ThemeContext';
 import { render, act } from '@testing-library/react';
 import { mockMatchMedia } from '../test-utils';
 import { ThemeProvider } from './ThemeProvider';
 
 const modeOnRoot = () => document.documentElement.getAttribute('data-theme');
-const cssVar = (name: string) => {
-  const sheets = Array.from(document.head.querySelectorAll('style'));
-  const css = sheets[sheets.length - 1]?.textContent ?? '';
-  return css.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1];
-};
+// Jest stubs stylesheet imports. Load the shipped rules for cascade checks.
+const sheet = document.createElement('style');
+beforeAll(() => {
+  sheet.textContent = readFileSync(join(__dirname, 'tokens.css'), 'utf8');
+  document.head.appendChild(sheet);
+});
+afterAll(() => sheet.remove());
+
+const cssVar = (name: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name);
 
 describe('ThemeProvider mode', () => {
+  test('provides base tokens without React and restores the host mode on unmount', () => {
+    expect(cssVar('--mondrian-grid-width')).toBe('2px');
+    const canvas = Array.from(sheet.sheet!.cssRules).find(
+      (rule): rule is CSSStyleRule =>
+        rule instanceof CSSStyleRule &&
+        document.documentElement.matches(rule.selectorText) &&
+        !!rule.style.getPropertyValue('background-color')
+    );
+    expect(canvas?.style.getPropertyValue('background-color')).toBe(
+      'var(--mondrian-background)'
+    );
+    expect(canvas?.style.color).toBe('var(--mondrian-text)');
+    document.documentElement.dataset.theme = 'dark';
+    const { unmount } = render(<ThemeProvider mode="light">x</ThemeProvider>);
+    expect(modeOnRoot()).toBe('light');
+    unmount();
+    expect(modeOnRoot()).toBe('dark');
+    delete document.documentElement.dataset.theme;
+  });
+
+  test('does not inject a stylesheet at runtime', () => {
+    const count = document.head.querySelectorAll('style').length;
+    render(<ThemeProvider>x</ThemeProvider>);
+    expect(document.head.querySelectorAll('style')).toHaveLength(count);
+  });
+
+  test('uses a deterministic first render before following a dark OS', () => {
+    mockMatchMedia(true);
+    const modes: boolean[] = [];
+    function Probe() {
+      modes.push(useTheme().theme.isDarkMode);
+      return null;
+    }
+    render(
+      <ThemeProvider>
+        <Probe />
+      </ThemeProvider>
+    );
+    expect(modes[0]).toBe(false);
+    expect(modes[modes.length - 1]).toBe(true);
+  });
+
   test('light mode ignores a dark OS preference', () => {
     mockMatchMedia(true);
     render(<ThemeProvider mode="light">x</ThemeProvider>);
     expect(modeOnRoot()).toBe('light');
-    expect(cssVar('--mondrian-overlay')).toBe('#FFFFFF');
-    expect(cssVar('--mondrian-background')).toBe('#FFFFFF');
-    expect(cssVar('--mondrian-border')).toBe('#000000');
+    expect(cssVar('--mondrian-overlay')).toBe('var(--mondrian-background)');
+    expect(cssVar('--mondrian-background')).toBe('var(--mondrian-white)');
+    expect(cssVar('--mondrian-border')).toBe('var(--mondrian-text)');
   });
 
   test('dark mode ignores a light OS preference', () => {
     mockMatchMedia(false);
     render(<ThemeProvider mode="dark">x</ThemeProvider>);
     expect(modeOnRoot()).toBe('dark');
-    expect(cssVar('--mondrian-overlay')).toBe('#000000');
-    expect(cssVar('--mondrian-background')).toBe('#000000');
-    expect(cssVar('--mondrian-border')).toBe('#FFFFFF');
+    expect(cssVar('--mondrian-overlay')).toBe('var(--mondrian-background)');
+    expect(cssVar('--mondrian-background')).toBe('var(--mondrian-black)');
+    expect(cssVar('--mondrian-border')).toBe('var(--mondrian-text)');
   });
 
   test.each([
-    ['light', 'dark', '#000000'],
-    ['dark', 'light', '#FFFFFF'],
+    ['light', 'dark', 'var(--mondrian-black)'],
+    ['dark', 'light', 'var(--mondrian-white)'],
   ] as const)(
     'scopes the overlay on a %s page with a %s subtree',
     (mode, scope, color) => {
@@ -40,7 +90,10 @@ describe('ThemeProvider mode', () => {
         </ThemeProvider>
       );
       const styles = getComputedStyle(getByText('Scoped'));
-      expect(styles.getPropertyValue('--mondrian-overlay')).toBe(color);
+      expect(styles.getPropertyValue('--mondrian-overlay')).toBe(
+        'var(--mondrian-background)'
+      );
+      expect(styles.getPropertyValue('--mondrian-background')).toBe(color);
     }
   );
 
@@ -63,10 +116,10 @@ describe('ThemeProvider mode', () => {
   test('focus ring flips from blue to yellow in dark mode', () => {
     mockMatchMedia(false);
     const { rerender } = render(<ThemeProvider mode="light">x</ThemeProvider>);
-    expect(cssVar('--mondrian-focus')).toBe('#0D47A1');
+    expect(cssVar('--mondrian-focus')).toBe('var(--mondrian-blue)');
     act(() => {
       rerender(<ThemeProvider mode="dark">x</ThemeProvider>);
     });
-    expect(cssVar('--mondrian-focus')).toBe('#FFDE03');
+    expect(cssVar('--mondrian-focus')).toBe('var(--mondrian-yellow)');
   });
 });

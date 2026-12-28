@@ -1,0 +1,72 @@
+/* Available on first paint, including when the host owns data-theme. */
+:root {
+  --mondrian-red: #D42029;
+  --mondrian-blue: #0D47A1;
+  --mondrian-yellow: #FFDE03;
+  --mondrian-black: #000000;
+  --mondrian-white: #FFFFFF;
+  --mondrian-error: var(--mondrian-red);
+  --mondrian-success: #3CB371;
+  --mondrian-grid-width: 2px;
+  --mondrian-grid-width-heavy: 5px;
+  --mondrian-grid-width-accent: calc(var(--mondrian-grid-width) * 1.5);
+  --mondrian-focus-width: 3px;
+  --mondrian-focus-offset: 2px;
+  --mondrian-motion-state: 120ms steps(2, end);
+  --mondrian-motion-reveal: 200ms steps(4, end);
+  --mondrian-motion-loop: 1.2s steps(8, end) infinite;
+  --mondrian-font-family: Helvetica, Arial, sans-serif;
+  --mondrian-font-size-tiny: 0.75rem;
+  --mondrian-font-size-small: 0.875rem;
+  --mondrian-font-size-medium: 1rem;
+  --mondrian-font-size-large: 1.125rem;
+  --mondrian-font-size-x-large: 1.25rem;
+  --mondrian-spacing-small: 4px;
+  --mondrian-spacing-medium: 8px;
+  --mondrian-spacing-large: 16px;
+}
+
+:root,
+[data-theme='light'] {
+  --mondrian-background: var(--mondrian-white);
+  --mondrian-text: var(--mondrian-black);
+  --mondrian-focus: var(--mondrian-blue);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --mondrian-background: var(--mondrian-black);
+    --mondrian-text: var(--mondrian-white);
+    --mondrian-focus: var(--mondrian-yellow);
+  }
+}
+
+[data-theme='dark'] {
+  --mondrian-background: var(--mondrian-black);
+  --mondrian-text: var(--mondrian-white);
+  --mondrian-focus: var(--mondrian-yellow);
+}
+
+:root,
+[data-theme='light'],
+[data-theme='dark'] {
+  --mondrian-overlay: var(--mondrian-background);
+  --mondrian-border: var(--mondrian-text);
+  --mondrian-shadow: var(--mondrian-text);
+}
+
+html:not([data-theme]),
+[data-theme='light'],
+[data-theme='dark'] {
+  background-color: var(--mondrian-background);
+  color: var(--mondrian-text);
+}
+
+html[data-theme] body {
+  font-family: var(--mondrian-font-family);
+}
+
+.mondrian-component {
+  position: relative;
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
+}
