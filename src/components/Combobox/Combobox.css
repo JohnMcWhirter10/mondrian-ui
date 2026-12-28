@@ -1,0 +1,90 @@
+.mondrian-combobox {
+  --mondrian-combobox-plane: var(--mondrian-blue);
+  --mondrian-combobox-on-plane: var(--mondrian-white);
+  box-sizing: border-box;
+  width: var(--radix-popover-trigger-width);
+  max-width: var(--radix-popover-content-available-width);
+  max-height: min(16rem, var(--radix-popover-content-available-height));
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  z-index: 50;
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-bottom-width: var(--mondrian-grid-width-heavy);
+  background: var(--mondrian-background);
+  color: var(--mondrian-text);
+  font-family: var(--mondrian-font-family);
+  font-size: var(--mondrian-font-size-medium);
+}
+
+.mondrian-combobox-red {
+  --mondrian-combobox-plane: var(--mondrian-red);
+}
+
+.mondrian-combobox-yellow {
+  --mondrian-combobox-plane: var(--mondrian-yellow);
+  --mondrian-combobox-on-plane: var(--mondrian-black);
+}
+
+.mondrian-combobox-green {
+  --mondrian-combobox-plane: var(--mondrian-success);
+  --mondrian-combobox-on-plane: var(--mondrian-black);
+}
+
+.mondrian-combobox-neutral {
+  --mondrian-combobox-plane: var(--mondrian-border);
+  --mondrian-combobox-on-plane: var(--mondrian-background);
+}
+
+.mondrian-combobox [role='option'],
+.mondrian-combobox [role='status'] {
+  padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-large);
+}
+
+.mondrian-combobox [role='option'] {
+  box-sizing: border-box;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-left: var(--mondrian-grid-width-heavy) solid transparent;
+}
+
+.mondrian-combobox [aria-selected='true'] {
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.mondrian-combobox [role='option']:not([aria-disabled='true']):hover {
+  border-left-color: currentColor;
+}
+
+.mondrian-combobox [data-highlighted] {
+  background: var(--mondrian-combobox-plane);
+  color: var(--mondrian-combobox-on-plane);
+  border-left-color: currentColor;
+}
+
+.mondrian-combobox [aria-disabled='true'] {
+  outline: 3px double currentColor;
+  outline-offset: -3px;
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .mondrian-combobox {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .mondrian-combobox [data-highlighted] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .mondrian-combobox [aria-disabled='true'] {
+    color: GrayText;
+    outline-color: GrayText;
+  }
+}
