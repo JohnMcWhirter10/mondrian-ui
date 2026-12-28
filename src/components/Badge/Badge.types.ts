@@ -7,7 +7,7 @@ import * as React from 'react';
 export type BadgeTheme = 'blue' | 'neutral' | 'red' | 'yellow';
 
 export interface BadgeProps
-  extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'className'> {
+  extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'className' | 'style'> {
   /**
    * The single color plane behind the label.
    * Red, blue, and yellow are primary planes. Neutral is black on white

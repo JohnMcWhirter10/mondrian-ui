@@ -10,7 +10,9 @@ export const HoverCard = ({ openDelay = 200, ...props }: HoverCardProps) => (
 );
 HoverCard.displayName = 'HoverCard';
 
-export const HoverCardTrigger = HoverCardPrimitive.Trigger;
+export const HoverCardTrigger: React.ForwardRefExoticComponent<
+  Omit<React.ComponentProps<typeof HoverCardPrimitive.Trigger>, 'className' | 'style'>
+> = HoverCardPrimitive.Trigger;
 
 export const HoverCardContent = React.forwardRef<
   React.ElementRef<typeof HoverCardPrimitive.Content>,

@@ -1,32 +1,9 @@
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
-import { ButtonTheme } from './Button.types';
+import type { ButtonProps } from './Button.types';
 import './Button.css';
 
-const Button = React.forwardRef<
-  HTMLButtonElement,
-  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'className'> & {
-    /**
-     * Determines the button's visual style
-     * @default "blue"
-     *
-     * Values: 'blue', 'neutral', 'red', 'green', 'yellow'
-     */
-    theme?: ButtonTheme;
-
-    /**
-     * Determines the button's size
-     * @default "default"
-     */
-    size?: 'default' | 'xs' | 'sm' | 'lg';
-
-    /**
-     * When true, the component renders its children directly with props forwarded.
-     * @default false
-     */
-    asChild?: boolean;
-  }
->(
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     { children, theme = 'blue', size = 'default', asChild = false, ...props },
     ref

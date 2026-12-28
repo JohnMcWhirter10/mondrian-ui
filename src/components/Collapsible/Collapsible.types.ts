@@ -5,7 +5,7 @@ export type CollapsibleTheme = ComponentTheme;
 
 export type CollapsibleProps = Omit<
   CollapsiblePrimitive.CollapsibleProps,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * Determines the collapsible's visual style
@@ -22,10 +22,10 @@ export type CollapsibleProps = Omit<
 
 export type CollapsibleTriggerProps = Omit<
   CollapsiblePrimitive.CollapsibleTriggerProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type CollapsibleContentProps = Omit<
   CollapsiblePrimitive.CollapsibleContentProps,
-  'className'
+  'className' | 'style'
 >;

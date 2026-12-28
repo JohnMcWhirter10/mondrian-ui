@@ -7,7 +7,7 @@ export type PaginationVariant = 'pages' | 'compact';
 
 export type PaginationProps = Omit<
   React.HTMLAttributes<HTMLElement>,
-  'className' | 'children'
+  'className' | 'style' | 'children'
 > & {
   /** Current page, 1-based. */
   page: number;

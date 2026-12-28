@@ -43,7 +43,7 @@ const DialogOverlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
   Omit<
     React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>,
-    'className'
+    'className' | 'style'
   >
 >(({ ...props }, ref) => (
   <DialogPrimitive.Overlay
@@ -55,7 +55,9 @@ const DialogOverlay = React.forwardRef<
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 // Dialog close button
-const DialogClose = DialogPrimitive.Close;
+const DialogClose: React.ForwardRefExoticComponent<
+  Omit<React.ComponentProps<typeof DialogPrimitive.Close>, 'className' | 'style'>
+> = DialogPrimitive.Close;
 
 // Dialog content
 const DialogContent = React.forwardRef<
@@ -119,7 +121,7 @@ const DialogTitle = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Title>,
   Omit<
     React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>,
-    'className'
+    'className' | 'style'
   >
 >(({ ...props }, ref) => (
   <DialogPrimitive.Title
@@ -135,7 +137,7 @@ const DialogDescription = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Description>,
   Omit<
     React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>,
-    'className'
+    'className' | 'style'
   >
 >(({ ...props }, ref) => (
   <DialogPrimitive.Description

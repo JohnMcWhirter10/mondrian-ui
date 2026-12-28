@@ -6,7 +6,7 @@ export type AccordionTheme = ComponentTheme;
 export type AccordionProps = Omit<
   | AccordionPrimitive.AccordionSingleProps
   | AccordionPrimitive.AccordionMultipleProps,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * Determines the accordion's visual style
@@ -30,20 +30,20 @@ export type AccordionProps = Omit<
 
 export type AccordionItemProps = Omit<
   AccordionPrimitive.AccordionItemProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type AccordionTriggerProps = Omit<
   AccordionPrimitive.AccordionTriggerProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type AccordionContentProps = Omit<
   AccordionPrimitive.AccordionContentProps,
-  'className'
+  'className' | 'style'
 >;
 
 export type AccordionHeaderProps = Omit<
   AccordionPrimitive.AccordionHeaderProps,
-  'className'
+  'className' | 'style'
 >;

@@ -26,7 +26,7 @@ export type TextElement =
 export type TextSize = 'tiny' | 'small' | 'medium' | 'large';
 
 export interface HeadingProps
-  extends Omit<React.HTMLAttributes<HTMLHeadingElement>, 'className'> {
+  extends Omit<React.HTMLAttributes<HTMLHeadingElement>, 'className' | 'style'> {
   /**
    * The scale step. Also the element (h1-h6) unless `as` is set.
    * @default 2
@@ -47,7 +47,7 @@ export interface HeadingProps
 }
 
 export interface TextProps
-  extends Omit<React.HTMLAttributes<HTMLElement>, 'className'> {
+  extends Omit<React.HTMLAttributes<HTMLElement>, 'className' | 'style'> {
   /**
    * Element to render.
    * @default "p"

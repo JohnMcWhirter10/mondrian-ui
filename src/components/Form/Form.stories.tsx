@@ -18,6 +18,13 @@ const meta: Meta<typeof Form> = {
     },
   },
   tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 360, marginInline: 'auto' }}>
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 export default meta;
@@ -28,7 +35,6 @@ export const Default: Story = {
     <Form
       {...args}
       aria-label="Sign in"
-      style={{ maxWidth: '360px' }}
       onSubmit={(e) => e.preventDefault()}
     >
       <div>

@@ -7,11 +7,17 @@ import './Popover.css';
 
 export const Popover = PopoverPrimitive.Root;
 
-export const PopoverTrigger = PopoverPrimitive.Trigger;
+export const PopoverTrigger: React.ForwardRefExoticComponent<
+  Omit<React.ComponentProps<typeof PopoverPrimitive.Trigger>, 'className' | 'style'>
+> = PopoverPrimitive.Trigger;
 
-export const PopoverAnchor = PopoverPrimitive.Anchor;
+export const PopoverAnchor: React.ForwardRefExoticComponent<
+  Omit<React.ComponentProps<typeof PopoverPrimitive.Anchor>, 'className' | 'style'>
+> = PopoverPrimitive.Anchor;
 
-export const PopoverClose = PopoverPrimitive.Close;
+export const PopoverClose: React.ForwardRefExoticComponent<
+  Omit<React.ComponentProps<typeof PopoverPrimitive.Close>, 'className' | 'style'>
+> = PopoverPrimitive.Close;
 
 export const PopoverContent = React.forwardRef<
   React.ElementRef<typeof PopoverPrimitive.Content>,

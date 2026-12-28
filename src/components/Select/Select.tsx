@@ -43,7 +43,7 @@ const SelectTrigger = React.forwardRef<
     <SelectPrimitive.Trigger className={triggerClassName} ref={ref} {...props}>
       {children}
       <SelectPrimitive.Icon className="mondrian-select-icon">
-        <MondrianRightArrow className="mondrian-select-icon-chevron" />
+        <MondrianRightArrow />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );

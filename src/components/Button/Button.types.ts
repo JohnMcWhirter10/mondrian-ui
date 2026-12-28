@@ -7,7 +7,7 @@ export type ButtonTheme = ComponentTheme;
 // Export a compatible type for public use
 export type ButtonProps = Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * Determines the button's visual style

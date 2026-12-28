@@ -7,7 +7,7 @@ const Toggle = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitive.Root>,
   Omit<
     React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>,
-    'className'
+    'className' | 'style'
   > & {
     /**
      * The theme color for the toggle

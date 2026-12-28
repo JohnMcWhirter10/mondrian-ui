@@ -7,7 +7,7 @@ export type SeparatorOrientation = 'horizontal' | 'vertical';
 export interface SeparatorProps
   extends Omit<
     React.ComponentPropsWithoutRef<typeof SeparatorPrimitive.Root>,
-    'className'
+    'className' | 'style'
   > {
   /**
    * Direction of the line. Horizontal uses the heavy weight, vertical the base weight.

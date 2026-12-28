@@ -3,7 +3,7 @@ import { ComponentTheme } from '../../themes';
 
 export type LabelProps = Omit<
   React.ComponentPropsWithRef<'label'>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The theme color for the label

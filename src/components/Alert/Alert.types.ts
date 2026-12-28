@@ -4,7 +4,7 @@ import { ComponentTheme } from '../../themes';
 export type AlertTheme = ComponentTheme;
 
 export interface AlertProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className' | 'style'> {
   /**
    * The theme color for the alert
    * @default "blue"
@@ -29,7 +29,7 @@ export interface AlertProps
 }
 
 export interface AlertTitleProps
-  extends Omit<React.HTMLAttributes<HTMLHeadingElement>, 'className'> {}
+  extends Omit<React.HTMLAttributes<HTMLHeadingElement>, 'className' | 'style'> {}
 
 export interface AlertDescriptionProps
-  extends Omit<React.HTMLAttributes<HTMLParagraphElement>, 'className'> {}
+  extends Omit<React.HTMLAttributes<HTMLParagraphElement>, 'className' | 'style'> {}

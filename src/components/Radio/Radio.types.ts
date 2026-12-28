@@ -8,7 +8,7 @@ export type RadioTheme = ComponentTheme;
 // Radio Group types
 export type RadioGroupProps = Omit<
   React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The theme color for the radio group
@@ -32,7 +32,7 @@ export type RadioGroupProps = Omit<
 // Radio Item types
 export type RadioItemProps = Omit<
   React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The theme color for the radio button. Inherits the group theme when omitted.
@@ -48,5 +48,5 @@ export type RadioItemProps = Omit<
 // Radio Indicator types
 export type RadioIndicatorProps = Omit<
   React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Indicator>,
-  'className'
+  'className' | 'style'
 >;

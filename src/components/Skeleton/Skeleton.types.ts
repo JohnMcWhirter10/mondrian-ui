@@ -2,7 +2,7 @@ import * as React from 'react';
 import type { PlaneTheme } from '../../themes/Theme.types';
 
 export interface SkeletonProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'className' | 'style'> {
   /**
    * Width of the placeholder plane. Numbers are pixels.
    * @default "100%"

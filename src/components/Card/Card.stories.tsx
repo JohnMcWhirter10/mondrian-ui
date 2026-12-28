@@ -16,9 +16,16 @@ const meta: Meta<typeof Card> = {
   title: 'Content/Card',
   component: Card,
   parameters: {
-    layout: 'centered',
+    layout: 'padded',
   },
   tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 400, marginInline: 'auto' }}>
+        <Story />
+      </div>
+    ),
+  ],
   argTypes: {
     theme: {
       control: 'select',
@@ -48,7 +55,7 @@ export const Default: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '350px' }}>
+    <Card {...args}>
       <CardHeader>
         <CardTitle>Card Title</CardTitle>
         <CardDescription>
@@ -74,7 +81,7 @@ export const Red: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '350px' }}>
+    <Card {...args}>
       <CardHeader>
         <CardTitle>Warning Card</CardTitle>
         <CardDescription>
@@ -102,7 +109,7 @@ export const Yellow: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '350px' }}>
+    <Card {...args}>
       <CardHeader>
         <CardTitle>Note Card</CardTitle>
         <CardDescription>
@@ -130,7 +137,7 @@ export const Green: Story = {
     size: 'default',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '350px' }}>
+    <Card {...args}>
       <CardHeader>
         <CardTitle>Success Card</CardTitle>
         <CardDescription>
@@ -158,7 +165,7 @@ export const Large: Story = {
     size: 'lg',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '400px' }}>
+    <Card {...args}>
       <CardHeader>
         <CardTitle>Large Card</CardTitle>
         <CardDescription>
@@ -184,7 +191,7 @@ export const Small: Story = {
     size: 'sm',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '300px' }}>
+    <Card {...args}>
       <CardHeader>
         <CardTitle>Small Card</CardTitle>
         <CardDescription>
@@ -208,7 +215,7 @@ export const NoHeader: Story = {
     theme: 'blue',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '350px' }}>
+    <Card {...args}>
       <CardContent>
         <p>
           This is a simplified card without a header, useful for when you just
@@ -227,7 +234,7 @@ export const NoFooter: Story = {
     theme: 'blue',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '350px' }}>
+    <Card {...args}>
       <CardHeader>
         <CardTitle>No Footer Card</CardTitle>
         <CardDescription>
@@ -249,7 +256,7 @@ export const WithImage: Story = {
     theme: 'blue',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '350px' }}>
+    <Card {...args}>
       <CardHeader>
         <CardTitle>Card with Image</CardTitle>
         <CardDescription>
@@ -290,7 +297,7 @@ export const WithMultipleActions: Story = {
     theme: 'blue',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '350px' }}>
+    <Card {...args}>
       <CardHeader>
         <CardTitle>Multiple Actions</CardTitle>
         <CardDescription>
@@ -303,13 +310,20 @@ export const WithMultipleActions: Story = {
           buttons in the footer.
         </p>
       </CardContent>
-      <CardFooter
-        style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}
-      >
-        <Button theme="neutral" size="sm">
-          Cancel
-        </Button>
-        <Button size="sm">Confirm</Button>
+      <CardFooter>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'flex-end',
+            gap: 'var(--mondrian-spacing-medium)',
+          }}
+        >
+          <Button theme="neutral" size="sm">
+            Cancel
+          </Button>
+          <Button size="sm">Confirm</Button>
+        </div>
       </CardFooter>
     </Card>
   ),
@@ -320,16 +334,10 @@ export const WithIcon: Story = {
     theme: 'green',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '350px' }}>
+    <Card {...args}>
       <CardHeader>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <Check
-            style={{
-              color: 'var(--mondrian-success)',
-              width: '24px',
-              height: '24px',
-            }}
-          />
+          <Check size={24} />
           <CardTitle>Success Status</CardTitle>
         </div>
         <CardDescription>
@@ -356,28 +364,17 @@ export const WithErrorState: Story = {
     theme: 'red',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '350px' }}>
+    <Card {...args}>
       <CardHeader>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <Cross
-            style={{
-              color: 'var(--mondrian-error)',
-              width: '24px',
-              height: '24px',
-            }}
-          />
+          <Cross size={24} />
           <CardTitle>Error State</CardTitle>
         </div>
         <CardDescription>
           Error state with prominent visual indicators.
         </CardDescription>
       </CardHeader>
-      <CardContent
-        style={{
-          border: '2px solid var(--mondrian-error)',
-          backgroundColor: 'rgba(212, 32, 41, 0.05)',
-        }}
-      >
+      <CardContent>
         <p>
           This card demonstrates how to represent error states while maintaining
           the Mondrian aesthetic.
@@ -397,7 +394,7 @@ export const NestedLayout: Story = {
     theme: 'blue',
   },
   render: (args) => (
-    <Card {...args} style={{ width: '400px' }}>
+    <Card {...args}>
       <CardHeader>
         <CardTitle>Nested Content</CardTitle>
         <CardDescription>
@@ -405,25 +402,13 @@ export const NestedLayout: Story = {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Box
-          style={{
-            padding: '12px',
-            marginBottom: '12px',
-            border: '2px solid var(--mondrian-border)',
-          }}
-        >
+        <Box>
           <h4 style={{ margin: '0 0 8px 0' }}>Section One</h4>
           <p style={{ margin: '0' }}>
             This is the first content section in a nested layout.
           </p>
         </Box>
-        <Box
-          style={{
-            padding: '12px',
-            borderTop: '5px solid var(--mondrian-border)',
-            borderLeft: '2px solid var(--mondrian-border)',
-          }}
-        >
+        <Box>
           <h4 style={{ margin: '0 0 8px 0' }}>Section Two</h4>
           <p style={{ margin: '0' }}>
             This is the second content section with different styling.
@@ -441,7 +426,7 @@ export const Themes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: '24px', padding: '8px 24px 24px 8px' }}>
       {(['blue', 'neutral', 'red', 'yellow', 'green'] as const).map((theme) => (
-        <Card key={theme} theme={theme} style={{ width: '350px' }}>
+        <Card key={theme} theme={theme}>
           <CardHeader>
             <CardTitle>{theme} card</CardTitle>
             <CardDescription>One plane, one swatch, one bar.</CardDescription>
@@ -453,4 +438,9 @@ export const Themes: Story = {
       ))}
     </div>
   ),
+};
+
+export const Dark: Story = {
+  ...Default,
+  globals: { mode: 'dark' },
 };

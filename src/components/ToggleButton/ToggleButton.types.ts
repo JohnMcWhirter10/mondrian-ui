@@ -11,7 +11,7 @@ export type ToggleButtonSize = 'default' | 'sm' | 'lg';
 
 export type ToggleButtonProps = Omit<
   React.ComponentPropsWithoutRef<typeof TogglePrimitive.Root>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * Colour of the filled plane shown while pressed.

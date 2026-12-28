@@ -24,11 +24,11 @@ export type DialogProps = React.ComponentPropsWithoutRef<
 >;
 
 /**
- * DialogContent props (excluding className)
+ * DialogContent props (excluding className and style)
  */
 export type DialogContentProps = Omit<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * The theme variant for the dialog content
@@ -44,11 +44,11 @@ export type DialogContentProps = Omit<
 };
 
 /**
- * DialogTrigger props (excluding className)
+ * DialogTrigger props (excluding className and style)
  */
 export type DialogTriggerProps = Omit<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Trigger>,
-  'className'
+  'className' | 'style'
 > & {
   /**
    * When true, the component renders its children directly with props forwarded.
@@ -70,49 +70,49 @@ export type DialogTriggerProps = Omit<
 };
 
 /**
- * DialogOverlay props (excluding className)
+ * DialogOverlay props (excluding className and style)
  */
 export type DialogOverlayProps = Omit<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>,
-  'className'
+  'className' | 'style'
 >;
 
 /**
- * DialogClose props (excluding className)
+ * DialogClose props (excluding className and style)
  */
 export type DialogCloseProps = Omit<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Close>,
-  'className'
+  'className' | 'style'
 >;
 
 /**
- * DialogTitle props (excluding className)
+ * DialogTitle props (excluding className and style)
  */
 export type DialogTitleProps = Omit<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>,
-  'className'
+  'className' | 'style'
 >;
 
 /**
- * DialogDescription props (excluding className)
+ * DialogDescription props (excluding className and style)
  */
 export type DialogDescriptionProps = Omit<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>,
-  'className'
+  'className' | 'style'
 >;
 
 /**
- * DialogHeader props (excluding className)
+ * DialogHeader props (excluding className and style)
  */
 export type DialogHeaderProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className'
+  'className' | 'style'
 >;
 
 /**
- * DialogFooter props (excluding className)
+ * DialogFooter props (excluding className and style)
  */
 export type DialogFooterProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
-  'className'
+  'className' | 'style'
 >;

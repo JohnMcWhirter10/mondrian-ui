@@ -3,7 +3,7 @@ import { ComponentTheme } from '../../themes';
 
 export type TabsTheme = ComponentTheme;
 
-export type TabsProps = Omit<TabsPrimitive.TabsProps, 'className'> & {
+export type TabsProps = Omit<TabsPrimitive.TabsProps, 'className' | 'style'> & {
   /**
    * Colour of the active tab
    * @default "blue"
@@ -11,12 +11,12 @@ export type TabsProps = Omit<TabsPrimitive.TabsProps, 'className'> & {
   theme?: TabsTheme;
 };
 
-export type TabsListProps = Omit<TabsPrimitive.TabsListProps, 'className'>;
+export type TabsListProps = Omit<TabsPrimitive.TabsListProps, 'className' | 'style'>;
 export type TabsTriggerProps = Omit<
   TabsPrimitive.TabsTriggerProps,
-  'className'
+  'className' | 'style'
 >;
 export type TabsContentProps = Omit<
   TabsPrimitive.TabsContentProps,
-  'className'
+  'className' | 'style'
 >;

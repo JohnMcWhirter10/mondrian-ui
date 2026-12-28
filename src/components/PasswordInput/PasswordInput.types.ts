@@ -7,7 +7,7 @@ import { ComponentTheme } from '../../themes';
  */
 export type PasswordInputProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
-  'className' | 'size' | 'type' | 'children'
+  'className' | 'style' | 'size' | 'type' | 'children'
 > & {
   /**
    * Id for the field. Pair it with a Label. Also names the button via

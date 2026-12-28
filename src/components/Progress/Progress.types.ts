@@ -7,7 +7,7 @@ export type ProgressSize = 'default' | 'sm' | 'lg';
 export interface ProgressProps
   extends Omit<
     React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>,
-    'className'
+    'className' | 'style'
   > {
   /**
    * Current value. Omit it (or pass null) for the indeterminate state.
