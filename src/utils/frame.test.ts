@@ -40,6 +40,11 @@ describe('shared frame', () => {
   });
 });
 
+test('Select keeps the bottom rule clear below the arrow', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Select/Select.css'), 'utf8');
+  expect(ruleBody(css, '.mondrian-select-trigger::after')).not.toMatch(/content\s*:/);
+});
+
 test('Combobox options have a 44px hit target', () => {
   const css = fs.readFileSync(path.join(componentsDir, 'Combobox/Combobox.css'), 'utf8');
   expect(ruleBody(css, ".mondrian-combobox [role='option']")).toMatch(/min-height:\s*44px/);
