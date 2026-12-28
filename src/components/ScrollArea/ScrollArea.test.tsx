@@ -8,6 +8,12 @@ import {
 import { ScrollArea } from './ScrollArea';
 
 describe('ScrollArea Component', () => {
+  it('passes the CSP nonce to the viewport stylesheet, not the root', () => {
+    const { container } = render(<ScrollArea nonce="test-nonce">Content</ScrollArea>);
+    expect(container.querySelector('style')).toHaveAttribute('nonce', 'test-nonce');
+    expect(container.firstElementChild).not.toHaveAttribute('nonce');
+  });
+
   it('renders correctly with children', () => {
     const testContent = 'Test content for scroll area';
     render(<ScrollArea data-testid="scroll-area">{testContent}</ScrollArea>);

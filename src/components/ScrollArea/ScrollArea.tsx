@@ -35,7 +35,7 @@ const ScrollArea = React.forwardRef<
   ScrollAreaProps
 >(
   (
-    { children, theme = 'blue', height, width, label, type = 'auto', ...props },
+    { children, theme = 'blue', height, width, label, nonce, type = 'auto', ...props },
     ref
   ) => {
     const viewportRef = React.useRef<HTMLDivElement>(null);
@@ -87,6 +87,7 @@ const ScrollArea = React.forwardRef<
       >
         <ScrollAreaPrimitive.Viewport
           ref={viewportRef}
+          nonce={nonce}
           className="mondrian-scroll-area-viewport"
           tabIndex={scrollable ? 0 : undefined}
           role={scrollable && label ? 'region' : undefined}

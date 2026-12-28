@@ -128,6 +128,14 @@ Render `<DarkModeToggle>Dark mode</DarkModeToggle>` inside `ThemeProvider` to sw
 
 Use `theme`, `size` and, where supported, `activeTheme` instead of `className` or `style`. See the [contributor guide](AGENTS.md) for the rules.
 
+### Content Security Policy
+
+For `style-src-elem`, generate a fresh unpredictable nonce per HTML response. Include `'nonce-<value>'` in that response's policy and pass the same value to `<ScrollArea nonce={nonce}>`. Radix uses it on the viewport stylesheet, not the root element.
+
+Drawer scroll locking uses a separate stylesheet. In Next.js 16.2.12 with Turbopack, the host could supply the document nonce to `get-nonce` via `window.__webpack_nonce__` before opening the Drawer. This depends on the host and dependency versions; test it under your policy. Mondrian UI does not set a global nonce.
+
+Nonces do not authorize `style` attributes. `style-src-attr 'none'` blocks server-rendered geometry on Grid, GridItem, Progress, ResizablePanel, Skeleton and ScrollArea, plus some Radix internals (including the hidden switch input). Sidebar submenu position and Toast progress duration are set on the client and worked in Chromium under that policy. Verify layout and interactions separately from stylesheet loading.
+
 ## Linter Tool
 
 A CSS linter checks the components against the Mondrian rules:
