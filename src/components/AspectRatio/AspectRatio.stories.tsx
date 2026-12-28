@@ -97,3 +97,8 @@ export const Themes: Story = {
     </div>
   ),
 };
+
+export const Dark: Story = {
+  ...Default,
+  globals: { mode: 'dark' },
+};

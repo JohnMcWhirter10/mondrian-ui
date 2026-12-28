@@ -165,3 +165,8 @@ export const Themes = {
     </div>
   ),
 };
+
+export const Dark = {
+  ...Default,
+  globals: { mode: 'dark' },
+};
