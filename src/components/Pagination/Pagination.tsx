@@ -45,7 +45,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       pageCount,
       onPageChange,
       variant = 'pages',
-      theme = 'red',
+      theme = 'blue',
       size = 'default',
       'aria-label': ariaLabel = 'Pagination',
       ...props

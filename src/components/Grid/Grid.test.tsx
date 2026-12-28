@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import { render, screen } from '@testing-library/react';
 import {
   PLANE_THEMES,
@@ -79,9 +81,45 @@ describe('Grid', () => {
     expect(grid).toHaveClass('mondrian-grid-neutral');
   });
 
-  test('lines prop adds the lines class', () => {
-    render(<Grid data-testid="grid" lines />);
-    expect(screen.getByTestId('grid')).toHaveClass('mondrian-grid-lines');
+  test('lined layouts suppress gaps without changing unlined layouts', () => {
+    const { rerender } = render(<Grid data-testid="grid" lines gap="large" />);
+    const grid = screen.getByTestId('grid');
+    expect(grid).toHaveClass('mondrian-grid-lines');
+    expect(grid).toHaveClass('mondrian-grid-gap-none');
+    expect(grid).not.toHaveClass('mondrian-grid-gap-large');
+    rerender(<Grid data-testid="grid" gap="large" />);
+    expect(grid).toHaveClass('mondrian-grid-gap-large');
+  });
+
+  test('lined items match Table padding, type and first-cell contrast', () => {
+    const css = fs.readFileSync(path.join(__dirname, 'Grid.css'), 'utf8');
+    const table = fs.readFileSync(path.join(__dirname, '../Table/Table.css'), 'utf8');
+    const cell = css.split('.mondrian-grid-lines > .mondrian-grid-item {')[1].split('}')[0];
+    const padding = table.split('.mondrian-table-cell {')[1].match(/padding:[^;]+;/)?.[0];
+    expect(cell.replace(/\s+/g, ' ')).toContain(padding?.replace(/\s+/g, ' '));
+    expect(cell).toContain('font-size: var(--mondrian-font-size-small)');
+    const first = css.split('.mondrian-grid-item:first-child {')[1].split('}')[0];
+    expect(first).toContain('background-color: var(--mondrian-grid-plane)');
+    expect(first).toContain('color: var(--mondrian-grid-on-plane)');
+  });
+
+  test('untyped styling props cannot replace internal columns or spans', () => {
+    const props = { title: 'layout', className: 'custom' };
+    render(
+      // @ts-expect-error Grid owns its layout, including for untyped callers.
+      <Grid {...props} style={{ padding: 0 }} columns={2} data-testid="grid">
+        {/* @ts-expect-error GridItem owns its span styles. */}
+        <GridItem {...props} style={{ padding: 0 }} span={2}>Item</GridItem>
+      </Grid>
+    );
+    const grid = screen.getByTestId('grid');
+    const item = screen.getByText('Item');
+    expect(grid.style.gridTemplateColumns).toBe('repeat(2, minmax(0, 1fr))');
+    expect(item.style.gridColumn).toBe('span 2 / span 2');
+    for (const el of [grid, item]) {
+      expect(el.style.padding).toBe('');
+      expect(el).not.toHaveClass('custom');
+    }
   });
 
   itAppliesThemeClasses({

@@ -102,6 +102,12 @@ Each component's props are documented in Storybook (`npm run storybook`).
 | `green`   | Success green              | Confirmations, success states |
 | `yellow`  | Primary yellow             | Highlights, attention         |
 
+The default theme is blue for primary controls. `AlertDialog` uses red for destructive actions and neutral for cancellation. `Toast` uses yellow for attention and `DarkModeToggle` uses yellow to highlight the mode switch. Layout and text primitives (`Box`, `Grid`, `Separator`, `Skeleton`, `AspectRatio`, `Breadcrumb`, `Kbd`, and `Typography`) default to neutral.
+
+### Grid and Table
+
+Use `Grid` for layout and `Table` for tabular data. Grid items are unlined and unpadded by default. With `lines`, the grid draws a continuous mesh, ignores `gap`, and uses Table cell spacing and small type. The first item takes the theme color. This does not give the layout table semantics.
+
 ## Dark Mode
 
 `ThemeProvider` takes a `mode` prop: `'system'` (default, follows the OS), `'light'`, or `'dark'`. Changing the prop switches modes at runtime.

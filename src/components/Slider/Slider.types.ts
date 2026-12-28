@@ -10,7 +10,7 @@ export type SliderProps = Omit<
 > & {
   /**
    * The plane colour of the filled range.
-   * @default "red"
+   * @default "blue"
    */
   theme?: SliderTheme;
 };

@@ -48,6 +48,23 @@ export const Default: Story = {
   render: (args) => <Controlled {...args} />,
 };
 
+export const Themes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--mondrian-spacing-large)' }}>
+      {(['blue', 'neutral', 'red', 'yellow', 'green'] as const).map((theme) => (
+        <Controlled
+          key={theme}
+          aria-label={`Pagination: ${theme}`}
+          theme={theme}
+          page={2}
+          pageCount={3}
+          onPageChange={() => {}}
+        />
+      ))}
+    </div>
+  ),
+};
+
 export const LongRange: Story = {
   args: { page: 10, pageCount: 20, onPageChange: () => {} },
   render: (args) => <Controlled {...args} />,

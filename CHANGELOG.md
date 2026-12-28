@@ -23,6 +23,10 @@ First tagged version. Prepared for release; not yet published.
 
 ### Changed
 
+- **Breaking:** `Grid` and `GridItem` no longer accept `style`. Use `columns`, `span` and `rowSpan` for layout.
+- Lined grids ignore `gap` and use Table cell spacing and type, with a themed first item instead of a cap bar. Unlined grids remain the default.
+- `Pagination`, `Slider`, `Tabs`, `InputGroup` and `PasswordInput` now default to blue. Pass an explicit `theme` to keep the previous color.
+
 - Disabled and placeholder states no longer use opacity.
 - `README.md` and `src/docs/Usage.md` match the public API.
 - Every dependency is externalized from the build.

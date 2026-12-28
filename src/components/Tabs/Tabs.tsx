@@ -13,7 +13,7 @@ import './Tabs.css';
 const Tabs = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Root>,
   TabsProps
->(({ theme = 'yellow', ...props }, ref) => (
+>(({ theme = 'blue', ...props }, ref) => (
   <TabsPrimitive.Root
     ref={ref}
     className={`mondrian-tabs mondrian-tabs-${theme}`}
