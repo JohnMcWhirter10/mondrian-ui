@@ -1,21 +1,16 @@
 .mondrian-empty {
   --plane: var(--mondrian-blue);
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   box-sizing: border-box;
-  /* Base weight vertical on the left; heavy horizontal at the bottom. */
-  border: 0;
-  border-left: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-left: var(--mondrian-grid-width-accent) solid var(--plane);
   border-radius: 0;
   background-color: var(--mondrian-background);
   color: var(--mondrian-text);
-  /* Asymmetric: tight top and right, deep left and bottom. */
-  padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-medium)
-    calc(var(--mondrian-spacing-large) * 2)
-    calc(var(--mondrian-spacing-large) * 2);
+  padding: var(--mondrian-spacing-large);
+  overflow-wrap: anywhere;
   font-family: var(--mondrian-font-family);
   text-align: left;
 }
@@ -34,30 +29,6 @@
 
 .mondrian-empty-neutral {
   --plane: var(--mondrian-border);
-}
-
-/* Small swatch pinned to the top left corner. Decorative only. */
-.mondrian-empty::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--mondrian-spacing-large);
-  height: var(--mondrian-spacing-large);
-  background-color: var(--plane);
-  pointer-events: none;
-}
-
-/* Heavy rule starts at the left edge at the bottom. Decorative only. */
-.mondrian-empty::after {
-  content: '';
-  position: absolute;
-  bottom: calc(var(--mondrian-grid-width-accent) * -1);
-  left: 0;
-  width: var(--mondrian-spacing-small);
-  height: var(--mondrian-grid-width-accent);
-  background-color: var(--mondrian-border);
-  pointer-events: none;
 }
 
 .mondrian-empty-title {
@@ -85,13 +56,5 @@
 @media (forced-colors: active) {
   .mondrian-empty {
     border-color: CanvasText;
-  }
-
-  .mondrian-empty::before {
-    background-color: Highlight;
-  }
-
-  .mondrian-empty::after {
-    background-color: CanvasText;
   }
 }

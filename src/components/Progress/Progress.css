@@ -1,10 +1,8 @@
 .mondrian-progress-wrap {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--mondrian-spacing-small);
   width: 100%;
-  /* Asymmetric: room below for the heavy rule. */
-  padding-bottom: var(--mondrian-spacing-small);
   box-sizing: border-box;
 }
 
@@ -16,9 +14,8 @@
   flex: 1 1 auto;
   min-width: 0;
   box-sizing: border-box;
-  height: calc(var(--mondrian-spacing-large) * 1.5);
+  height: var(--mondrian-spacing-x-large);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
   background-color: var(--mondrian-background);
   overflow: hidden;
@@ -55,12 +52,12 @@
   font-family: var(--mondrian-font-family);
   font-size: var(--mondrian-font-size-small);
   font-weight: 700;
-  line-height: calc(var(--mondrian-spacing-large) * 1.5);
+  line-height: var(--mondrian-spacing-x-large);
   color: var(--mondrian-text);
 }
 
 /* The plane grows left to right. Its width is fixed; transform moves it.
-   A heavy notch on its right edge marks the position without color. */
+   A notch on its right edge marks the position without color. */
 .mondrian-progress-indicator {
   display: block;
   box-sizing: border-box;
@@ -68,7 +65,7 @@
   height: 100%;
   border-radius: 0;
   background-color: var(--plane);
-  border-right: var(--mondrian-grid-width-heavy) solid var(--notch);
+  border-right: var(--mondrian-grid-width-accent) solid var(--notch);
   transform: translateX(-100%);
 }
 

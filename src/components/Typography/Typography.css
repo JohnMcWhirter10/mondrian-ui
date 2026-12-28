@@ -11,10 +11,11 @@
   position: relative;
   /* Room below the bar so it never touches the text. */
   padding-top: calc(
-    var(--mondrian-grid-width-heavy) + var(--mondrian-spacing-small)
+    var(--mondrian-grid-width-accent) + var(--mondrian-spacing-small)
   );
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .mondrian-heading-red {
@@ -33,7 +34,7 @@
   --plane: var(--mondrian-border);
 }
 
-/* Decorative heavy bar, flush with the left edge. CSS only. */
+/* Accent rule, flush with the left edge. CSS only. */
 .mondrian-heading::before {
   content: '';
   position: absolute;

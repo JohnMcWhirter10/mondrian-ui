@@ -7,11 +7,7 @@
   box-sizing: border-box;
   width: calc(var(--mondrian-spacing-large) * 4);
   height: calc(var(--mondrian-spacing-large) * 4);
-  border-style: solid;
-  border-color: var(--mondrian-border);
-  /* Horizontals heavy, verticals base. */
-  border-width: var(--mondrian-grid-width) var(--mondrian-grid-width)
-    var(--mondrian-grid-width-heavy);
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
   border-radius: 0;
   overflow: hidden;
   vertical-align: middle;

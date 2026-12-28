@@ -11,7 +11,7 @@ const meta: Meta<typeof Badge> = {
         component: `
 A static status label drawn as one rectangular plane.
 
-The grid line is the base weight on three sides and heavy along the bottom, and flips between black and white with the mode. The word sits in the upper left of the plane, so a short label still occupies a proportion from the size scale. Red, blue, and yellow are the primary planes. Neutral follows the mode. Text stays on the readable side of its plane: white on red and blue, black on yellow and white.
+The single rule follows the mode. Each size fits the label with balanced padding. Red, blue, and yellow are the primary planes. Neutral follows the mode. Text stays on the readable side of its plane: white on red and blue, black on yellow and white.
         `,
       },
     },

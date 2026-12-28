@@ -8,7 +8,6 @@
   box-sizing: border-box;
   gap: var(--mondrian-grid-width);
   border: var(--mondrian-grid-width) solid var(--mondrian-border);
-  border-bottom-width: var(--mondrian-grid-width-heavy);
   border-radius: 0;
   background-color: var(--mondrian-border);
   height: calc(var(--mondrian-loader-unit) * 1.5);
@@ -41,7 +40,7 @@
 }
 
 .mondrian-loader-lg {
-  --mondrian-loader-unit: calc(var(--mondrian-spacing-large) * 1.5);
+  --mondrian-loader-unit: var(--mondrian-spacing-x-large);
 }
 
 /* Blocks differ in width so the motion reads as unequal. */
@@ -64,7 +63,7 @@
   width: calc(var(--mondrian-loader-unit) * 3);
 }
 
-/* The plane moves by transform only. A heavy bar on its right edge
+/* The plane moves by transform only. A bar on its right edge
    keeps its position readable without color. */
 .mondrian-loader-mover {
   position: absolute;
@@ -76,7 +75,7 @@
   background-color: var(--plane);
   /* The frame is the line color, so the marker must not be. It takes the
      readable color for its plane. */
-  border-right: var(--mondrian-grid-width-heavy) solid var(--marker);
+  border-right: var(--mondrian-grid-width-accent) solid var(--marker);
   box-sizing: border-box;
   animation: mondrian-loader-slide var(--mondrian-motion-loop);
 }
