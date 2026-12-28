@@ -41,7 +41,7 @@ type Story = StoryObj<typeof Menubar>;
 
 export const Basic: Story = {
   render: (args) => (
-    <div style={{ width: 420, minHeight: 260 }}>
+    <div style={{ width: 'min(420px, calc(100vw - 32px))', minHeight: 260 }}>
       <Menubar aria-label="Application" {...args}>
         <MenubarMenu>
           <MenubarTrigger>File</MenubarTrigger>
@@ -90,4 +90,24 @@ export const Red: Story = { ...Basic, args: { theme: 'red' } };
 export const Dark: Story = {
   ...Basic,
   globals: { mode: 'dark' },
+};
+
+export const Default: Story = { ...Basic };
+
+export const Themes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+      {(['blue', 'red', 'yellow', 'neutral'] as const).map((theme) => (
+        <Menubar key={theme} theme={theme} aria-label={`${theme} menu`}>
+          <MenubarMenu>
+            <MenubarTrigger>{theme}</MenubarTrigger>
+            <MenubarContent>
+              <MenubarItem>New file</MenubarItem>
+              <MenubarItem>Open</MenubarItem>
+            </MenubarContent>
+          </MenubarMenu>
+        </Menubar>
+      ))}
+    </div>
+  ),
 };

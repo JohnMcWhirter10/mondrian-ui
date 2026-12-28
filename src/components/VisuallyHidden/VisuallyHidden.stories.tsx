@@ -32,3 +32,5 @@ export const Default: Story = {
     </Button>
   ),
 };
+
+export const Dark: Story = { ...Default, globals: { mode: 'dark' } };

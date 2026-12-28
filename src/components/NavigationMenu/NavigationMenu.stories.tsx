@@ -76,3 +76,27 @@ export const Dark: Story = {
   ...Basic,
   globals: { mode: 'dark' },
 };
+
+export const Default: Story = { ...Basic };
+
+export const Themes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+      {(['blue', 'red', 'yellow', 'neutral'] as const).map((theme) => (
+        <NavigationMenu
+          key={theme}
+          theme={theme}
+          aria-label={`${theme} navigation`}
+        >
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              <NavigationMenuLink href={`#${theme}`} active>
+                {theme}
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+      ))}
+    </div>
+  ),
+};

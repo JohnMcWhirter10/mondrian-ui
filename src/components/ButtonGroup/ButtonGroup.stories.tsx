@@ -23,7 +23,13 @@ type Story = StoryObj<typeof ButtonGroup>;
 
 export const Single: Story = {
   render: (args) => (
-    <ButtonGroup {...args} type="single" defaultValue="week" aria-label="Range">
+    <ButtonGroup
+      size={args.size}
+      disabled={args.disabled}
+      type="single"
+      defaultValue="week"
+      aria-label="Range"
+    >
       <ButtonGroupItem value="day">Day</ButtonGroupItem>
       <ButtonGroupItem value="week">Week</ButtonGroupItem>
       <ButtonGroupItem value="month">Month</ButtonGroupItem>
@@ -33,7 +39,12 @@ export const Single: Story = {
 
 export const Multiple: Story = {
   render: (args) => (
-    <ButtonGroup {...args} type="multiple" defaultValue={['bold']}>
+    <ButtonGroup
+      size={args.size}
+      disabled={args.disabled}
+      type="multiple"
+      defaultValue={['bold']}
+    >
       <ButtonGroupItem value="bold">Bold</ButtonGroupItem>
       <ButtonGroupItem value="italic">Italic</ButtonGroupItem>
       <ButtonGroupItem value="underline">Underline</ButtonGroupItem>
@@ -43,7 +54,12 @@ export const Multiple: Story = {
 
 export const Vertical: Story = {
   render: (args) => (
-    <ButtonGroup {...args} type="single" orientation="vertical">
+    <ButtonGroup
+      size={args.size}
+      disabled={args.disabled}
+      type="single"
+      orientation="vertical"
+    >
       <ButtonGroupItem value="a">Top</ButtonGroupItem>
       <ButtonGroupItem value="b">Middle</ButtonGroupItem>
       <ButtonGroupItem value="c">Bottom</ButtonGroupItem>
@@ -68,3 +84,5 @@ export const Dark: Story = {
   ...Single,
   globals: { mode: 'dark' },
 };
+
+export const Default: Story = { ...Single };

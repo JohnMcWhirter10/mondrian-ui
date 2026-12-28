@@ -165,3 +165,7 @@ const ThemeTooltips = () => (
 export const Themes: Story = {
   render: () => <ThemeTooltips />,
 };
+
+export const Default: Story = { ...Blue };
+
+export const Dark: Story = { ...Default, globals: { mode: 'dark' } };

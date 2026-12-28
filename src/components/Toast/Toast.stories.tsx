@@ -74,7 +74,7 @@ const meta: Meta<typeof Demo> = {
   },
   decorators: [
     (Story) => (
-      <div style={{ padding: '4rem 8rem' }}>
+      <div style={{ padding: '1rem 0' }}>
         <Story />
       </div>
     ),
@@ -96,4 +96,27 @@ export const TopLeft: Story = { args: { position: 'top-left' } };
 
 export const Dark: Story = {
   globals: { mode: 'dark' },
+};
+
+export const Themes: Story = {
+  render: function ThemePreview(args) {
+    const [theme, setTheme] = React.useState<DemoProps['theme']>('yellow');
+    return (
+      <div style={{ display: 'grid', gap: 16 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {(['yellow', 'blue', 'red', 'neutral'] as const).map((t) => (
+            <Button
+              key={t}
+              theme={t}
+              aria-pressed={t === theme}
+              onClick={() => setTheme(t)}
+            >
+              {t}
+            </Button>
+          ))}
+        </div>
+        <Demo {...args} theme={theme} />
+      </div>
+    );
+  },
 };

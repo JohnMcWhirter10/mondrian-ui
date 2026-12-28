@@ -47,7 +47,7 @@ const Region = ({ children }: { children: React.ReactNode }) => (
         height: 140,
         display: 'grid',
         placeItems: 'center',
-        border: '2px dashed var(--mondrian-border)',
+        border: 'var(--mondrian-grid-width) solid var(--mondrian-border)',
         fontFamily: 'var(--mondrian-font-family)',
         color: 'var(--mondrian-text)',
         background: 'var(--mondrian-background)',
@@ -134,3 +134,5 @@ export const Dark: Story = {
   ...Basic,
   globals: { mode: 'dark' },
 };
+
+export const Default: Story = { ...Basic };

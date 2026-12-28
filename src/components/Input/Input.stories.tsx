@@ -62,7 +62,7 @@ export const WithLabel: Story = {
         width: '280px',
       }}
     >
-      <Label htmlFor="input-with-label" theme={args.theme} position="top">
+      <Label htmlFor="input-with-label" theme={args.theme}>
         Input Label
       </Label>
       <Input {...args} id="input-with-label" />
@@ -125,7 +125,7 @@ export const Themes: Story = {
 export const Invalid: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-      <Label htmlFor="invalid-input" theme="red" position="top">
+      <Label htmlFor="invalid-input" theme="red">
         Email
       </Label>
       <Input
@@ -148,4 +148,8 @@ export const Disabled: Story = {
 export const Dark: Story = {
   ...Blue,
   globals: { mode: 'dark' },
+};
+
+export const Default: Story = {
+  args: { id: 'default-input', 'aria-label': 'Name', placeholder: 'Name' },
 };
