@@ -521,3 +521,33 @@ export type {
   ColorPickerProps,
   ColorPickerColor,
 } from './ColorPicker/ColorPicker.types';
+
+export {
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarItem,
+  SidebarToggle,
+  SidebarSub,
+} from './Sidebar';
+export type {
+  SidebarProps,
+  SidebarTheme,
+  SidebarSectionProps,
+  SidebarGroupProps,
+  SidebarItemProps,
+  SidebarToggleProps,
+  SidebarSubProps,
+  SidebarWidth,
+} from './Sidebar/Sidebar.types';
+
+export { Resizable, ResizablePanel, ResizableHandle } from './Resizable';
+export type {
+  ResizableProps,
+  ResizablePanelProps,
+  ResizableHandleProps,
+  ResizableDirection,
+  ResizableTheme,
+} from './Resizable/Resizable.types';

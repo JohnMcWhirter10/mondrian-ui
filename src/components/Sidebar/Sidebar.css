@@ -1,0 +1,421 @@
+/**
+ * Sidebar Component
+ *
+ * A rectangular column with a heavy black rule on the edge facing the page.
+ * Active item: plane fill plus a heavy bar on the leading edge (non-colour
+ * cue) and aria-current. Collapsed state narrows to an icon strip.
+ *
+ * The row layout never changes between expanded and collapsed. Every icon
+ * sits in a fixed gutter as wide as the strip, and everything else starts to
+ * the right of it, so collapsing only moves the clipping edge. That keeps the
+ * stepped width animation from showing a half-switched layout. Labels are
+ * clipped, not removed, so screen readers still read them.
+ */
+
+.mondrian-sidebar {
+  --plane: var(--mondrian-blue);
+  --on-plane: var(--mondrian-white);
+  --rail: 56px;
+  /* Width of the strip's usable area, and the line icons and the toggle sit on. */
+  --rail-inner: calc(var(--rail) - var(--mondrian-grid-width-heavy));
+  --rail-axis: calc(
+    var(--mondrian-grid-width-heavy) +
+      (var(--rail-inner) - var(--mondrian-grid-width-heavy)) / 2
+  );
+  /* Width a disabled row's frame gives back (heavy bar -> hairline). */
+  --frame-give: calc(var(--mondrian-grid-width-heavy) - 1px);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  width: 280px;
+  min-height: 100%;
+  flex: 0 0 auto;
+  min-width: 0;
+  border-right: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  border-radius: 0;
+  background-color: var(--mondrian-background);
+  color: var(--mondrian-text);
+  font-family: var(--mondrian-font-family);
+}
+
+.mondrian-sidebar.blue {
+  --plane: var(--mondrian-blue);
+  --on-plane: var(--mondrian-white);
+}
+.mondrian-sidebar.red {
+  --plane: var(--mondrian-red);
+  --on-plane: var(--mondrian-white);
+}
+.mondrian-sidebar.yellow {
+  --plane: var(--mondrian-yellow);
+  --on-plane: var(--mondrian-black);
+}
+.mondrian-sidebar.green {
+  --plane: var(--mondrian-success);
+  --on-plane: var(--mondrian-black);
+}
+.mondrian-sidebar.neutral {
+  --plane: var(--mondrian-border);
+  --on-plane: var(--mondrian-background);
+}
+
+.mondrian-sidebar-collapsed {
+  width: var(--rail);
+}
+
+.mondrian-sidebar-header,
+.mondrian-sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: 44px;
+}
+
+/* Toggle sits in the strip's gutter: 4px + 8px margin puts it at 12px. */
+.mondrian-sidebar-header {
+  /* Toggle (28px + 4px margin) is centred on --rail-axis; whatever is left of
+     the strip goes to the right so the strip has no spare space. */
+  padding: var(--mondrian-spacing-small)
+    calc(var(--rail-inner) - var(--rail-axis) - 14px)
+    var(--mondrian-spacing-small)
+    calc(var(--rail-axis) - 14px - var(--mondrian-spacing-small));
+}
+
+.mondrian-sidebar-header > :not(.mondrian-sidebar-toggle) {
+  flex: 1 1 0;
+  text-indent: var(--mondrian-spacing-small);
+}
+
+.mondrian-sidebar-collapsed
+  .mondrian-sidebar-header
+  > :not(.mondrian-sidebar-toggle) {
+  /* Pushed past the strip's edge so no stub of the title shows. */
+  text-indent: var(--rail-inner);
+}
+
+.mondrian-sidebar-header .mondrian-sidebar-toggle {
+  margin-left: var(--mondrian-spacing-small);
+}
+
+/* Footer is for text. It starts right of the gutter, in line with labels. */
+.mondrian-sidebar-footer {
+  padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-medium)
+    var(--mondrian-spacing-medium) var(--rail-inner);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mondrian-sidebar-header {
+  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
+}
+
+.mondrian-sidebar-footer {
+  margin-top: auto;
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
+}
+
+.mondrian-sidebar-content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--mondrian-spacing-small) 0;
+}
+
+.mondrian-sidebar-group + .mondrian-sidebar-group {
+  margin-top: var(--mondrian-spacing-small);
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
+  padding-top: var(--mondrian-spacing-small);
+}
+
+.mondrian-sidebar-group-label {
+  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium)
+    var(--mondrian-spacing-small) var(--rail-inner);
+  font-size: var(--mondrian-font-size-small);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
+}
+
+.mondrian-sidebar-item {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  /* No left padding: the icon gutter does the work. */
+  padding: var(--mondrian-spacing-small) var(--mondrian-spacing-medium)
+    var(--mondrian-spacing-small) 0;
+  border: 0;
+  border-left: var(--mondrian-grid-width-heavy) solid transparent;
+  border-radius: 0;
+  background-color: var(--mondrian-background);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mondrian-sidebar-item:hover:not(:disabled) {
+  box-shadow: 4px 4px 0 var(--mondrian-shadow);
+}
+
+.mondrian-sidebar-item:focus-visible,
+.mondrian-sidebar-toggle:focus-visible {
+  outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
+  outline-offset: calc(-1 * var(--mondrian-focus-width));
+}
+
+.mondrian-sidebar-item[data-active] {
+  border-left-color: var(--mondrian-border);
+  background-color: var(--plane);
+  color: var(--on-plane);
+  font-weight: bold;
+}
+
+/*
+ * Disabled follows Input, InputOTP and Select: the frame gets thinner (a
+ * hairline all round) and a double rule is drawn inside it (line, gap,
+ * line). What the heavy bar gave back goes to the content, so the row is the
+ * same size and the label does not move. Flat plane, regular weight, no
+ * hover shadow, not-allowed cursor.
+ */
+.mondrian-sidebar-item:disabled,
+.mondrian-sidebar-toggle:disabled {
+  border: 1px solid var(--mondrian-border);
+  background-color: var(--mondrian-background);
+  color: var(--mondrian-text);
+  font-weight: 400;
+  box-shadow:
+    inset 0 0 0 1px var(--mondrian-background),
+    inset 0 0 0 2px var(--mondrian-border);
+  cursor: not-allowed;
+}
+
+.mondrian-sidebar-item:disabled .mondrian-sidebar-item-icon {
+  /* Wider by what the frame gave back; the icon keeps its place on the axis. */
+  box-sizing: border-box;
+  width: calc(
+    var(--rail-inner) - var(--mondrian-grid-width-heavy) + var(--frame-give)
+  );
+  padding-left: var(--frame-give);
+}
+
+.mondrian-sidebar-sub-panel .mondrian-sidebar-item:disabled .mondrian-sidebar-item-icon {
+  width: calc(var(--rail-inner) - var(--mondrian-grid-width-heavy));
+  padding-left: 0;
+}
+
+.mondrian-sidebar-sub-panel .mondrian-sidebar-item:disabled {
+  padding-left: calc(var(--mondrian-spacing-medium) + var(--frame-give));
+}
+
+.mondrian-sidebar-item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mondrian-sidebar-header > :not(.mondrian-sidebar-toggle),
+.mondrian-sidebar-group-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The group label's text is clipped in the strip; no blank band behind it. */
+.mondrian-sidebar-collapsed .mondrian-sidebar-group-label {
+  height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom-width: 0;
+}
+
+.mondrian-sidebar-item-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  /* Gutter: the strip's usable width less the leading-edge bar, so the icon
+     sits on --rail-axis. */
+  width: calc(var(--rail-inner) - var(--mondrian-grid-width-heavy));
+}
+
+.mondrian-sidebar-toggle {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-radius: 0;
+  background-color: var(--mondrian-background);
+  color: var(--mondrian-text);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 44px hit area around the 28px cell */
+.mondrian-sidebar-toggle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+.mondrian-sidebar-toggle:hover:not(:disabled) {
+  box-shadow: 4px 4px 0 var(--mondrian-shadow);
+}
+
+/* Glyph matches Collapsible: minus while open, plus while collapsed. */
+.mondrian-sidebar-toggle-glyph {
+  font-weight: bold;
+  font-size: 1.125em;
+  line-height: 1;
+}
+
+.mondrian-sidebar-toggle-glyph::before {
+  content: '\2212';
+}
+
+.mondrian-sidebar-toggle[data-state='closed']
+  .mondrian-sidebar-toggle-glyph::before {
+  content: '+';
+}
+
+.mondrian-sidebar-toggle:active:not(:disabled) {
+  background-color: var(--mondrian-text);
+  color: var(--mondrian-background);
+}
+
+/* Stepped reveal, same timing as Collapsible and Drawer. */
+@media (prefers-reduced-motion: no-preference) {
+  .mondrian-sidebar {
+    transition: width var(--mondrian-motion-reveal);
+  }
+}
+
+/*
+ * Fan-out: children open to the side of the parent row, framed like a
+ * DropdownMenu panel. A solid square on the parent's right edge says there
+ * is more; it is a square, not an arrow.
+ */
+.mondrian-sidebar-sub {
+  position: relative;
+}
+
+/* Solid square at the right edge, outside the label's way. */
+.mondrian-sidebar-item[data-parent] {
+  position: relative;
+}
+
+.mondrian-sidebar-item[data-parent]::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  transform: translateY(-50%);
+  background-color: currentColor;
+}
+
+.mondrian-sidebar-collapsed .mondrian-sidebar-item[data-parent]::after {
+  top: auto;
+  right: 6px;
+  bottom: 6px;
+  transform: none;
+}
+
+.mondrian-sidebar-item[data-parent] .mondrian-sidebar-item-label {
+  padding-right: var(--mondrian-spacing-medium);
+}
+
+.mondrian-sidebar-sub-panel {
+  position: fixed;
+  z-index: 50;
+  box-sizing: border-box;
+  min-width: 180px;
+  max-width: min(280px, calc(100vw - 2rem));
+  padding: var(--mondrian-spacing-small) 0 var(--mondrian-spacing-medium);
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
+  border-top-width: var(--mondrian-grid-width-heavy);
+  border-bottom-width: var(--mondrian-grid-width-heavy);
+  /* The sidebar's heavy rule is this panel's left edge. */
+  border-left-width: 0;
+  border-radius: 0;
+  background-color: var(--mondrian-background);
+  color: var(--mondrian-text);
+  font-family: var(--mondrian-font-family);
+  box-shadow: 4px 4px 0 var(--mondrian-shadow);
+}
+
+.mondrian-sidebar-sub-panel[data-side='left'] {
+  border-left-width: var(--mondrian-grid-width);
+  border-right-width: 0;
+  --mondrian-sidebar-reveal-from: inset(0 0 0 100%);
+}
+
+.mondrian-sidebar-sub-panel .mondrian-sidebar-item[data-active] {
+  background-color: var(--plane);
+  color: var(--on-plane);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mondrian-sidebar-sub-panel {
+    animation: mondrian-sidebar-sub-in var(--mondrian-motion-reveal);
+  }
+}
+
+@keyframes mondrian-sidebar-sub-in {
+  from {
+    clip-path: var(--mondrian-sidebar-reveal-from, inset(0 100% 0 0));
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Panel rows have no icon gutter: give them ordinary padding. */
+.mondrian-sidebar-sub-panel .mondrian-sidebar-item {
+  padding-left: var(--mondrian-spacing-medium);
+}
+
+@media (forced-colors: active) {
+  .mondrian-sidebar,
+  .mondrian-sidebar-header,
+  .mondrian-sidebar-footer,
+  .mondrian-sidebar-toggle,
+  .mondrian-sidebar-sub-panel {
+    border-color: CanvasText;
+  }
+  .mondrian-sidebar-item[data-active] {
+    border-left-color: CanvasText;
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+  .mondrian-sidebar-toggle:disabled,
+  .mondrian-sidebar-item:disabled {
+    border-color: GrayText;
+    color: GrayText;
+    outline: 1px solid GrayText;
+    outline-offset: -3px;
+  }
+}
