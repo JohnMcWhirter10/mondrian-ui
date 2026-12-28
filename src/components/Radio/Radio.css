@@ -112,9 +112,12 @@
   outline-offset: var(--mondrian-focus-offset);
 }
 
-/* Disabled: dashed line, no opacity fade. */
 .mondrian-radio-item[data-disabled] {
-  border-style: dashed;
+  --on-plane: var(--mondrian-text);
+  border-width: 1px;
+  background-color: var(--mondrian-background);
+  outline: 1px solid var(--mondrian-border);
+  outline-offset: -3px;
   cursor: not-allowed;
 }
 
@@ -135,5 +138,6 @@
 
   .mondrian-radio-item[data-disabled] {
     border-color: GrayText;
+    outline-color: GrayText;
   }
 }

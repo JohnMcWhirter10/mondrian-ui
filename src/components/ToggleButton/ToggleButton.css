@@ -79,11 +79,13 @@
 }
 
 .mondrian-toggle-button:disabled {
-  border-style: dashed;
+  border-width: 1px;
+  border-color: currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -3px;
+  font-weight: 400;
   cursor: not-allowed;
   box-shadow: none;
-  background-color: var(--mondrian-background);
-  color: var(--mondrian-text);
 }
 
 @media (forced-colors: active) {
@@ -94,5 +96,11 @@
     background-color: Highlight;
     color: HighlightText;
     forced-color-adjust: none;
+  }
+  .mondrian-toggle-button:disabled {
+    color: GrayText;
+  }
+  .mondrian-toggle-button:disabled[data-state='on'] {
+    color: HighlightText;
   }
 }

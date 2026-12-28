@@ -44,7 +44,7 @@ Exported from `mondrian-ui`:
 - **Overlays and menus:** `Dialog` parts (including `DialogHeader`, `DialogFooter`), `AlertDialog` parts, `Drawer` parts, `Popover` parts, `HoverCard` parts, `DropdownMenu` parts, `ContextMenu` parts, `Tooltip` parts
 - **Navigation:** `Menubar` parts, `NavigationMenu` parts, `Tabs` parts, `Pagination`
 - **Disclosure:** `Accordion` parts, `Collapsible` parts
-- **Layout and surfaces:** `Box`, `Card` parts, `Grid`, `GridItem`, `Separator`, `AspectRatio`, `ScrollArea`, `Empty` parts, `Table` parts
+- **Layout and surfaces:** `Box`, `Card` parts, `Grid`, `GridItem`, `Separator`, `AspectRatio`, `ScrollArea`, `Sidebar` parts, `Resizable` parts, `Empty` parts, `Table` parts
 - **Feedback:** `Toast` parts, `Alert` parts, `Badge`, `Loader`, `Progress`, `Skeleton`
 - **Content:** `Heading`, `Text`, `Kbd`, `Avatar` parts, `Breadcrumb` parts
 - **Accessibility:** `VisuallyHidden`

@@ -75,7 +75,9 @@
 }
 
 .mondrian-button-group-item:disabled {
-  border-style: dashed;
+  outline: 3px double currentColor;
+  outline-offset: calc(-3px - var(--mondrian-grid-width));
+  font-weight: 400;
   cursor: not-allowed;
 }
 
@@ -87,5 +89,12 @@
     background-color: Highlight;
     color: HighlightText;
     forced-color-adjust: none;
+  }
+  .mondrian-button-group-item:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+  .mondrian-button-group-item:disabled[data-state='on'] {
+    color: HighlightText;
   }
 }

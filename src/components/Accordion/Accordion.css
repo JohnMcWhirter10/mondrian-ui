@@ -113,6 +113,9 @@
 }
 
 .mondrian-accordion-trigger[data-disabled] {
+  box-shadow: none;
+  outline: 3px double currentColor;
+  outline-offset: -3px;
   cursor: not-allowed;
 }
 
@@ -200,5 +203,8 @@
   .mondrian-accordion-trigger[data-state='open'] {
     box-shadow: none;
     border-left: 6px solid CanvasText;
+  }
+  .mondrian-accordion-trigger[data-disabled] {
+    color: GrayText;
   }
 }
