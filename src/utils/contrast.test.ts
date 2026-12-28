@@ -47,3 +47,39 @@ test('Toolbar reserves GrayText for forced colors', () => {
   expect(normal).not.toContain('GrayText');
   expect(forced).toContain('color: GrayText');
 });
+
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const contrastRatio = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+test('structural gray tokens pass WCAG AA in light and dark modes', () => {
+  const tokens = fs.readFileSync(
+    path.resolve(__dirname, '../themes/tokens.css'),
+    'utf8'
+  );
+  const block = (selector: string) =>
+    tokens.split(`${selector} {`)[1]?.split('}')[0] ?? '';
+  const value = (css: string, name: string) =>
+    css.match(new RegExp(`${name}:\\s*(#[0-9A-Fa-f]{6})`))?.[1] ?? '';
+
+  const light = block("[data-theme='light']");
+  const dark = block("[data-theme='dark']");
+
+  expect(contrastRatio(value(light, '--mondrian-text-muted'), '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+  expect(contrastRatio(value(light, '--mondrian-text-muted'), value(light, '--mondrian-surface-muted'))).toBeGreaterThanOrEqual(4.5);
+  expect(contrastRatio(value(light, '--mondrian-border-subtle'), '#FFFFFF')).toBeGreaterThanOrEqual(3);
+  expect(contrastRatio(value(light, '--mondrian-border-subtle'), value(light, '--mondrian-surface-muted'))).toBeGreaterThanOrEqual(3);
+
+  expect(contrastRatio(value(dark, '--mondrian-text-muted'), '#000000')).toBeGreaterThanOrEqual(4.5);
+  expect(contrastRatio(value(dark, '--mondrian-text-muted'), value(dark, '--mondrian-surface-muted'))).toBeGreaterThanOrEqual(4.5);
+  expect(contrastRatio(value(dark, '--mondrian-border-subtle'), '#000000')).toBeGreaterThanOrEqual(3);
+  expect(contrastRatio(value(dark, '--mondrian-border-subtle'), value(dark, '--mondrian-surface-muted'))).toBeGreaterThanOrEqual(3);
+});

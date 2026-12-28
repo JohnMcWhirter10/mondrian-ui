@@ -95,12 +95,13 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       },
 
       grid: {
-        lineWidth: '2px',
-        lineWidthHeavy: '5px',
+        lineWidth: '1px',
+        lineWidthHeavy: '3px',
+        lineWidthAccent: '2px',
       },
 
       typography: {
-        fontFamily: 'Helvetica, Arial, sans-serif',
+        fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
         fontSize: {
           tiny: '0.75rem',
           small: '0.875rem',
@@ -113,7 +114,10 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
       spacing: {
         small: '4px',
         medium: '8px',
+        regular: '12px',
         large: '16px',
+        xLarge: '24px',
+        xxLarge: '32px',
       },
 
       isDarkMode,

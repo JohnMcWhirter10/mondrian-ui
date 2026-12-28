@@ -40,6 +40,15 @@ describe('shared frame', () => {
   });
 });
 
+test('disabled InputOTP divides space equally inside the double rule', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'InputOTP/InputOTP.css'), 'utf8');
+  const cell = '.mondrian-input-otp:has(:disabled) .mondrian-input-otp-cell';
+  expect(ruleBody(css, cell)).toContain('flex: 1 1 0;');
+  expect(ruleBody(css, cell)).toContain('min-width: 0;');
+  expect(ruleBody(css, `${cell}:first-child`)).toContain('padding-left: 2px;');
+  expect(ruleBody(css, `${cell}:last-child`)).toContain('padding-right: 2px;');
+});
+
 test('Select keeps the bottom rule clear below the arrow', () => {
   const css = fs.readFileSync(path.join(componentsDir, 'Select/Select.css'), 'utf8');
   expect(ruleBody(css, '.mondrian-select-trigger::after')).not.toMatch(/content\s*:/);
@@ -119,5 +128,5 @@ test('component shadows never project to the left', () => {
 
 test.each(['Collapsible', 'Tabs'])('%s hover shadow falls down and right', (name) => {
   const css = fs.readFileSync(path.join(componentsDir, name, `${name}.css`), 'utf8');
-  expect(css).toMatch(/:hover[^{]*\{[^}]*box-shadow:\s*4px 4px 0 var\(--mondrian-shadow\)/);
+  expect(css).toMatch(/:hover[^{]*\{[^}]*box-shadow:\s*var\(--mondrian-shadow-offset\)\s+var\(--mondrian-shadow-offset\)\s+0 var\(--mondrian-shadow\)/);
 });

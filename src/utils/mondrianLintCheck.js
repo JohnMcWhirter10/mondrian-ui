@@ -30,6 +30,16 @@ const GUIDELINES = {
     '#3CB371', // Success green
   ],
 
+  // Structural De Stijl grays allowed as literals only in src/themes/tokens.css.
+  TOKENS_ONLY_GRAYS: [
+    '#F5F5F5',
+    '#171717',
+    '#888888',
+    '#777777',
+    '#595959',
+    '#B3B3B3',
+  ],
+
   // CSS Variable naming pattern
   CSS_VAR_PREFIX: '--mondrian-',
 
@@ -83,12 +93,17 @@ function checkCSSCompliance(directory) {
     const issues = [];
 
     // Check for hardcoded colors
+    const isTokensFile =
+      path.resolve(file) === path.resolve(__dirname, '../themes/tokens.css');
+    const allowedColors = isTokensFile
+      ? [...GUIDELINES.ALLOWED_COLORS, ...GUIDELINES.TOKENS_ONLY_GRAYS]
+      : GUIDELINES.ALLOWED_COLORS;
     const hardcodedColors = content.match(PATTERNS.HARDCODED_COLORS) || [];
     if (hardcodedColors.length > 0) {
       // Filter out allowed colors
       const disallowedColors = hardcodedColors.filter(
         (color) =>
-          !GUIDELINES.ALLOWED_COLORS.some((allowed) =>
+          !allowedColors.some((allowed) =>
             color.toLowerCase().includes(allowed.toLowerCase())
           )
       );

@@ -95,12 +95,12 @@
 
 /* Hard offset shadow only. No movement. */
 .mondrian-button:hover:not(:disabled, [aria-disabled='true']) {
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
+  box-shadow: var(--mondrian-shadow-offset) var(--mondrian-shadow-offset) 0 var(--mondrian-shadow);
 }
 
 /* Press-in: the button moves into its hover shadow, so the click is confirmed. */
 .mondrian-button:active:not(:disabled, [aria-disabled='true']) {
-  transform: translate(4px, 4px);
+  transform: translate(var(--mondrian-shadow-offset), var(--mondrian-shadow-offset));
   box-shadow: 0 0 0 var(--mondrian-shadow);
 }
 

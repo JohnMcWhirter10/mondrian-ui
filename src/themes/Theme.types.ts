@@ -37,6 +37,7 @@ export interface MondrianTheme {
     lineWidth: string;
     /** Heavier line used for horizontals and accent bars, as in the paintings. */
     lineWidthHeavy: string;
+    lineWidthAccent: string;
   };
 
   // Typography
@@ -55,7 +56,10 @@ export interface MondrianTheme {
   spacing: {
     small: string;
     medium: string;
+    regular: string;
     large: string;
+    xLarge: string;
+    xxLarge: string;
   };
 
   // Mode

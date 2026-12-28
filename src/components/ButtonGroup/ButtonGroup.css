@@ -64,7 +64,7 @@
 }
 
 .mondrian-button-group-item:hover:not(:disabled) {
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
+  box-shadow: var(--mondrian-shadow-offset) var(--mondrian-shadow-offset) 0 var(--mondrian-shadow);
   position: relative;
 }
 

@@ -231,7 +231,7 @@
 
 .mondrian-resizable-handle:hover .mondrian-resizable-grip,
 .mondrian-resizable-handle:focus-visible .mondrian-resizable-grip {
-  box-shadow: 4px 4px 0 var(--mondrian-shadow);
+  box-shadow: var(--mondrian-shadow-offset) var(--mondrian-shadow-offset) 0 var(--mondrian-shadow);
 }
 
 .mondrian-resizable-handle:focus-visible {
@@ -243,7 +243,7 @@
 .mondrian-resizable-handle[data-dragging] .mondrian-resizable-grip {
   background-color: var(--active);
   color: var(--on-active);
-  transform: translate(calc(-50% + 4px), calc(-50% + 4px));
+  transform: translate(calc(-50% + var(--mondrian-shadow-offset)), calc(-50% + var(--mondrian-shadow-offset)));
   box-shadow: 0 0 0 var(--mondrian-shadow);
 }
 
