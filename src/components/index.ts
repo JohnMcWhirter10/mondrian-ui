@@ -282,6 +282,9 @@ export type {
   TableCaptionProps,
 } from './Table/Table.types';
 
+export { Link } from './Link';
+export type { LinkProps } from './Link';
+
 export * from './icons';
 export type { IconProps } from './icons/icon.types';
 

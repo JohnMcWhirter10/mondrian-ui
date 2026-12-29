@@ -48,7 +48,7 @@ Exported from `mondrian-ui`:
 - **Disclosure:** `Accordion` parts, `Collapsible` parts
 - **Layout and surfaces:** `Box`, `Card` parts, `Grid`, `GridItem`, `Separator`, `AspectRatio`, `ScrollArea`, `Sidebar` parts, `Resizable` parts, `Empty` parts, `Table` parts
 - **Feedback:** `Toast` parts, `Alert` parts, `Badge`, `Loader`, `Progress`, `Skeleton`
-- **Content:** `Heading`, `Text`, `Kbd`, `Avatar` parts, `Breadcrumb` parts
+- **Content:** `Heading`, `Text`, `Link`, `Kbd`, `Avatar` parts, `Breadcrumb` parts
 - **Accessibility:** `SkipLink`, `VisuallyHidden`
 - **Icons:** `Square`, `SquareAlert`, `Plus`, `Dash`, `Check`, `Cross`, `Menu`, and the four `Mondrian*Arrow` icons
 

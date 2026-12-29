@@ -1,0 +1,26 @@
+.mondrian-link {
+  color: var(--mondrian-text);
+  text-decoration: underline;
+  text-decoration-thickness: var(--mondrian-grid-width);
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+
+.mondrian-link:hover {
+  text-decoration-thickness: var(--mondrian-grid-width-accent);
+}
+
+.mondrian-link:focus-visible {
+  outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
+  outline-offset: var(--mondrian-focus-offset);
+}
+
+@media (forced-colors: active) {
+  .mondrian-link {
+    color: LinkText;
+  }
+
+  .mondrian-link:focus-visible {
+    outline-color: Highlight;
+  }
+}
