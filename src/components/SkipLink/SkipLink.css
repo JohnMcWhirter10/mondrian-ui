@@ -1,0 +1,30 @@
+.mondrian-skip-link {
+  position: fixed;
+  z-index: 51;
+  inset-block-start: var(--mondrian-spacing-medium);
+  inset-inline-start: var(--mondrian-spacing-medium);
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 2 * var(--mondrian-spacing-medium));
+  overflow-wrap: anywhere;
+  padding: var(--mondrian-spacing-regular) var(--mondrian-spacing-large);
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
+  background: var(--mondrian-background);
+  color: var(--mondrian-text);
+  font: bold var(--mondrian-font-size-medium) var(--mondrian-font-family);
+  text-decoration: underline;
+}
+
+.mondrian-skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.mondrian-skip-link:focus {
+  outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
+  outline-offset: var(--mondrian-focus-offset);
+}
+
+@media (forced-colors: active) {
+  .mondrian-skip-link:focus {
+    outline-color: Highlight;
+  }
+}
