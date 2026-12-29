@@ -560,6 +560,9 @@ export type {
   SidebarWidth,
 } from './Sidebar/Sidebar.types';
 
+export { Timeline, TimelineItem } from './Timeline';
+export type { TimelineProps, TimelineItemProps } from './Timeline';
+
 export { Resizable, ResizablePanel, ResizableHandle } from './Resizable';
 export type {
   ResizableProps,
