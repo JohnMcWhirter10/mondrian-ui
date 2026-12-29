@@ -1,3 +1,5 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { render, screen } from '@testing-library/react';
 import {
   PLANE_THEMES,
@@ -17,6 +19,20 @@ describe('AspectRatio', () => {
 
     expect(screen.getByText('Content')).toBeInTheDocument();
     expect(container.firstElementChild).toHaveClass('mondrian-aspect-ratio');
+  });
+
+  test.each(['img', 'video'] as const)('sizes nested %s to cover the frame', (Media) => {
+    const { container } = render(
+      <>
+        <style>{readFileSync(join(__dirname, 'AspectRatio.css'), 'utf8')}</style>
+        <AspectRatio>
+          <Media />
+        </AspectRatio>
+      </>
+    );
+    expect(container.querySelector(Media)).toHaveStyle({
+      width: '100%', height: '100%', objectFit: 'cover',
+    });
   });
 
   test('defaults to a square ratio', () => {
