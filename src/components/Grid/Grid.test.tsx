@@ -32,6 +32,36 @@ describe('Grid', () => {
     );
   });
 
+  test('responsive columns use attributes without inline styles and reset on mode changes', () => {
+    const { rerender } = render(
+      <Grid data-testid="grid" columns={{ base: 1, md: 2, lg: 3 }} lines gap="large" />
+    );
+    const grid = screen.getByTestId('grid');
+    expect(grid).not.toHaveAttribute('style');
+    expect(grid).toHaveAttribute('data-cols-base', '1');
+    expect(grid).toHaveAttribute('data-cols-md', '2');
+    expect(grid).toHaveAttribute('data-cols-lg', '3');
+    expect(grid).toHaveClass('mondrian-grid-gap-none');
+
+    rerender(<Grid data-testid="grid" columns={{ base: 2, lg: 6 }} />);
+    expect(grid).not.toHaveAttribute('data-cols-md');
+    expect(grid).toHaveAttribute('data-cols-lg', '6');
+    rerender(<Grid data-testid="grid" columns="2fr 1fr" />);
+    expect(grid).not.toHaveAttribute('data-cols-base');
+    expect(grid).not.toHaveAttribute('data-cols-lg');
+    expect(grid.style.gridTemplateColumns).toBe('2fr 1fr');
+  });
+
+  test('each breakpoint maps counts 1–6 to equal CSS tracks', () => {
+    const css = fs.readFileSync(path.join(__dirname, 'Grid.css'), 'utf8');
+    expect(css).toContain('repeat(var(--mondrian-grid-columns), minmax(0, 1fr))');
+    for (const tier of ['base', 'md', 'lg']) {
+      for (let count = 1; count <= 6; count++) {
+        expect(css).toContain(`[data-cols-${tier}='${count}'] { --mondrian-grid-columns: ${count}; }`);
+      }
+    }
+  });
+
   test('applies gap classes', () => {
     const { rerender } = render(<Grid data-testid="grid" gap="small" />);
     expect(screen.getByTestId('grid')).toHaveClass('mondrian-grid-gap-small');

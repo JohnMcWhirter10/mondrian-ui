@@ -23,15 +23,24 @@ const Grid = React.forwardRef<HTMLDivElement, GridProps>(
       .filter(Boolean)
       .join(' ');
 
-    const gridStyle: React.CSSProperties = {
-      gridTemplateColumns:
-        typeof columns === 'number'
-          ? `repeat(${columns}, minmax(0, 1fr))`
-          : columns,
+    const isResponsive = typeof columns === 'object';
+    const responsive = isResponsive ? columns : undefined;
+    const gridStyle = isResponsive ? undefined : {
+      gridTemplateColumns: typeof columns === 'number'
+        ? `repeat(${columns}, minmax(0, 1fr))`
+        : columns,
     };
 
     return (
-      <div {...props} ref={ref} className={gridClassName} style={gridStyle}>
+      <div
+        {...props}
+        ref={ref}
+        className={gridClassName}
+        style={gridStyle}
+        data-cols-base={responsive?.base}
+        data-cols-md={responsive?.md}
+        data-cols-lg={responsive?.lg}
+      >
         {children}
       </div>
     );

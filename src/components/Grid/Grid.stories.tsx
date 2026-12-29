@@ -30,7 +30,7 @@ Grid arranges content without table semantics. By default, items are unlined and
     },
     columns: {
       control: 'text',
-      description: 'Column count, or a grid-template-columns value',
+      description: 'Column count, CSS template, or responsive counts at base, md and lg',
       table: { defaultValue: { summary: '12' } },
     },
     gap: {
@@ -53,6 +53,18 @@ export const Default: Story = {
       <GridItem span={4}>Span 4</GridItem>
       <GridItem span={3}>Span 3</GridItem>
       <GridItem span={9}>Span 9</GridItem>
+    </Grid>
+  ),
+};
+
+export const Responsive: Story = {
+  args: { columns: { base: 1, md: 2, lg: 3 }, lines: true, theme: 'blue' },
+  argTypes: { columns: { control: 'object' } },
+  render: (args) => (
+    <Grid {...args}>
+      {['Projects', 'Skills', 'Education', 'Experience', 'Studio', 'Contact'].map(label => (
+        <GridItem key={label}>{label}</GridItem>
+      ))}
     </Grid>
   ),
 };
