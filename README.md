@@ -128,6 +128,32 @@ Render `<DarkModeToggle>Dark mode</DarkModeToggle>` inside `ThemeProvider` to sw
 
 Use `theme`, `size` and, where supported, `activeTheme` instead of `className` or `style`. See the [contributor guide](AGENTS.md) for the rules.
 
+### Contrasting sections
+
+With `mondrian-ui/style.css` loaded, put `data-theme="dark"` or `data-theme="light"`
+on a section. The existing presets paint the section and scope background, muted
+surface, border, subtle border, text, muted text and focus together. A fixed
+preset needs no provider. To contrast with an existing provider, use its mode:
+
+```tsx
+const { theme } = useTheme();
+return (
+  <section data-theme={theme.isDarkMode ? 'light' : 'dark'}>
+    <h2>Education</h2>
+    <Accordion type="single" theme="neutral">{items}</Accordion>
+  </section>
+);
+```
+
+This changes CSS only, not the saved mode, React context or neighboring sections.
+Portals mounted under `body` inherit the page palette, not the trigger's section.
+See **Disclosure → Accordion → Contrasting Section** for keyboard and hover states.
+
+For custom brand colors, check actual foreground/background pairs on both normal
+and muted surfaces: at least 4.5:1 for normal and muted text, 3:1 for large text,
+control boundaries and focus indicators. Check link underlines, hover, expanded
+states and forced colors too. Two arbitrary colors cannot guarantee these ratios.
+
 ### Content Security Policy
 
 For `style-src-elem`, generate a fresh unpredictable nonce per HTML response. Include `'nonce-<value>'` in that response's policy and pass the same value to `<ScrollArea nonce={nonce}>`. Radix uses it on the viewport stylesheet, not the root element.

@@ -1,3 +1,4 @@
+import { useTheme } from '../../themes';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Accordion,
@@ -202,3 +203,30 @@ export const Dark: Story = {
   ...Default,
   globals: { mode: 'dark' },
 };
+
+function EducationSection() {
+  const { theme } = useTheme();
+  return (
+    <>
+      <section aria-label="Education" data-theme={theme.isDarkMode ? 'light' : 'dark'}
+        style={{ padding: 'var(--mondrian-spacing-large)' }}>
+        <h2>Education</h2>
+        <p style={{ color: 'var(--mondrian-text-muted)' }}>Design studies · 2020–2024</p>
+        <Accordion type="single" theme="neutral" defaultValue="studio" collapsible>
+          <AccordionItem value="studio">
+            <AccordionTrigger>Studio practice</AccordionTrigger>
+            <AccordionContent>Composition, proportion and color.</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="type">
+            <AccordionTrigger>Typography</AccordionTrigger>
+            <AccordionContent>Letterforms and editorial grids.</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+        <p><a href="#experience" style={{ color: 'inherit' }}>Jump to experience</a></p>
+      </section>
+      <h2 id="experience" tabIndex={-1}>Experience</h2>
+    </>
+  );
+}
+
+export const ContrastingSection = { render: EducationSection } satisfies Story;

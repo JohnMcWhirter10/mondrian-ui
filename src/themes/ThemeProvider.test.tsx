@@ -1,5 +1,6 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import { ContrastingSection } from '../components/Accordion/Accordion.stories';
 import { useTheme } from './ThemeContext';
 import { render, act } from '@testing-library/react';
 import { mockMatchMedia } from '../test-utils';
@@ -106,6 +107,25 @@ describe('ThemeProvider mode', () => {
       expect(styles.getPropertyValue('--mondrian-background')).toBe(color);
     }
   );
+
+  test.each(['light', 'dark'] as const)('contrasting section isolates its tokens on a %s page', mode => {
+    const saved = localStorage.getItem('mondrian-ui:dark-mode');
+    const { getByRole, getByText } = render(
+      <ThemeProvider mode={mode}><ContrastingSection.render /></ThemeProvider>
+    );
+    const section = getByRole('region', { name: 'Education' });
+    const adjacent = getByText('Experience');
+    expect(section).toHaveAttribute('data-theme', mode === 'light' ? 'dark' : 'light');
+    // jsdom doesn't inherit custom properties. Check the actual scope and local overrides.
+    expect(adjacent.closest('[data-theme]')).toBe(document.documentElement);
+    for (const token of ['background', 'surface-muted', 'border', 'border-subtle', 'text', 'text-muted', 'focus']) {
+      const name = `--mondrian-${token}`;
+      expect(getComputedStyle(section).getPropertyValue(name)).not.toBe('');
+      expect(getComputedStyle(adjacent).getPropertyValue(name)).toBe('');
+    }
+    expect(modeOnRoot()).toBe(mode);
+    expect(localStorage.getItem('mondrian-ui:dark-mode')).toBe(saved);
+  });
 
   test('system mode follows the OS preference', () => {
     mockMatchMedia(true);
