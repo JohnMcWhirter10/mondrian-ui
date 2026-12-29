@@ -41,7 +41,7 @@ Components never render their own labels. Put a `Label` beside the control and c
 
 Exported from `mondrian-ui`:
 
-- **Actions:** `Button`, `ButtonGroup` parts, `ToggleButton`, `Toolbar` parts, `DarkModeToggle`
+- **Actions:** `Button`, `ActionRow`, `ButtonGroup` parts, `ToggleButton`, `Toolbar` parts, `DarkModeToggle`
 - **Forms:** `Form`, `Input`, `InputGroup` parts, `InputOTP`, `PasswordInput`, `Textarea`, `DateField`, `TimeField`, `Checkbox`, `Toggle`, `RadioGroup`, `RadioItem`, `Select` parts, `Combobox`, `Slider`, `ColorPicker`, `Label`
 - **Overlays and menus:** `Dialog` parts (including `DialogHeader`, `DialogFooter`), `AlertDialog` parts, `Drawer` parts, `Popover` parts, `HoverCard` parts, `DropdownMenu` parts, `ContextMenu` parts, `Tooltip` parts
 - **Navigation:** `Menubar` parts, `NavigationMenu` parts, `Tabs` parts, `Pagination`

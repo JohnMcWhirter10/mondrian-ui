@@ -1,0 +1,17 @@
+.mondrian-action-row {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mondrian-spacing-regular);
+}
+
+.mondrian-action-row > * {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 370px) {
+  .mondrian-action-row > * {
+    flex-basis: 100%;
+  }
+}

@@ -2,6 +2,9 @@
 export { Button } from './Button/Button';
 export type { ButtonProps } from './Button/Button.types';
 
+export { ActionRow } from './ActionRow';
+export type { ActionRowProps } from './ActionRow';
+
 export { Combobox } from './Combobox';
 export type { ComboboxProps, ComboboxOption } from './Combobox';
 
