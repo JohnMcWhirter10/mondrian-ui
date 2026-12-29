@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event';
 import * as fs from 'fs';
 import * as path from 'path';
 import { render, screen, fireEvent, act } from '@testing-library/react';
@@ -38,6 +39,32 @@ const renderSidebar = (props: React.ComponentProps<typeof Sidebar> = {}) =>
   );
 
 describe('Sidebar', () => {
+  it('keeps the toggle focused and action links reachable after collapse', async () => {
+    const user = userEvent.setup();
+    render(
+      <Sidebar>
+        <SidebarHeader layout="actions">
+          <SidebarToggle />
+          <a href="/">Home</a>
+        </SidebarHeader>
+        <SidebarFooter layout="actions">
+          <a href="/cv.pdf" download>Download</a>
+        </SidebarFooter>
+      </Sidebar>
+    );
+    await user.tab();
+    const toggle = screen.getByRole('button', { name: 'Collapse sidebar' });
+    await user.keyboard('{Enter}');
+    expect(toggle).toHaveFocus();
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    for (const name of ['Home', 'Download']) {
+      await user.tab();
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveFocus();
+      expect(link.parentElement).toHaveAttribute('data-layout', 'actions');
+    }
+  });
+
   it('renders an aside landmark with expanded state by default', () => {
     renderSidebar();
     const aside = screen.getByRole('complementary', { name: 'Main' });

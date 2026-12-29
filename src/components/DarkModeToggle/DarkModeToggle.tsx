@@ -12,7 +12,7 @@ import './DarkModeToggle.css';
  * the switch sits inside its own label so no id is needed.
  */
 const DarkModeToggle = React.forwardRef<HTMLButtonElement, DarkModeToggleProps>(
-  ({ children, theme = 'yellow', ...props }, ref) => {
+  ({ children, iconOnly, theme = 'yellow', ...props }, ref) => {
     const { theme: current, setDarkMode } = useTheme();
 
     const handleChange = (on: boolean) => {
@@ -20,15 +20,20 @@ const DarkModeToggle = React.forwardRef<HTMLButtonElement, DarkModeToggleProps>(
       writeStoredDarkMode(on);
     };
 
+    const control = (
+      <Toggle
+        ref={ref}
+        theme={theme}
+        {...props}
+        checked={current.isDarkMode}
+        onCheckedChange={handleChange}
+      />
+    );
+    if (iconOnly) return control;
+
     return (
       <Label theme="neutral">
-        <Toggle
-          ref={ref}
-          theme={theme}
-          {...props}
-          checked={current.isDarkMode}
-          onCheckedChange={handleChange}
-        />
+        {control}
         <span className="mondrian-dark-mode-toggle-text">{children}</span>
       </Label>
     );

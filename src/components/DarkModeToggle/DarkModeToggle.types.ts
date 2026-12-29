@@ -4,9 +4,8 @@ import type { ToggleProps } from '../Toggle/Toggle.types';
 export type DarkModeToggleProps = Omit<
   ToggleProps,
   'checked' | 'defaultChecked' | 'onCheckedChange' | 'children'
-> & {
-  /**
-   * The visible text beside the switch, such as "Dark mode".
-   */
-  children: React.ReactNode;
-};
+> & (
+  | { iconOnly?: false; children: React.ReactNode }
+  /** Supply a stable name; the switch announces its checked state. */
+  | { iconOnly: true; 'aria-label': string; children?: never }
+);

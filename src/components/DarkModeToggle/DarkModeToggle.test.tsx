@@ -23,6 +23,19 @@ describe('DarkModeToggle', () => {
     ).toBeInTheDocument();
   });
 
+  test('keeps one named switch when the visible label is omitted', () => {
+    render(
+      <ThemeProvider mode="system">
+        <DarkModeToggle iconOnly aria-label="Dark mode" />
+      </ThemeProvider>
+    );
+    const control = screen.getByRole('switch');
+    expect(control).toHaveAccessibleName('Dark mode');
+    expect(control.closest('label')).toBeNull();
+    fireEvent.click(control);
+    expect(screen.getByRole('switch', { name: 'Dark mode', checked: true })).toBe(control);
+  });
+
   test('is off when the system prefers light', () => {
     renderToggle();
     expect(screen.getByRole('switch')).toHaveAttribute('aria-checked', 'false');

@@ -84,9 +84,14 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
 );
 Sidebar.displayName = 'Sidebar';
 
-const SidebarHeader = React.forwardRef<HTMLDivElement, SidebarSectionProps>(
-  (props, ref) => (
-    <div ref={ref} className="mondrian-sidebar-header" {...props} />
+type SidebarBarProps = SidebarSectionProps & {
+  /** Use named icon controls that can stack in the collapsed rail. */
+  layout?: 'text' | 'actions';
+};
+
+const SidebarHeader = React.forwardRef<HTMLDivElement, SidebarBarProps>(
+  ({ layout, ...props }, ref) => (
+    <div ref={ref} className="mondrian-sidebar-header" data-layout={layout} {...props} />
   )
 );
 SidebarHeader.displayName = 'SidebarHeader';
@@ -98,9 +103,9 @@ const SidebarContent = React.forwardRef<HTMLDivElement, SidebarSectionProps>(
 );
 SidebarContent.displayName = 'SidebarContent';
 
-const SidebarFooter = React.forwardRef<HTMLDivElement, SidebarSectionProps>(
-  (props, ref) => (
-    <div ref={ref} className="mondrian-sidebar-footer" {...props} />
+const SidebarFooter = React.forwardRef<HTMLDivElement, SidebarBarProps>(
+  ({ layout, ...props }, ref) => (
+    <div ref={ref} className="mondrian-sidebar-footer" data-layout={layout} {...props} />
   )
 );
 SidebarFooter.displayName = 'SidebarFooter';
