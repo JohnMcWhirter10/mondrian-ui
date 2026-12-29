@@ -1,0 +1,26 @@
+.mondrian-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mondrian-spacing-medium);
+  min-width: 0;
+  font-family: var(--mondrian-font-family);
+  color: var(--mondrian-text);
+  overflow-wrap: anywhere;
+}
+
+.mondrian-field-hint,
+.mondrian-field-error {
+  font-size: var(--mondrian-font-size-small);
+}
+
+.mondrian-field-error {
+  border-inline-start: var(--mondrian-grid-width-heavy) solid var(--mondrian-red);
+  padding-inline-start: var(--mondrian-spacing-medium);
+}
+
+@media (forced-colors: active) {
+  .mondrian-field-error {
+    border-inline-start-color: CanvasText;
+  }
+}
