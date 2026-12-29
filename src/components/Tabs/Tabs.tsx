@@ -13,10 +13,10 @@ import './Tabs.css';
 const Tabs = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Root>,
   TabsProps
->(({ theme = 'blue', ...props }, ref) => (
+>(({ theme = 'blue', variant, ...props }, ref) => (
   <TabsPrimitive.Root
     ref={ref}
-    className={`mondrian-tabs mondrian-tabs-${theme}`}
+    className={`mondrian-tabs mondrian-tabs-${theme}${variant === 'filter' ? ' mondrian-tabs-filter' : ''}`}
     {...props}
   />
 ));
