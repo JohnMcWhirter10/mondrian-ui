@@ -9,6 +9,8 @@ export type TabsProps = Omit<TabsPrimitive.TabsProps, 'className' | 'style'> & {
    * @default "blue"
    */
   theme?: TabsTheme;
+  /** Filter uses compact, equal horizontal tabs and an unframed panel. */
+  variant?: 'default' | 'filter';
 };
 
 export type TabsListProps = Omit<TabsPrimitive.TabsListProps, 'className' | 'style'>;

@@ -33,6 +33,22 @@ describe('Tabs', () => {
     expect(screen.getByRole('tabpanel')).toHaveTextContent('First panel');
   });
 
+  it('keeps filter selection, keyboard order and panel associations in Radix', async () => {
+    const user = userEvent.setup();
+    const { container } = renderTabs({ variant: 'filter' });
+    expect(container.firstChild).toHaveClass('mondrian-tabs-filter');
+    expect(container.firstChild).not.toHaveAttribute('variant');
+    await user.tab();
+    await user.keyboard('{ArrowRight}');
+    const selected = screen.getByRole('tab', { selected: true, name: 'Two' });
+    const panel = screen.getByRole('tabpanel', { name: 'Two' });
+    expect(selected).toHaveFocus();
+    expect(selected).toHaveAttribute('aria-controls', panel.id);
+    expect(panel).toHaveAttribute('aria-labelledby', selected.id);
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { selected: true, name: 'One' })).toHaveFocus();
+  });
+
   it('renders only the active panel', () => {
     renderTabs();
     expect(screen.getByText('First panel')).toBeInTheDocument();

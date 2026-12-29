@@ -108,7 +108,36 @@
   outline-offset: var(--mondrian-focus-offset);
 }
 
+.mondrian-tabs-filter > .mondrian-tabs-list[data-orientation='horizontal'] {
+  container-type: inline-size;
+}
+
+.mondrian-tabs-filter > .mondrian-tabs-list[data-orientation='horizontal'] > .mondrian-tabs-trigger {
+  flex-basis: 0;
+  padding: var(--mondrian-spacing-small);
+  font-size: var(--mondrian-font-size-small);
+}
+
+/* Two per row, sharing the list's existing single seam. */
+@container (max-width: 28rem) {
+  .mondrian-tabs-filter > .mondrian-tabs-list[data-orientation='horizontal'] > .mondrian-tabs-trigger {
+    flex-basis: calc(50% - var(--mondrian-grid-width));
+  }
+}
+
+.mondrian-tabs.mondrian-tabs-filter > .mondrian-tabs-content {
+  border: 0;
+  padding: 0;
+}
+
+.mondrian-tabs-filter {
+  gap: var(--mondrian-spacing-regular);
+}
+
 @media (forced-colors: active) {
+  .mondrian-tabs-filter > .mondrian-tabs-list > .mondrian-tabs-trigger:focus-visible {
+    outline-color: currentColor;
+  }
   .mondrian-tabs-list {
     forced-color-adjust: none;
     background-color: CanvasText;
