@@ -1,17 +1,13 @@
 import * as React from 'react';
+import type { ComponentTheme } from '../../themes';
 
-/**
- * Primary planes plus the noncolor case.
- * Green is reserved for success semantics on other components.
- */
-export type BadgeTheme = 'blue' | 'neutral' | 'red' | 'yellow';
+export type BadgeTheme = ComponentTheme;
 
 export interface BadgeProps
   extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'className' | 'style'> {
   /**
    * The single color plane behind the label.
-   * Red, blue, and yellow are primary planes. Neutral is black on white
-   * in both modes, held by a black grid line of one weight.
+   * Reserve green for confirmed success. Neutral follows the current mode.
    * @default "blue"
    */
   theme?: BadgeTheme;
