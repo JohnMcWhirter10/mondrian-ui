@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { DarkModeToggle } from '../DarkModeToggle';
+import { Link } from '../Link';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Sidebar,
@@ -38,7 +40,7 @@ const meta: Meta<typeof Sidebar> = {
   },
   decorators: [
     (Story) => (
-      <div style={{ height: 560, display: 'flex' }}>
+      <div style={{ height: 'min(560px, 100dvh)', display: 'flex' }}>
         <Story />
       </div>
     ),
@@ -82,6 +84,36 @@ const Template = (args: React.ComponentProps<typeof Sidebar>) => (
 );
 
 export const Default: Story = { render: (args) => <Template {...args} /> };
+
+/** Use named icon links in action sections. Put the toggle first so collapsing
+ * keeps focus on it and the next Tab reaches Home. Text sections stay the default. */
+export const Actions: Story = {
+  render: (args) => (
+    <Sidebar aria-label="Portfolio" {...args}>
+      <SidebarHeader layout="actions">
+        <SidebarToggle />
+        <Link href="#home" aria-label="Home">
+          <Glyph d="M2 2h16v16H2zM8 2v16M8 12h10" />
+        </Link>
+      </SidebarHeader>
+      <SidebarContent>
+        {['About', 'Work', 'Skills', 'Experience', 'Education', 'Awards', 'Writing', 'Contact'].map(
+          (section, index) => (
+            <SidebarItem key={section} asChild icon={<strong>{index + 1}</strong>}>
+              <a href={`#${section.toLowerCase()}`}>{section}</a>
+            </SidebarItem>
+          )
+        )}
+      </SidebarContent>
+      <SidebarFooter layout="actions">
+        <Link href="data:text/plain,Portfolio" download="portfolio.txt" aria-label="Download">
+          <Glyph d="M10 2v10M6 9v3h8V9M2 13v5h16v-5" />
+        </Link>
+        <DarkModeToggle iconOnly aria-label="Dark mode" />
+      </SidebarFooter>
+    </Sidebar>
+  ),
+};
 
 export const SectionLink: Story = {
   render: () => (

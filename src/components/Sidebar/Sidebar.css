@@ -77,24 +77,24 @@
     calc(var(--rail-axis) - 14px - var(--mondrian-spacing-small));
 }
 
-.mondrian-sidebar-header > :not(.mondrian-sidebar-toggle) {
+.mondrian-sidebar-header:where(:not([data-layout='actions'])) > :not(.mondrian-sidebar-toggle) {
   flex: 1 1 0;
   text-indent: var(--mondrian-spacing-small);
 }
 
 .mondrian-sidebar-collapsed
-  .mondrian-sidebar-header
+  .mondrian-sidebar-header:where(:not([data-layout='actions']))
   > :not(.mondrian-sidebar-toggle) {
   /* Pushed past the strip's edge so no stub of the title shows. */
   text-indent: var(--rail-inner);
 }
 
-.mondrian-sidebar-header .mondrian-sidebar-toggle {
+.mondrian-sidebar-header:where(:not([data-layout='actions'])) .mondrian-sidebar-toggle {
   margin-left: var(--mondrian-spacing-small);
 }
 
 /* Footer is for text. It starts right of the gutter, in line with labels. */
-.mondrian-sidebar-footer {
+.mondrian-sidebar-footer:where(:not([data-layout='actions'])) {
   padding: var(--mondrian-spacing-medium) var(--mondrian-spacing-medium)
     var(--mondrian-spacing-medium) var(--rail-inner);
   overflow: hidden;
@@ -109,6 +109,30 @@
 .mondrian-sidebar-footer {
   margin-top: auto;
   border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
+}
+
+/* Keep every action mounted and leave room for keyboard focus in the rail. */
+.mondrian-sidebar-header[data-layout='actions'],
+.mondrian-sidebar-footer[data-layout='actions'] {
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  /* Leave room for a full 44px navigation row in a 240px rail. */
+  gap: var(--mondrian-spacing-medium);
+  padding: var(--mondrian-spacing-medium) 0;
+}
+
+.mondrian-sidebar > [data-layout='actions'] > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* A 48px switch leaves less than 4px per side inside the rail. */
+.mondrian-sidebar > [data-layout='actions'] > [role='switch']:focus-visible {
+  outline-offset: 0;
 }
 
 .mondrian-sidebar-content {
@@ -221,7 +245,7 @@
   white-space: nowrap;
 }
 
-.mondrian-sidebar-header > :not(.mondrian-sidebar-toggle),
+.mondrian-sidebar-header:where(:not([data-layout='actions'])) > :not(.mondrian-sidebar-toggle),
 .mondrian-sidebar-group-label {
   min-width: 0;
   overflow: hidden;

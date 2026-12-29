@@ -37,16 +37,20 @@ type Story = StoryObj<typeof DarkModeToggle>;
 
 export const Default: Story = {};
 
+export const IconOnly: Story = {
+  render: () => <DarkModeToggle iconOnly aria-label="Dark mode" />,
+};
+
 export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <DarkModeToggle {...args} size="sm">
+      <DarkModeToggle {...args} iconOnly={false} size="sm">
         Small
       </DarkModeToggle>
-      <DarkModeToggle {...args} size="default">
+      <DarkModeToggle {...args} iconOnly={false} size="default">
         Default
       </DarkModeToggle>
-      <DarkModeToggle {...args} size="lg">
+      <DarkModeToggle {...args} iconOnly={false} size="lg">
         Large
       </DarkModeToggle>
     </div>
@@ -61,7 +65,7 @@ export const Themes: Story = {
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       {(['yellow', 'blue', 'red', 'neutral'] as const).map((theme) => (
-        <DarkModeToggle key={theme} {...args} theme={theme}>
+        <DarkModeToggle key={theme} {...args} iconOnly={false} theme={theme}>
           Dark mode ({theme})
         </DarkModeToggle>
       ))}
