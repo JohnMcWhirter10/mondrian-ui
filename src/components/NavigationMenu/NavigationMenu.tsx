@@ -75,8 +75,8 @@ NavigationMenuContent.displayName = 'NavigationMenuContent';
 const NavigationMenuLink = React.forwardRef<
   React.ElementRef<typeof P.Link>,
   NavigationMenuLinkProps
->((props, ref) => (
-  <P.Link className="mondrian-navigation-menu-link" ref={ref} {...props} />
+>(({ variant, ...props }, ref) => (
+  <P.Link className="mondrian-navigation-menu-link" data-variant={variant} ref={ref} {...props} />
 ));
 NavigationMenuLink.displayName = 'NavigationMenuLink';
 

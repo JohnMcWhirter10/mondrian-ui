@@ -49,6 +49,8 @@ export type SidebarItemProps = Omit<
 > & {
   /** Icon shown in both states. Decorative: the label names the item. */
   icon?: React.ReactNode;
+  /** Fill the active link instead of marking only its edge. */
+  variant?: 'default' | 'filled';
   /**
    * Marks the current page. Sets `aria-current="page"`.
    * @default false

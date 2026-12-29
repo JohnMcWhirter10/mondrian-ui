@@ -134,7 +134,7 @@ const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
 SidebarGroup.displayName = 'SidebarGroup';
 
 const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>(
-  ({ icon, active = false, asChild = false, children, ...props }, ref) => {
+  ({ icon, variant, active = false, asChild = false, children, ...props }, ref) => {
     const Comp = asChild ? Slot : 'button';
     const { collapsed } = React.useContext(SidebarContext);
     const child = asChild
@@ -155,6 +155,7 @@ const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>(
       <Comp
         ref={ref}
         className="mondrian-sidebar-item"
+        data-variant={variant}
         title={collapsed && typeof label === 'string' ? label : undefined}
         aria-current={active ? 'page' : undefined}
         data-active={active ? '' : undefined}

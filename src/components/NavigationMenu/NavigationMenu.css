@@ -90,6 +90,14 @@
   outline-offset: calc(var(--mondrian-focus-width) * -1);
 }
 
+.mondrian-navigation-menu .mondrian-navigation-menu-link[data-active][data-variant='filled'] {
+  background-color: var(--plane);
+  color: var(--on-plane);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline-color: currentColor;
+}
+
 .mondrian-navigation-menu-caret {
   display: inline-flex;
   width: 16px;
@@ -223,8 +231,14 @@
     border-block-color: Canvas;
   }
   .mondrian-navigation-menu-trigger[data-state='open'],
-  .mondrian-navigation-menu-link[data-active] {
+  .mondrian-navigation-menu-link[data-active]:where(:not([data-variant='filled'])) {
     border-bottom-color: Highlight;
     outline: 2px solid Highlight;
+  }
+  .mondrian-navigation-menu .mondrian-navigation-menu-link[data-active][data-variant='filled'] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    border-block-color: Highlight;
   }
 }

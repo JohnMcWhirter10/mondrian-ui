@@ -22,6 +22,9 @@ export type NavigationMenuListProps = NoClass<P.NavigationMenuListProps>;
 export type NavigationMenuItemProps = NoClass<P.NavigationMenuItemProps>;
 export type NavigationMenuTriggerProps = NoClass<P.NavigationMenuTriggerProps>;
 export type NavigationMenuContentProps = NoClass<P.NavigationMenuContentProps>;
-export type NavigationMenuLinkProps = NoClass<P.NavigationMenuLinkProps>;
+export type NavigationMenuLinkProps = NoClass<P.NavigationMenuLinkProps> & {
+  /** Fill the active link instead of marking only its edge. */
+  variant?: 'default' | 'filled';
+};
 export type NavigationMenuViewportProps =
   NoClass<P.NavigationMenuViewportProps>;
