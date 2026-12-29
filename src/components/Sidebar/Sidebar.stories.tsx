@@ -83,6 +83,19 @@ const Template = (args: React.ComponentProps<typeof Sidebar>) => (
 
 export const Default: Story = { render: (args) => <Template {...args} /> };
 
+export const SectionLink: Story = {
+  render: () => (
+    <Sidebar aria-label="Sections">
+      <SidebarHeader><SidebarToggle /></SidebarHeader>
+      <SidebarContent>
+        <SidebarItem asChild active icon={<Glyph d="M3 3h14v14H3z" />}>
+          <a href="#about" aria-current="location">About</a>
+        </SidebarItem>
+      </SidebarContent>
+    </Sidebar>
+  ),
+};
+
 export const Collapsed: Story = {
   args: { defaultCollapsed: true },
   render: (args) => <Template {...args} />,

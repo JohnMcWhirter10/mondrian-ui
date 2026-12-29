@@ -132,28 +132,31 @@ const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>(
   ({ icon, active = false, asChild = false, children, ...props }, ref) => {
     const Comp = asChild ? Slot : 'button';
     const { collapsed } = React.useContext(SidebarContext);
+    const child = asChild
+      ? React.Children.only(children as React.ReactElement<React.PropsWithChildren>)
+      : null;
+    const label = child ? child.props.children : children;
+    const content = (
+      <>
+        {icon && (
+          <span className="mondrian-sidebar-item-icon" aria-hidden="true">
+            {icon}
+          </span>
+        )}
+        <span className="mondrian-sidebar-item-label">{label}</span>
+      </>
+    );
     return (
       <Comp
         ref={ref}
         className="mondrian-sidebar-item"
-        title={collapsed && typeof children === 'string' ? children : undefined}
+        title={collapsed && typeof label === 'string' ? label : undefined}
         aria-current={active ? 'page' : undefined}
         data-active={active ? '' : undefined}
         {...(asChild ? {} : { type: 'button' })}
         {...props}
       >
-        {asChild ? (
-          children
-        ) : (
-          <>
-            {icon && (
-              <span className="mondrian-sidebar-item-icon" aria-hidden="true">
-                {icon}
-              </span>
-            )}
-            <span className="mondrian-sidebar-item-label">{children}</span>
-          </>
-        )}
+        {child ? React.cloneElement(child, undefined, content) : content}
       </Comp>
     );
   }

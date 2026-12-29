@@ -138,6 +138,31 @@ describe('Sidebar', () => {
     expect(link).toHaveAttribute('aria-current', 'page');
   });
 
+  it('keeps a slotted link named, labelled and actionable in the icon rail', () => {
+    const onClick = jest.fn();
+    const ref = { current: null };
+    render(
+      <Sidebar width="icon">
+        <SidebarItem asChild active icon="1">
+          <a href="#about" onClick={onClick} ref={ref}>About</a>
+        </SidebarItem>
+        <SidebarItem asChild>
+          <a href="#projects" title="View projects">Projects</a>
+        </SidebarItem>
+      </Sidebar>
+    );
+    const link = screen.getByRole('link', { name: 'About' });
+    expect(screen.getByText('About')).toHaveClass('mondrian-sidebar-item-label');
+    expect(screen.getByText('1')).toHaveAttribute('aria-hidden', 'true');
+    expect(link).toHaveAttribute('title', 'About');
+    expect(link).toHaveAttribute('href', '#about');
+    expect(link).toHaveAttribute('aria-current', 'page');
+    expect(ref.current).toBe(link);
+    fireEvent.click(link);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('title', 'View projects');
+  });
+
   describe('width', () => {
     it('icon width is always collapsed and has no toggle', () => {
       renderSidebar({ width: 'icon', collapsed: false });
