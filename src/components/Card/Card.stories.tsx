@@ -4,9 +4,12 @@ import {
   CardHeader,
   CardFooter,
   CardTitle,
+  CardPrimaryAction,
   CardDescription,
   CardContent,
 } from './Card';
+import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from '../Dialog';
+import { Link } from '../Link';
 import { Button } from '../Button/Button';
 import { Check, Cross } from '../icons';
 import { Box } from '../Box/Box';
@@ -72,6 +75,50 @@ export const Default: Story = {
       </CardFooter>
     </Card>
   ),
+};
+
+const artwork = `data:image/svg+xml,${encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96">
+    <path fill="#FFFFFF" d="M0 0h360v96H0z"/>
+    <path fill="#D42029" d="M0 0h92v96H0z"/>
+    <path fill="#FFDE03" d="M276 58h84v38h-84z"/>
+    <path stroke="#000000" stroke-width="4" d="M92 0v96M276 0v96M92 58h268"/>
+  </svg>`)}`;
+
+const ProjectCard = ({ withLink, ...args }: React.ComponentProps<typeof Card> & { withLink: boolean }) => (
+  <Dialog>
+    <Card {...args}>
+      <img src={artwork} width="100%" alt="" />
+      <CardHeader>
+        <CardTitle>
+          <DialogTrigger asChild>
+            <CardPrimaryAction>Explore the geometric print collection</CardPrimaryAction>
+          </DialogTrigger>
+        </CardTitle>
+        <CardDescription>Published · A catalogue of geometric studies.</CardDescription>
+      </CardHeader>
+      {withLink && <CardFooter><Link href="#source">View source</Link></CardFooter>}
+    </Card>
+    <DialogContent>
+      <DialogTitle>Print collection</DialogTitle>
+      <DialogDescription>Six studies in red, white and yellow.</DialogDescription>
+    </DialogContent>
+  </Dialog>
+);
+
+/** Place one primary action in the title. The image and summary share its hit
+ * area. Keep independent links in the footer, after the title. */
+export const PrimaryAction: Story = {
+  render: (args) => (
+    <>
+      <ProjectCard {...args} withLink />
+      <p id="source" tabIndex={-1}>Source: Studio archive</p>
+    </>
+  ),
+};
+
+export const PrimaryActionWithoutLink: Story = {
+  render: (args) => <ProjectCard {...args} withLink={false} />,
 };
 
 export const Red: Story = {

@@ -1,4 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Dialog, DialogTrigger, DialogContent, DialogTitle } from '../Dialog';
 import {
   PLANE_THEMES_WITH_GREEN,
   itAppliesThemeClasses,
@@ -9,12 +11,46 @@ import {
   Card,
   CardHeader,
   CardTitle,
+  CardPrimaryAction,
   CardDescription,
   CardContent,
   CardFooter,
 } from './Card';
 
 describe('Card', () => {
+  test.each(['{Enter}', ' '])('opens with %s and restores focus without nesting the link', async (key) => {
+    const user = userEvent.setup();
+    render(
+      <Dialog>
+        <Card>
+          <CardTitle>
+            <DialogTrigger asChild>
+              <CardPrimaryAction>Studio archive</CardPrimaryAction>
+            </DialogTrigger>
+          </CardTitle>
+          <CardFooter><a href="#source">Source</a></CardFooter>
+        </Card>
+        <DialogContent aria-describedby={undefined}>
+          <DialogTitle>Details</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    );
+    const trigger = screen.getByRole('button', { name: 'Studio archive' });
+    const link = screen.getByRole('link', { name: 'Source' });
+    expect(trigger).toHaveAttribute('type', 'button');
+    expect(trigger).not.toHaveClass('mondrian-dialog-trigger');
+    expect(trigger).not.toContainElement(link);
+    await user.tab();
+    await user.keyboard(key);
+    expect(screen.getByRole('dialog')).toBeVisible();
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await user.tab();
+    expect(link).toHaveFocus();
+    await user.click(link);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   test('renders the card with default props', () => {
     render(
       <Card data-testid="card">

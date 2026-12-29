@@ -4,6 +4,7 @@ import {
   CardHeaderProps,
   CardFooterProps,
   CardTitleProps,
+  CardPrimaryActionProps,
   CardDescriptionProps,
   CardContentProps,
 } from './Card.types';
@@ -47,6 +48,18 @@ const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
 );
 CardTitle.displayName = 'CardTitle';
 
+/** Place one inside CardTitle, optionally wrapped by DialogTrigger asChild.
+ * Keep independent controls in CardFooter, outside the button. */
+const CardPrimaryAction = React.forwardRef<HTMLButtonElement, CardPrimaryActionProps>(
+  (props, ref) => (
+    <button {...props} ref={ref} type="button" className="mondrian-card-primary-action">
+      {props.children}
+      <span aria-hidden="true" className="mondrian-card-hit-area" />
+    </button>
+  )
+);
+CardPrimaryAction.displayName = 'CardPrimaryAction';
+
 const CardDescription = React.forwardRef<
   HTMLParagraphElement,
   CardDescriptionProps
@@ -79,6 +92,7 @@ export {
   Card,
   CardHeader,
   CardTitle,
+  CardPrimaryAction,
   CardDescription,
   CardContent,
   CardFooter,

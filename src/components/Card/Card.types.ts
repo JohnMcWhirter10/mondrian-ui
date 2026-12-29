@@ -27,6 +27,11 @@ export interface CardFooterProps
 export interface CardTitleProps
   extends Omit<React.HTMLAttributes<HTMLHeadingElement>, 'className' | 'style'> {}
 
+export type CardPrimaryActionProps = Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  'className' | 'style' | 'type'
+>;
+
 export interface CardDescriptionProps
   extends Omit<React.HTMLAttributes<HTMLParagraphElement>, 'className' | 'style'> {}
 
