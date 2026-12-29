@@ -71,3 +71,20 @@ test('Card footer actions can wrap with a spacing token between them', () => {
   expect(footer).toContain('flex-wrap: wrap');
   expect(footer).toContain('gap: var(--mondrian-spacing-medium)');
 });
+
+test('flat interaction is opt-in and protects disabled and selected controls', () => {
+  const tokens = fs.readFileSync(path.join(__dirname, '../themes/tokens.css'), 'utf8');
+  const scope = "[data-mondrian-interaction='flat']";
+  expect(tokens).toContain(`${scope} {\n  --mondrian-shadow-offset: 0px;`);
+  const rules = tokens.split(scope).slice(2);
+  expect(rules.join('')).toMatch(/:hover[^{]*\{\s*box-shadow: inset/);
+  expect(rules.join('')).toMatch(/:active[^{]*\{\s*box-shadow: inset/);
+  expect(tokens).toMatch(/forced-colors: active[^}]*underline double/);
+  for (const rule of rules) {
+    const [selector, body] = rule.split('}')[0].split('{');
+    expect(selector).toContain(":not(:disabled, [aria-disabled='true'])");
+    expect(selector).toContain(":not([data-state='active'])");
+    if (selector.includes('):hover')) expect(selector).toContain(":not([aria-pressed='true']):not(:active)");
+    expect(body).not.toMatch(/outline:|box-shadow: none/);
+  }
+});

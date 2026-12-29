@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from './Button';
+import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from '../Dialog';
+import { Input } from '../Input';
+import { Textarea } from '../Textarea';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '../Tabs';
 
 // Define the component metadata for Storybook
 const meta: Meta<typeof Button> = {
@@ -110,3 +114,36 @@ export const Dark: Story = {
 };
 
 export const Default: Story = { args: { children: 'Save' } };
+
+export const FlatInteractions: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 16rem), 1fr))', gap: 24 }}>
+      {['Default', 'Flat'].map((mode) => (
+        <section key={mode} data-mondrian-interaction={mode === 'Flat' ? 'flat' : undefined}
+          style={{ display: 'grid', gap: 16, minWidth: 0 }}>
+          <strong>{mode}</strong>
+          <Button>Save</Button>
+          <Button disabled>Unavailable</Button>
+          <Dialog>
+            <DialogTrigger>Preview</DialogTrigger>
+            <DialogContent>
+              <DialogTitle>Preview</DialogTitle>
+              <DialogDescription>Check your project before saving.</DialogDescription>
+            </DialogContent>
+          </Dialog>
+          <Input aria-label={`${mode} project`} placeholder="Project" />
+          <Textarea aria-label={`${mode} notes`} placeholder="Notes" />
+          <Tabs defaultValue="all">
+            <TabsList aria-label={`${mode} projects`}>
+              <TabsTrigger value="all">All</TabsTrigger>
+              <TabsTrigger value="live">Live</TabsTrigger>
+            </TabsList>
+            <TabsContent value="all">All projects</TabsContent>
+            <TabsContent value="live">Live projects</TabsContent>
+          </Tabs>
+        </section>
+      ))}
+    </div>
+  ),
+};
