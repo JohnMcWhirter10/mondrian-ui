@@ -36,6 +36,10 @@
   border-left-width: 0;
 }
 
+.mondrian-dialog-content[data-side] > .mondrian-dialog-close:focus-visible {
+  outline-offset: calc(-1 * var(--mondrian-focus-width));
+}
+
 /* Body fills the column and scrolls; no height math to keep in sync */
 .mondrian-dialog-content[data-side] {
   display: flex;
