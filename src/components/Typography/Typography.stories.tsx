@@ -10,7 +10,7 @@ const meta: Meta<typeof Heading> = {
     docs: {
       description: {
         component: `
-\`Heading\` and \`Text\` use the theme type scale, set in Helvetica or Arial from \`--mondrian-font-family\`.
+\`Heading\` and \`Text\` use the theme type scale, set by \`--mondrian-font-family\`.
 
 \`level\` picks the scale step. \`as\` picks the element, so visual level and document outline stay separate.
         `,
@@ -53,6 +53,18 @@ export default meta;
 type Story = StoryObj<typeof Heading>;
 
 export const Default: Story = {};
+
+export const Editorial: Story = {
+  render: () => (
+    <article style={{ containerType: 'inline-size', display: 'grid', gap: 'var(--mondrian-spacing-large)' }}>
+      <Text variant="eyebrow">Independent designer</Text>
+      <Heading level={1} size="display" rule={false}>Alexandra van der Westhuizen</Heading>
+      <Heading level={2} size="section" index="01" theme="blue">Selected work</Heading>
+      <Heading level={3}>Civic wayfinding</Heading>
+      <Text variant="muted">Rotterdam · 2026</Text>
+    </article>
+  ),
+};
 
 export const HeadingScale: Story = {
   render: () => (
