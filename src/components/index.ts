@@ -285,6 +285,9 @@ export type {
 export * from './icons';
 export type { IconProps } from './icons/icon.types';
 
+export { SkipLink } from './SkipLink';
+export type { SkipLinkProps } from './SkipLink';
+
 export { VisuallyHidden } from './VisuallyHidden';
 export type { VisuallyHiddenProps } from './VisuallyHidden/VisuallyHidden.types';
 

@@ -49,7 +49,7 @@ Exported from `mondrian-ui`:
 - **Layout and surfaces:** `Box`, `Card` parts, `Grid`, `GridItem`, `Separator`, `AspectRatio`, `ScrollArea`, `Sidebar` parts, `Resizable` parts, `Empty` parts, `Table` parts
 - **Feedback:** `Toast` parts, `Alert` parts, `Badge`, `Loader`, `Progress`, `Skeleton`
 - **Content:** `Heading`, `Text`, `Kbd`, `Avatar` parts, `Breadcrumb` parts
-- **Accessibility:** `VisuallyHidden`
+- **Accessibility:** `SkipLink`, `VisuallyHidden`
 - **Icons:** `Square`, `SquareAlert`, `Plus`, `Dash`, `Check`, `Cross`, `Menu`, and the four `Mondrian*Arrow` icons
 
 Each component's props are documented in Storybook (`npm run storybook`).
