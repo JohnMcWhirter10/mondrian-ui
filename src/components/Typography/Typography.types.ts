@@ -38,6 +38,15 @@ export interface HeadingProps
    */
   as?: HeadingElement;
 
+  /** Override the visual scale without changing the document outline. */
+  size?: 'display' | 'section';
+
+  /** Decorative section marker, excluded from the accessible name. */
+  index?: string | number;
+
+  /** Show the accent above the heading. Defaults to true. */
+  rule?: boolean;
+
   /**
    * Color of the heavy accent bar above the heading. The text itself is
    * always black (white in dark mode). Neutral draws a black bar.
@@ -59,4 +68,7 @@ export interface TextProps
    * @default "small"
    */
   size?: TextSize;
+
+  /** Editorial label or secondary copy, independent of size. */
+  variant?: 'eyebrow' | 'muted';
 }

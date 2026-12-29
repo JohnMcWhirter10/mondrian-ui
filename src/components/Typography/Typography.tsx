@@ -3,18 +3,25 @@ import { HeadingProps, TextProps } from './Typography.types';
 import './Typography.css';
 
 const Heading = React.forwardRef<HTMLHeadingElement, HeadingProps>(
-  ({ level = 2, as, theme = 'neutral', children, ...props }, ref) => {
+  ({ level = 2, as, theme = 'neutral', size, index, rule = true, children, ...props }, ref) => {
     const tag: string = as ?? `h${level}`;
     const headingClassName = [
       'mondrian-heading',
       `mondrian-heading-${level}`,
       `mondrian-heading-${theme}`,
-    ].join(' ');
+      size && `mondrian-heading-${size}`,
+      !rule && 'mondrian-heading-no-rule',
+    ].filter(Boolean).join(' ');
 
     return React.createElement(
       tag,
       { ref, className: headingClassName, ...props },
-      children
+      index == null ? children : (
+        <>
+          <span className="mondrian-heading-index" aria-hidden="true">{index}</span>
+          {children}
+        </>
+      )
     );
   }
 );
@@ -22,8 +29,12 @@ const Heading = React.forwardRef<HTMLHeadingElement, HeadingProps>(
 Heading.displayName = 'Heading';
 
 const Text = React.forwardRef<HTMLElement, TextProps>(
-  ({ as = 'p', size = 'small', children, ...props }, ref) => {
-    const textClassName = ['mondrian-text', `mondrian-text-${size}`].join(' ');
+  ({ as = 'p', size = 'small', variant, children, ...props }, ref) => {
+    const textClassName = [
+      'mondrian-text',
+      `mondrian-text-${size}`,
+      variant && `mondrian-text-${variant}`,
+    ].filter(Boolean).join(' ');
 
     return React.createElement(
       as,

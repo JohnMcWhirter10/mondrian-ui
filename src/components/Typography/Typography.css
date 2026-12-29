@@ -98,6 +98,44 @@
   font-size: var(--mondrian-font-size-large);
 }
 
+/* Scale with the nearest inline-size container, otherwise the viewport. */
+.mondrian-heading-display {
+  font-size: clamp(2rem, 8cqi, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.mondrian-heading-section {
+  font-size: clamp(1.5rem, 4cqi, 2.5rem);
+  line-height: 1.15;
+}
+
+.mondrian-heading-no-rule {
+  padding-top: 0;
+}
+
+.mondrian-heading-no-rule::before {
+  content: none;
+}
+
+.mondrian-heading-index {
+  margin-inline-end: var(--mondrian-spacing-medium);
+  font-size: var(--mondrian-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.mondrian-text-eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.mondrian-heading-index,
+.mondrian-text-muted {
+  color: var(--mondrian-text-muted);
+}
+
 @media (forced-colors: active) {
   .mondrian-heading::before {
     forced-color-adjust: none;
