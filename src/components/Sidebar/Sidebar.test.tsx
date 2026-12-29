@@ -1,4 +1,5 @@
 import userEvent from '@testing-library/user-event';
+import { Drawer, DrawerContent, DrawerTitle } from '../Drawer';
 import * as fs from 'fs';
 import * as path from 'path';
 import { render, screen, fireEvent, act } from '@testing-library/react';
@@ -39,6 +40,38 @@ const renderSidebar = (props: React.ComponentProps<typeof Sidebar> = {}) =>
   );
 
 describe('Sidebar', () => {
+  it('leaves drawer dismissal to the host when a filled anchor is activated', async () => {
+    const user = userEvent.setup();
+    render(
+      <Drawer defaultOpen>
+        <DrawerContent aria-describedby={undefined}>
+          <DrawerTitle>Sections</DrawerTitle>
+          <Sidebar width="full">
+            <SidebarItem asChild variant="filled">
+              <a href="#work">Work</a>
+            </SidebarItem>
+          </Sidebar>
+        </DrawerContent>
+      </Drawer>
+    );
+    await user.click(screen.getByRole('link', { name: 'Work' }));
+    expect(screen.getByRole('dialog')).toBeVisible();
+  });
+
+  it('keeps the native section and accessible name on a filled link', () => {
+    render(
+      <Sidebar defaultCollapsed>
+        <SidebarItem asChild active variant="filled" icon="02">
+          <a href="#work" aria-current="location">Work</a>
+        </SidebarItem>
+      </Sidebar>
+    );
+    const link = screen.getByRole('link', { name: 'Work', current: 'location' });
+    expect(link).toHaveAttribute('href', '#work');
+    expect(link).toHaveAttribute('data-variant', 'filled');
+    expect(link).toHaveAttribute('data-active');
+  });
+
   it('keeps the toggle focused and action links reachable after collapse', async () => {
     const user = userEvent.setup();
     render(
