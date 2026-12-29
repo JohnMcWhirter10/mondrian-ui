@@ -55,6 +55,39 @@
   overflow-wrap: anywhere;
 }
 
+/* The card positions the hit area. The later, positioned footer paints above it. */
+.mondrian-card-primary-action {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.mondrian-card-primary-action:not(:disabled) > .mondrian-card-hit-area {
+  position: absolute;
+  inset: 0;
+}
+
+.mondrian-card-primary-action:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.mondrian-card-primary-action:focus-visible {
+  outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
+  outline-offset: var(--mondrian-focus-offset);
+}
+
+.mondrian-card-primary-action:disabled {
+  outline: 3px double currentColor;
+  cursor: not-allowed;
+}
+
 .mondrian-card-description {
   margin: var(--mondrian-spacing-small) 0 0;
   font-size: var(--mondrian-font-size-small);
@@ -86,6 +119,10 @@
     border-bottom-color: CanvasText;
     background-color: Canvas;
     color: CanvasText;
+  }
+
+  .mondrian-card-primary-action:focus-visible {
+    outline-color: Highlight;
   }
 
   .mondrian-card-footer {
