@@ -96,3 +96,74 @@ test('a failed contact submission replaces the previous success announcement', a
   expect(screen.getByRole('alert')).toHaveTextContent('Please fill in');
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
 });
+
+test('meeting preferences are optional and keyboard accessible', async () => {
+  const user = userEvent.setup();
+  render(<ContactFormSample />);
+  const request = screen.getByRole('switch', { name: 'Request a meeting' });
+  expect(request).not.toBeChecked();
+  request.focus();
+  await user.keyboard(' ');
+  await user.tab();
+  const team = screen.getByRole('combobox', { name: 'Meeting team' });
+  expect(team).toHaveFocus();
+  await user.keyboard('sales{ArrowDown}{Enter}');
+  expect(team).toHaveValue('Sales');
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(screen.getByRole('radiogroup', { name: 'Meeting format' })).not.toBeRequired();
+  const video = screen.getByRole('radio', { name: 'Video call' });
+  await user.click(video);
+  await user.keyboard('{ArrowDown>}');
+  expect(await screen.findByRole('radio', { name: 'In person', checked: true })).toHaveFocus();
+  await user.keyboard('{/ArrowDown}');
+  await user.click(screen.getByRole('button', { name: 'Send Message' }));
+  expect(screen.getByLabelText('Name *')).toBeInvalid();
+  for (const label of ['Meeting team', 'Preferred date', 'Preferred time (UTC)', 'Duration']) {
+    const field = screen.getByLabelText(label);
+    expect(field).not.toBeRequired();
+    expect(field).not.toBeInvalid();
+  }
+});
+
+test('a meeting request can be sent without preferences and reset clears them', async () => {
+  const user = userEvent.setup();
+  render(<ContactFormSample />);
+  await user.type(screen.getByLabelText('Name *'), 'Sam');
+  await user.type(screen.getByLabelText('Email *'), 'sam@example.org');
+  await user.click(screen.getByLabelText('Subject *'));
+  await user.click(await screen.findByRole('option', { name: 'General Inquiry' }));
+  await user.type(screen.getByLabelText('Message *'), 'Can we meet?');
+  const request = screen.getByRole('switch', { name: 'Request a meeting' });
+  await user.click(request);
+  await user.click(screen.getByRole('button', { name: 'Send Message' }));
+  expect(screen.getByRole('status')).toHaveTextContent('sent successfully');
+  fireEvent.change(screen.getByLabelText('Preferred date'), { target: { value: '2030-05-03' } });
+  fireEvent.change(screen.getByLabelText('Preferred time (UTC)'), { target: { value: '14:00' } });
+  await user.type(screen.getByLabelText('Duration'), '30');
+  await user.click(screen.getByLabelText('Video call'));
+  await user.click(screen.getByLabelText('Meeting team'));
+  await user.keyboard('sales{ArrowDown}{Enter}');
+  await user.click(screen.getByRole('button', { name: 'Reset' }));
+  expect(request).not.toBeChecked();
+  expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  await user.click(request);
+  expect(screen.getByLabelText('Duration')).toHaveValue(null);
+  expect(screen.getByLabelText('Video call')).not.toBeChecked();
+  for (const label of ['Meeting team', 'Preferred date', 'Preferred time (UTC)']) {
+    expect(screen.getByLabelText(label)).toHaveValue('');
+  }
+});
+
+test('an invalid meeting duration explains how to correct it or leave it blank', async () => {
+  const user = userEvent.setup();
+  render(<ContactFormSample />);
+  await user.click(screen.getByLabelText('Request a meeting'));
+  const duration = screen.getByLabelText('Duration');
+  await user.type(duration, '0');
+  await user.click(screen.getByRole('button', { name: 'Send Message' }));
+  expect(duration).toBeInvalid();
+  expect(duration).toHaveAccessibleDescription('minutes Enter a positive whole number or leave blank.');
+  await user.clear(duration);
+  expect(duration).toBeValid();
+  expect(duration).toHaveAccessibleDescription('minutes');
+});

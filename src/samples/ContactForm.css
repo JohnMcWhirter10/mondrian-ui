@@ -1,3 +1,41 @@
+.mondrian-contact-meeting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mondrian-spacing-regular);
+  min-width: 0;
+  margin: 0;
+  padding: var(--mondrian-spacing-regular);
+  border: var(--mondrian-grid-width) solid var(--mondrian-border-subtle);
+  overflow-wrap: anywhere;
+}
+
+.mondrian-contact-meeting legend {
+  max-width: 100%;
+  font-weight: bold;
+}
+
+.mondrian-contact-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--mondrian-spacing-medium);
+}
+
+.mondrian-contact-meeting [role='alert'] {
+  margin-top: var(--mondrian-spacing-medium);
+  padding-inline-start: var(--mondrian-spacing-medium);
+  border-inline-start: var(--mondrian-grid-width-heavy) solid var(--mondrian-error);
+}
+
+@media (forced-colors: active) {
+  .mondrian-contact-meeting {
+    border-color: CanvasText;
+  }
+
+  .mondrian-contact-meeting [role='alert'] {
+    border-color: Highlight;
+  }
+}
+
 @media (max-width: 22rem) {
   [data-mondrian-contact-actions] {
     flex-direction: column;

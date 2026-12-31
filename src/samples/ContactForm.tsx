@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
 import { Box } from '../components/Box';
 import './ContactForm.css';
+import { Combobox } from '../components/Combobox';
+import { DateField } from '../components/DateField';
+import { TimeField } from '../components/TimeField';
+import { InputGroup, InputGroupInput, InputGroupSlot } from '../components/InputGroup';
+import { RadioGroup, RadioItem } from '../components/Radio';
+import { Toggle } from '../components/Toggle';
 import { Form } from '../components/Form';
 import { Button } from '../components/Button';
 import { Input } from '../components/Input';
@@ -24,7 +30,80 @@ import {
 } from '../components/Card';
 import { Alert, AlertTitle, AlertDescription } from '../components/Alert';
 
+const teams = [
+  { value: 'sales', label: 'Sales' },
+  { value: 'support', label: 'Technical support' },
+  { value: 'training', label: 'Training' },
+];
+
+function MeetingPreferences({ formId }: { formId: string }) {
+  const [team, setTeam] = useState('');
+  const [invalidDuration, setInvalidDuration] = useState(false);
+  const minutesId = `${formId}-minutes`;
+  const durationErrorId = `${formId}-duration-error`;
+
+  return (
+    <fieldset className="mondrian-contact-meeting">
+      <legend>Meeting preferences (optional)</legend>
+      <div>
+        <Label htmlFor={`${formId}-team`}>Meeting team</Label>
+        <Combobox
+          id={`${formId}-team`}
+          options={teams}
+          value={team}
+          onValueChange={setTeam}
+          placeholder="Search teams"
+        />
+        <input type="hidden" name="team" value={team} />
+      </div>
+      <div>
+        <Label htmlFor={`${formId}-date`}>Preferred date</Label>
+        <DateField id={`${formId}-date`} name="date" />
+      </div>
+      <div>
+        <Label htmlFor={`${formId}-time`}>Preferred time (UTC)</Label>
+        <TimeField id={`${formId}-time`} name="time" />
+      </div>
+      <div>
+        <Label htmlFor={`${formId}-duration`}>Duration</Label>
+        <InputGroup>
+          <InputGroupInput
+            id={`${formId}-duration`}
+            name="duration"
+            type="number"
+            min={1}
+            aria-invalid={invalidDuration}
+            aria-describedby={invalidDuration ? `${minutesId} ${durationErrorId}` : minutesId}
+            onInvalid={() => setInvalidDuration(true)}
+            onChange={(event) => setInvalidDuration(!event.currentTarget.validity.valid)}
+          />
+          <InputGroupSlot side="end" id={minutesId}>minutes</InputGroupSlot>
+        </InputGroup>
+        {invalidDuration && (
+          <div id={durationErrorId} role="alert">
+            Enter a positive whole number or leave blank.
+          </div>
+        )}
+      </div>
+      <div>
+        <span id={`${formId}-format`}>Meeting format</span>
+        <RadioGroup name="format" aria-labelledby={`${formId}-format`}>
+          <div className="mondrian-contact-choice">
+            <RadioItem id={`${formId}-video`} value="video" />
+            <Label htmlFor={`${formId}-video`}>Video call</Label>
+          </div>
+          <div className="mondrian-contact-choice">
+            <RadioItem id={`${formId}-person`} value="in-person" />
+            <Label htmlFor={`${formId}-person`}>In person</Label>
+          </div>
+        </RadioGroup>
+      </div>
+    </fieldset>
+  );
+}
+
 export const ContactFormSample = () => {
+  const [meeting, setMeeting] = useState(false);
   const formId = React.useId();
   const errorId = `${formId}-error`;
   const [formData, setFormData] = useState({
@@ -98,7 +177,7 @@ export const ContactFormSample = () => {
             </Alert>
           )}
 
-          <Form id={formId} onSubmit={handleSubmit}>
+          <Form id={formId} onSubmit={handleSubmit} onInvalid={() => setSubmitted(false)}>
             <div>
               <Label htmlFor={`${formId}-name`}>Name *</Label>
               <Input
@@ -167,6 +246,16 @@ export const ContactFormSample = () => {
                 placeholder="Your message"
               />
             </div>
+            <div className="mondrian-contact-choice">
+              <Toggle
+                id={`${formId}-meeting`}
+                name="meeting"
+                checked={meeting}
+                onCheckedChange={setMeeting}
+              />
+              <Label htmlFor={`${formId}-meeting`}>Request a meeting</Label>
+            </div>
+            {meeting && <MeetingPreferences formId={formId} />}
             <div>
               <Checkbox
                 id={`${formId}-subscribe`}
@@ -185,6 +274,7 @@ export const ContactFormSample = () => {
             theme="neutral"
             type="button"
             onClick={() => {
+              setMeeting(false);
               setFormData({
                 name: '',
                 email: '',

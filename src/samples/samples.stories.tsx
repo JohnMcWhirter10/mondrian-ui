@@ -29,7 +29,7 @@ export const ContactForm: StoryObj = {
     docs: {
       description: {
         story:
-          'A contact form example using Mondrian UI components. Demonstrates form controls, select dropdowns, checkboxes, and validation.',
+          'Send a message or switch on Request a meeting. All meeting preferences are optional. Use arrow keys and Enter to choose a team, and arrow keys to change the meeting format.',
       },
     },
   },
