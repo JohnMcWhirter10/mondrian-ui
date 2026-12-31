@@ -24,12 +24,16 @@ test('keyboard correction clears the linked verification error but keeps the hin
   const first = screen.getByRole('textbox', { name: 'Verification code' });
   await user.keyboard('123406{Enter}');
   expect(group).toBeInvalid();
+  expect(screen.getByRole('alert')).toHaveTextContent(
+    'Check all six digits and try again.'
+  );
   expect(group).toHaveAccessibleDescription(/type or paste 123456.*try again/i);
   expect(first).toHaveFocus();
   await user.keyboard('{End}{Enter}');
   expect(first).toHaveFocus();
   await user.keyboard('{End}{ArrowLeft}5');
   expect(group).not.toBeInvalid();
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   expect(group).toHaveAccessibleDescription(/type or paste 123456/i);
   expect(screen.queryByText(/try again/i)).not.toBeInTheDocument();
   await user.keyboard('{Enter}');

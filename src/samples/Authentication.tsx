@@ -28,6 +28,7 @@ import {
   ToastTitle,
   ToastViewport,
 } from '../components/Toast';
+import { VisuallyHidden } from '../components/VisuallyHidden';
 import './Authentication.css';
 
 /** Local demonstration only. No account or email leaves this example. */
@@ -176,6 +177,11 @@ export function VerificationSample() {
                 }}
               />
             </Field>
+            {error && (
+              <VisuallyHidden key={attempts} role="alert">
+                {error}
+              </VisuallyHidden>
+            )}
             <Button type="submit">Verify</Button>
             {accepted && <span role="status">Demo code accepted.</span>}
           </Form>
