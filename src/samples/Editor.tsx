@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import {
   ActionRow,
   AlertDialog,
@@ -38,6 +38,20 @@ import {
   TabsContent,
   ButtonGroup,
   ButtonGroupItem,
+  Empty,
+  EmptyTitle,
+  EmptyDescription,
+  Loader,
+  Progress,
+  Skeleton,
+  Pagination,
+  ScrollArea,
+  Table,
+  TableHeader,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableCell,
   Input,
   Label,
   Slider,
@@ -61,6 +75,101 @@ const initial = {
   bold: true,
   align: 'left' as 'left' | 'center' | 'right',
 };
+const presets = [
+  { headline: 'Open studio', accent: 'red' },
+  { headline: 'Night school', accent: 'blue' },
+  { headline: 'Print fair', accent: 'yellow' },
+  { headline: 'Book club', accent: 'red' },
+  { headline: 'Film night', accent: 'blue' },
+  { headline: 'Art walk', accent: 'yellow' },
+  { headline: 'Life drawing', accent: 'red' },
+  { headline: 'Jazz lab', accent: 'blue' },
+];
+const pageSize = 4;
+
+type EditorProps = { state?: 'loading' | 'empty' | 'exporting' };
+
+function Assets({
+  state,
+  apply,
+}: EditorProps & { apply: (preset: (typeof presets)[number]) => void }) {
+  const [page, setPage] = useState(1);
+  const previousPage = useRef(page);
+  const firstPreset = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (previousPage.current !== page) firstPreset.current?.focus();
+    previousPage.current = page;
+  }, [page]);
+
+  if (state === 'loading')
+    return (
+      <div className="mondrian-editor-fields">
+        <Loader label="Loading presets" />
+        <span aria-hidden="true">Loading presets</span>
+        {presets.slice(0, pageSize).map(({ headline }) => (
+          <Skeleton key={headline} height="2rem" />
+        ))}
+      </div>
+    );
+  if (state === 'empty')
+    return (
+      <Empty>
+        <EmptyTitle>No presets yet</EmptyTitle>
+        <EmptyDescription>
+          Use Type and Art to design your own poster.
+        </EmptyDescription>
+      </Empty>
+    );
+  if (state === 'exporting')
+    return (
+      <div className="mondrian-editor-fields">
+        Exporting poster.pdf
+        <Progress aria-label="Exporting poster.pdf" value={65} />
+      </div>
+    );
+  const start = (page - 1) * pageSize;
+  return (
+    <div className="mondrian-editor-fields">
+      <ScrollArea key={page} height="10rem" label="Browse presets">
+        <Table theme="neutral" aria-label="Poster presets">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Headline</TableHead>
+              <TableHead>Accent</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {presets.slice(start, start + pageSize).map((preset, index) => (
+              <TableRow key={preset.headline}>
+                <TableCell>
+                  <Button
+                    size="xs"
+                    theme="neutral"
+                    ref={index === 0 ? firstPreset : undefined}
+                    onClick={() => apply(preset)}
+                  >
+                    <VisuallyHidden>Use </VisuallyHidden>
+                    {preset.headline}
+                  </Button>
+                </TableCell>
+                <TableCell>{preset.accent}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </ScrollArea>
+      <Pagination
+        aria-label="Preset pages"
+        variant="compact"
+        size="sm"
+        page={page}
+        pageCount={Math.ceil(presets.length / pageSize)}
+        onPageChange={setPage}
+      />
+    </div>
+  );
+}
+
 const min = 24;
 const max = 80;
 const step = 4;
@@ -111,7 +220,7 @@ function Print({ accent }: { accent: string }) {
 }
 
 /** Edit a local event poster. Drag the print divider or use the arrow keys to resize it. */
-export function EditorSample() {
+export function EditorSample({ state }: EditorProps) {
   const id = useId();
   // Resizable owns the split, so start a fresh layout on confirmed reset.
   const [revision, setRevision] = useState(0);
@@ -197,10 +306,11 @@ export function EditorSample() {
             <ContextMenuItem onSelect={lowercase}>Lowercase</ContextMenuItem>
           </ContextMenuContent>
         </ContextMenu>
-        <Tabs defaultValue="type">
+        <Tabs defaultValue={state ? 'assets' : 'type'}>
           <TabsList aria-label="Poster settings">
             <TabsTrigger value="type">Type</TabsTrigger>
             <TabsTrigger value="art">Art</TabsTrigger>
+            <TabsTrigger value="assets">Assets</TabsTrigger>
           </TabsList>
           <TabsContent value="type">
             <div className="mondrian-editor-fields">
@@ -282,6 +392,9 @@ export function EditorSample() {
                 onValueChange={(accent) => edit({ accent })}
               />
             </div>
+          </TabsContent>
+          <TabsContent value="assets">
+            <Assets state={state} apply={edit} />
           </TabsContent>
         </Tabs>
       </div>
