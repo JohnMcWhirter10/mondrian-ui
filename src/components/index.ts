@@ -2,6 +2,9 @@
 export { Button } from './Button/Button';
 export type { ButtonProps } from './Button/Button.types';
 
+export { AppShell } from './AppShell';
+export type { AppShellProps } from './AppShell';
+
 export { ActionRow } from './ActionRow';
 export type { ActionRowProps } from './ActionRow';
 

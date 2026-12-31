@@ -1,0 +1,66 @@
+.mondrian-app-shell {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--mondrian-background);
+  color: var(--mondrian-text);
+  font-family: var(--mondrian-font-family);
+  overflow-wrap: anywhere;
+}
+
+.mondrian-app-shell-page {
+  flex: 1;
+  min-width: 0;
+}
+
+.mondrian-app-shell-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mondrian-spacing-medium);
+  padding: var(--mondrian-spacing-large);
+  border-bottom: var(--mondrian-grid-width) solid var(--mondrian-border);
+}
+
+.mondrian-app-shell-main {
+  padding: var(--mondrian-spacing-large);
+}
+
+.mondrian-app-shell-main:focus-visible {
+  outline: var(--mondrian-focus-width) solid var(--mondrian-focus);
+  outline-offset: calc(-1 * var(--mondrian-focus-width));
+}
+
+.mondrian-app-shell-rail,
+.mondrian-app-shell-tablet {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .mondrian-app-shell-mobile {
+    display: none;
+  }
+  .mondrian-app-shell-tablet {
+    display: block;
+  }
+}
+
+@media (min-width: 64rem) {
+  .mondrian-app-shell-tablet {
+    display: none;
+  }
+  .mondrian-app-shell-rail {
+    display: flex;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .mondrian-app-shell-main:focus-visible {
+    outline-color: Highlight;
+  }
+}

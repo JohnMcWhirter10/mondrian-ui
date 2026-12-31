@@ -1,6 +1,8 @@
 /** @jsxRuntime classic */
 /** @jsx React.createElement */
 import React from 'react';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithTheme } from '../../test-utils';
@@ -33,6 +35,12 @@ const renderDrawer = (contentProps = {}) =>
   );
 
 describe('Drawer', () => {
+  test('keeps the focus ring inside the edge-mounted Close cell', () => {
+    const css = readFileSync(join(__dirname, 'Drawer.css'), 'utf8');
+    const rule = css.split('.mondrian-dialog-content[data-side] > .mondrian-dialog-close:focus-visible {')[1]?.split('}')[0];
+    expect(rule).toContain('outline-offset: calc(-1 * var(--mondrian-focus-width))');
+  });
+
   test('is closed until triggered', () => {
     renderDrawer();
     expect(screen.queryByRole('dialog')).toBeNull();
