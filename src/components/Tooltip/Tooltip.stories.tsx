@@ -15,7 +15,7 @@ const meta: Meta<typeof Tooltip> = {
     docs: {
       description: {
         component:
-          'A tooltip component that follows Mondrian neoplasticism principles. Features rectangular shapes with strong black grid lines and the Mondrian color palette.',
+          'A tooltip component that follows Mondrian neoplasticism principles. Features rectangular shapes with strong black grid lines and the Mondrian color palette. For inset hover feedback, wrap only the `asChild` trigger in `<div data-mondrian-interaction="flat">`. This is opt-in; buttons outside the wrapper keep their default hover shadow.',
       },
     },
   },
@@ -37,9 +37,11 @@ type Story = StoryObj<typeof Tooltip>;
 export const Blue: Story = {
   render: () => (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button theme="blue">Hover Me</Button>
-      </TooltipTrigger>
+      <div data-mondrian-interaction="flat">
+        <TooltipTrigger asChild>
+          <Button theme="blue">Hover Me</Button>
+        </TooltipTrigger>
+      </div>
       <TooltipContent>
         <p>This is a tooltip with Mondrian styling</p>
       </TooltipContent>

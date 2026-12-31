@@ -12,7 +12,7 @@ const meta: Meta<typeof HoverCard> = {
     docs: {
       description: {
         component:
-          'A rich preview on hover and keyboard focus, wrapping `@radix-ui/react-hover-card`. A blue top edge marks the preview. It opens after a short delay (`openDelay`, 200ms by default) and appears without a fade.',
+          'A rich preview on hover and keyboard focus, wrapping `@radix-ui/react-hover-card`. A blue top edge marks the preview. It opens after a short delay (`openDelay`, 200ms by default) and appears without a fade. For inset hover feedback, wrap only the `asChild` trigger in `<div data-mondrian-interaction="flat">`. This is opt-in; buttons outside the wrapper keep their default hover shadow.',
       },
     },
   },
@@ -33,11 +33,13 @@ type Story = StoryObj<typeof HoverCard>;
 export const Default: Story = {
   render: (args) => (
     <HoverCard {...args}>
-      <HoverCardTrigger asChild>
-        <Button asChild theme="neutral">
-          <a href="#mondrian">@mondrian</a>
-        </Button>
-      </HoverCardTrigger>
+      <div data-mondrian-interaction="flat">
+        <HoverCardTrigger asChild>
+          <Button asChild theme="neutral">
+            <a href="#mondrian">@mondrian</a>
+          </Button>
+        </HoverCardTrigger>
+      </div>
       <HoverCardContent>
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
           <Avatar>
