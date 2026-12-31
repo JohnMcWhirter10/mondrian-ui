@@ -99,6 +99,11 @@
 }
 
 @media (forced-colors: active) {
+  .mondrian-breadcrumb-link:any-link {
+    color: LinkText;
+    text-decoration: underline;
+  }
+
   .mondrian-breadcrumb-link:any-link:hover {
     forced-color-adjust: none;
     background-color: Highlight;

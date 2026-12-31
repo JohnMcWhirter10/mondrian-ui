@@ -179,6 +179,17 @@ test('Breadcrumb keeps the trail open and distinguishes real links from static l
   expect(ruleBody(css, slash)).toContain("content: '/' / ''");
 });
 
+test('Breadcrumb underlines only real links in forced colors', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Breadcrumb/Breadcrumb.css'), 'utf8');
+  const [normal, forced = ''] = css.split('@media (forced-colors: active)');
+  expect(normal).not.toContain('text-decoration: underline');
+  const link = ruleBody(forced, '.mondrian-breadcrumb-link:any-link');
+  expect(link).toContain('color: LinkText');
+  expect(link).toContain('text-decoration: underline');
+  expect(ruleBody(forced, '.mondrian-breadcrumb-link:any-link:hover')).toContain('color: HighlightText');
+  expect(ruleBody(forced, '.mondrian-breadcrumb-link:focus-visible')).toContain('outline-color: CanvasText');
+});
+
 test('Breadcrumb links have a 44px target', () => {
   const crumbs = fs.readFileSync(path.join(componentsDir, 'Breadcrumb/Breadcrumb.css'), 'utf8');
   expect(ruleBody(crumbs, '.mondrian-breadcrumb-link')).toContain('min-width: 44px');
