@@ -255,7 +255,11 @@ export const ContactFormSample = () => {
               />
               <Label htmlFor={`${formId}-meeting`}>Request a meeting</Label>
             </div>
-            {meeting && <MeetingPreferences formId={formId} />}
+            {meeting && (
+              <div className="mondrian-contact-scheduling">
+                <MeetingPreferences formId={formId} />
+              </div>
+            )}
             <div>
               <Checkbox
                 id={`${formId}-subscribe`}

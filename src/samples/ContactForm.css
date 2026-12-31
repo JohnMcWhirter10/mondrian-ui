@@ -1,16 +1,23 @@
+.mondrian-contact-scheduling {
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border-subtle);
+  padding-top: var(--mondrian-spacing-regular);
+}
+
 .mondrian-contact-meeting {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--mondrian-spacing-regular);
   min-width: 0;
   margin: 0;
-  padding: var(--mondrian-spacing-regular);
-  border: var(--mondrian-grid-width) solid var(--mondrian-border-subtle);
+  padding: 0;
+  border: 0;
   overflow-wrap: anywhere;
 }
 
 .mondrian-contact-meeting legend {
   max-width: 100%;
+  padding: 0;
+  margin-bottom: var(--mondrian-spacing-regular);
   font-weight: bold;
 }
 
@@ -27,7 +34,7 @@
 }
 
 @media (forced-colors: active) {
-  .mondrian-contact-meeting {
+  .mondrian-contact-scheduling {
     border-color: CanvasText;
   }
 
