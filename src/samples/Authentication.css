@@ -1,0 +1,9 @@
+.mondrian-authentication {
+  width: min(24rem, 100%);
+  margin-inline: auto;
+}
+
+.mondrian-authentication .mondrian-card-footer {
+  align-items: center;
+  justify-content: space-between;
+}

@@ -1,0 +1,65 @@
+.mondrian-editor {
+  container-type: inline-size;
+  max-width: 56rem;
+  margin-inline: auto;
+  font-family: var(--mondrian-font-family);
+  color: var(--mondrian-text);
+  background-color: var(--mondrian-background);
+}
+
+.mondrian-editor-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mondrian-spacing-medium);
+}
+
+.mondrian-editor > header {
+  border-bottom: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  padding-block: var(--mondrian-spacing-regular);
+  font-size: var(--mondrian-font-size-x-large);
+}
+
+.mondrian-editor > .mondrian-editor-row {
+  margin-bottom: var(--mondrian-spacing-regular);
+}
+
+.mondrian-editor-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: var(--mondrian-spacing-large);
+  margin-bottom: var(--mondrian-spacing-large);
+}
+
+.mondrian-editor-workspace figure {
+  height: 26rem;
+  margin: 0;
+}
+
+.mondrian-editor-workspace svg[role='img'] {
+  display: block;
+}
+
+.mondrian-editor-fields {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--mondrian-spacing-regular);
+}
+
+@container (max-width: 40rem) {
+  .mondrian-editor-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mondrian-editor-workspace figure {
+    height: 24rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .mondrian-editor-workspace svg[role='img'] {
+    forced-color-adjust: none;
+  }
+}
