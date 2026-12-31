@@ -9,7 +9,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--mondrian-spacing-small);
+  gap: var(--mondrian-spacing-medium);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -22,19 +22,23 @@
 
 .mondrian-breadcrumb-link {
   color: var(--mondrian-text);
-  text-decoration: underline;
-  text-decoration-thickness: var(--mondrian-grid-width);
-  text-underline-offset: var(--mondrian-spacing-small);
-  border-radius: 0;
-  display: inline-block;
+  text-decoration: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
   min-width: 44px;
   min-height: 44px;
-  line-height: 44px;
+  overflow-wrap: anywhere;
 }
 
-.mondrian-breadcrumb-link:hover {
-  background-color: var(--mondrian-yellow);
-  color: var(--mondrian-black);
+.mondrian-breadcrumb-link:any-link {
+  padding-inline: var(--mondrian-spacing-medium);
+  border: var(--mondrian-grid-width) solid var(--mondrian-border);
+}
+
+.mondrian-breadcrumb-link:any-link:hover {
+  background-color: var(--mondrian-text);
+  color: var(--mondrian-background);
 }
 
 .mondrian-breadcrumb-link:focus-visible {
@@ -58,15 +62,15 @@
   --plane: var(--mondrian-border);
 }
 
-/* Current page: bold with a theme bar beneath, not color alone. */
+/* Current page: bold with a leading theme bar, not color alone. */
 .mondrian-breadcrumb-page {
   display: inline-block;
   overflow-wrap: anywhere;
   font-weight: 700;
   color: var(--mondrian-text);
   line-height: 24px;
-  padding-bottom: var(--mondrian-spacing-small);
-  border-bottom: var(--mondrian-grid-width-accent) solid var(--plane);
+  padding-inline-start: var(--mondrian-spacing-small);
+  border-inline-start: var(--mondrian-grid-width-heavy) solid var(--plane);
 }
 
 /* Keep the rule in the next flex item, aligned to its first text baseline.
@@ -95,8 +99,19 @@
 }
 
 @media (forced-colors: active) {
+  .mondrian-breadcrumb-link:any-link:hover {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .mondrian-breadcrumb-link:focus-visible {
+    outline-color: CanvasText;
+  }
+
   .mondrian-breadcrumb-page {
-    border-bottom-color: CanvasText;
+    border-inline-start-color: CanvasText;
   }
 
   .mondrian-breadcrumb-separator:empty:not([hidden]) + .mondrian-breadcrumb-item::before {

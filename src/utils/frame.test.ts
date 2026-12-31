@@ -166,6 +166,15 @@ test('Tabs wrap so keyboard focus cannot land outside a scrollport', () => {
   expect(ruleBody(tabs, '.mondrian-tabs-list')).toContain('gap: var(--mondrian-grid-width)');
 });
 
+test('Breadcrumb separates flat link feedback from the current page marker', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Breadcrumb/Breadcrumb.css'), 'utf8');
+  expect(ruleBody(css, '.mondrian-breadcrumb-link')).toContain('text-decoration: none');
+  expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link')).toContain('border:');
+  expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link:hover')).toContain('background-color: var(--mondrian-text)');
+  expect(ruleBody(css, '.mondrian-breadcrumb-link:focus-visible')).toContain('outline:');
+  expect(ruleBody(css, '.mondrian-breadcrumb-page')).toContain('border-inline-start:');
+});
+
 test('Breadcrumb links have a 44px target', () => {
   const crumbs = fs.readFileSync(path.join(componentsDir, 'Breadcrumb/Breadcrumb.css'), 'utf8');
   expect(ruleBody(crumbs, '.mondrian-breadcrumb-link')).toContain('min-width: 44px');
