@@ -1,5 +1,4 @@
 .mondrian-breadcrumb {
-  --plane: var(--mondrian-border);
   font-family: var(--mondrian-font-family);
   font-size: var(--mondrian-font-size-small);
   color: var(--mondrian-text);
@@ -9,7 +8,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--mondrian-spacing-small);
+  gap: var(--mondrian-spacing-medium);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -22,19 +21,26 @@
 
 .mondrian-breadcrumb-link {
   color: var(--mondrian-text);
-  text-decoration: underline;
-  text-decoration-thickness: var(--mondrian-grid-width);
-  text-underline-offset: var(--mondrian-spacing-small);
-  border-radius: 0;
-  display: inline-block;
+  text-decoration: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
   min-width: 44px;
   min-height: 44px;
-  line-height: 44px;
+  overflow-wrap: anywhere;
 }
 
-.mondrian-breadcrumb-link:hover {
-  background-color: var(--mondrian-yellow);
-  color: var(--mondrian-black);
+.mondrian-breadcrumb-link:any-link {
+  padding-inline: var(--mondrian-spacing-small);
+  /* Keep the whole 44px target clickable outside the painted face. */
+  border-block: var(--mondrian-spacing-regular) solid transparent;
+  background-clip: padding-box;
+  color: var(--mondrian-focus);
+}
+
+.mondrian-breadcrumb-link:any-link:hover {
+  background-color: var(--mondrian-breadcrumb-hover);
+  color: var(--mondrian-breadcrumb-on-hover);
 }
 
 .mondrian-breadcrumb-link:focus-visible {
@@ -43,41 +49,48 @@
 }
 
 .mondrian-breadcrumb-blue {
-  --plane: var(--mondrian-blue);
+  --mondrian-breadcrumb-hover: var(--mondrian-blue);
+  --mondrian-breadcrumb-on-hover: var(--mondrian-white);
 }
 
 .mondrian-breadcrumb-red {
-  --plane: var(--mondrian-red);
+  --mondrian-breadcrumb-hover: var(--mondrian-red);
+  --mondrian-breadcrumb-on-hover: var(--mondrian-white);
 }
 
 .mondrian-breadcrumb-yellow {
-  --plane: var(--mondrian-yellow);
+  --mondrian-breadcrumb-hover: var(--mondrian-yellow);
+  --mondrian-breadcrumb-on-hover: var(--mondrian-black);
 }
 
 .mondrian-breadcrumb-neutral {
-  --plane: var(--mondrian-border);
+  --mondrian-breadcrumb-hover: var(--mondrian-border);
+  --mondrian-breadcrumb-on-hover: var(--mondrian-background);
 }
 
-/* Current page: bold with a theme bar beneath, not color alone. */
 .mondrian-breadcrumb-page {
   display: inline-block;
+  overflow-wrap: anywhere;
   font-weight: 700;
   color: var(--mondrian-text);
   line-height: 24px;
-  padding-bottom: var(--mondrian-spacing-small);
-  border-bottom: var(--mondrian-grid-width-accent) solid var(--plane);
 }
 
-/* Separator is a short black rectangle, not a glyph. */
-.mondrian-breadcrumb-separator {
-  display: inline-block;
+/* Keep the decorative slash in the next flex item, aligned to its first text baseline.
+   Leave caller-supplied separator content in the list. */
+.mondrian-breadcrumb-separator:empty {
+  display: none;
+}
+
+.mondrian-breadcrumb-separator:empty:not([hidden]) + .mondrian-breadcrumb-item {
+  align-items: baseline;
+}
+
+.mondrian-breadcrumb-separator:empty:not([hidden]) + .mondrian-breadcrumb-item::before {
+  content: '/';
+  content: '/' / '';
   flex: none;
-  width: var(--mondrian-spacing-medium);
-  height: var(--mondrian-grid-width);
-  min-height: var(--mondrian-grid-width);
-  background-color: var(--mondrian-border);
-  border-radius: 0;
-  list-style: none;
+  margin-inline-end: var(--mondrian-spacing-medium);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -87,11 +100,19 @@
 }
 
 @media (forced-colors: active) {
-  .mondrian-breadcrumb-page {
-    border-bottom-color: CanvasText;
+  .mondrian-breadcrumb-link:any-link {
+    /* Use system colors explicitly so transparent borders stay transparent. */
+    forced-color-adjust: none;
+    color: LinkText;
+    text-decoration: underline;
   }
 
-  .mondrian-breadcrumb-separator {
-    background-color: CanvasText;
+  .mondrian-breadcrumb-link:any-link:hover {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .mondrian-breadcrumb-link:focus-visible {
+    outline-color: CanvasText;
   }
 }

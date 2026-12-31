@@ -16,7 +16,7 @@ const meta: Meta<typeof Breadcrumb> = {
     docs: {
       description: {
         component: `
-An ordered list of links ending in the current page, wrapped in a nav with an accessible name. The last item carries aria-current="page". Separators are short black rectangles, not glyphs. There is no router dependency: pass anchors, or use asChild with your own link component.
+An ordered list of links ending in the current page, wrapped in a nav with an accessible name. The last item carries aria-current="page". A slash wraps with the next item. Links share the trail’s type size and use a compact hover fill within a larger click target. The current page is bold. There is no router dependency: pass anchors, or use asChild with your own link component.
         `,
       },
     },
@@ -34,7 +34,7 @@ An ordered list of links ending in the current page, wrapped in a nav with an ac
 export default meta;
 type Story = StoryObj<typeof Breadcrumb>;
 
-const Trail = () => (
+const Trail = ({ page = 'Breadcrumb' }: { page?: string }) => (
   <BreadcrumbList>
     <BreadcrumbItem>
       <BreadcrumbLink href="#">Home</BreadcrumbLink>
@@ -45,7 +45,7 @@ const Trail = () => (
     </BreadcrumbItem>
     <BreadcrumbSeparator />
     <BreadcrumbItem>
-      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+      <BreadcrumbPage>{page}</BreadcrumbPage>
     </BreadcrumbItem>
   </BreadcrumbList>
 );
@@ -54,6 +54,14 @@ export const Default: Story = {
   render: (args) => (
     <Breadcrumb {...args}>
       <Trail />
+    </Breadcrumb>
+  ),
+};
+
+export const LongTitle: Story = {
+  render: (args) => (
+    <Breadcrumb {...args}>
+      <Trail page="Building accessible navigation for small screens and large displays" />
     </Breadcrumb>
   ),
 };

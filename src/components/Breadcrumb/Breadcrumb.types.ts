@@ -4,8 +4,7 @@ import type { PlaneTheme } from '../../themes/Theme.types';
 export interface BreadcrumbProps
   extends Omit<React.ComponentPropsWithoutRef<'nav'>, 'className' | 'style'> {
   /**
-   * Color of the small swatch pinned to the current page. The heavy black bar
-   * stays under the page, so the current page never relies on color alone.
+   * Hover fill for links. The current page stays bold in every theme.
    * @default "neutral"
    */
   theme?: PlaneTheme;

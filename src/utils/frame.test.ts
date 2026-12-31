@@ -166,6 +166,34 @@ test('Tabs wrap so keyboard focus cannot land outside a scrollport', () => {
   expect(ruleBody(tabs, '.mondrian-tabs-list')).toContain('gap: var(--mondrian-grid-width)');
 });
 
+test('Breadcrumb keeps the trail open and distinguishes real links from static labels', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Breadcrumb/Breadcrumb.css'), 'utf8');
+  expect(ruleBody(css, '.mondrian-breadcrumb-link')).toContain('text-decoration: none');
+  const link = ruleBody(css, '.mondrian-breadcrumb-link:any-link');
+  expect(link).not.toMatch(/font-size:|font-variant-caps:|text-transform:/);
+  expect(link).toContain('background-clip: padding-box');
+  expect(link).toContain('border-block: var(--mondrian-spacing-regular) solid transparent');
+  expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link')).not.toContain('border:');
+  expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link:hover')).toContain('background-color: var(--mondrian-breadcrumb-hover)');
+  expect(ruleBody(css, '.mondrian-breadcrumb-link:focus-visible')).toContain('outline:');
+  expect(ruleBody(css, '.mondrian-breadcrumb-page')).toContain('font-weight: 700');
+  expect(ruleBody(css, '.mondrian-breadcrumb-page')).not.toContain('border-inline-start:');
+  const slash = '.mondrian-breadcrumb-separator:empty:not([hidden]) + .mondrian-breadcrumb-item::before';
+  expect(ruleBody(css, slash)).toContain("content: '/' / ''");
+});
+
+test('Breadcrumb underlines only real links in forced colors', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Breadcrumb/Breadcrumb.css'), 'utf8');
+  const [normal, forced = ''] = css.split('@media (forced-colors: active)');
+  expect(normal).not.toContain('text-decoration: underline');
+  const link = ruleBody(forced, '.mondrian-breadcrumb-link:any-link');
+  expect(link).toContain('forced-color-adjust: none');
+  expect(link).toContain('color: LinkText');
+  expect(link).toContain('text-decoration: underline');
+  expect(ruleBody(forced, '.mondrian-breadcrumb-link:any-link:hover')).toContain('color: HighlightText');
+  expect(ruleBody(forced, '.mondrian-breadcrumb-link:focus-visible')).toContain('outline-color: CanvasText');
+});
+
 test('Breadcrumb links have a 44px target', () => {
   const crumbs = fs.readFileSync(path.join(componentsDir, 'Breadcrumb/Breadcrumb.css'), 'utf8');
   expect(ruleBody(crumbs, '.mondrian-breadcrumb-link')).toContain('min-width: 44px');
