@@ -18,6 +18,7 @@ import {
 import { Field } from '../components/Field';
 import { Form } from '../components/Form';
 import { Input } from '../components/Input';
+import { InputOTP } from '../components/InputOTP';
 import { Link } from '../components/Link';
 import { PasswordInput } from '../components/PasswordInput';
 import {
@@ -124,6 +125,63 @@ function Credentials({ mode }: { mode: 'Login' | 'Sign Up' }) {
         </span>
       )}
     </Form>
+  );
+}
+
+const demoCode = '123456';
+
+export function VerificationSample() {
+  const id = useId();
+  const [code, setCode] = useState('');
+  const firstCell = useRef<HTMLInputElement>(null);
+  const [attempts, setAttempts] = useState(0);
+  const accepted = attempts > 0 && code === demoCode;
+  const error =
+    attempts && !accepted ? 'Check all six digits and try again.' : undefined;
+
+  useEffect(() => {
+    if (error) firstCell.current?.focus();
+  }, [attempts, error]);
+
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setAttempts((count) => count + 1);
+  }
+
+  return (
+    <div className="mondrian-authentication">
+      <Card>
+        <CardHeader>
+          <CardTitle>Verification demo</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form onSubmit={submit}>
+            <Field
+              id={id}
+              label="Verification code"
+              error={error}
+              hint={`Type or paste ${demoCode}. This demo runs locally. Never enter a real code.`}
+            >
+              <InputOTP
+                id={id}
+                name="demoCode"
+                aria-label="Verification code"
+                inputMode="numeric"
+                autoComplete="off"
+                value={code}
+                ref={firstCell}
+                onChange={(value) => {
+                  setCode(value);
+                  setAttempts(0);
+                }}
+              />
+            </Field>
+            <Button type="submit">Verify</Button>
+            {accepted && <span role="status">Demo code accepted.</span>}
+          </Form>
+        </CardContent>
+      </Card>
+    </div>
   );
 }
 
