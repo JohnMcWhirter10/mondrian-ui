@@ -16,7 +16,7 @@ const meta: Meta<typeof Breadcrumb> = {
     docs: {
       description: {
         component: `
-An ordered list of links ending in the current page, wrapped in a nav with an accessible name. The last item carries aria-current="page". A slash wraps with the next item. Real links use small caps and a flat hover fill; the current page is bold. There is no router dependency: pass anchors, or use asChild with your own link component.
+An ordered list of links ending in the current page, wrapped in a nav with an accessible name. The last item carries aria-current="page". A slash wraps with the next item. Links share the trail’s type size and use a compact hover fill within a larger click target. The current page is bold. There is no router dependency: pass anchors, or use asChild with your own link component.
         `,
       },
     },

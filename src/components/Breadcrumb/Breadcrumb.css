@@ -32,8 +32,9 @@
 
 .mondrian-breadcrumb-link:any-link {
   padding-inline: var(--mondrian-spacing-small);
-  font-variant-caps: small-caps;
-  font-size: var(--mondrian-font-size-medium);
+  /* Keep the whole 44px target clickable outside the painted face. */
+  border-block: var(--mondrian-spacing-regular) solid transparent;
+  background-clip: padding-box;
   color: var(--mondrian-focus);
 }
 
@@ -100,12 +101,13 @@
 
 @media (forced-colors: active) {
   .mondrian-breadcrumb-link:any-link {
+    /* Use system colors explicitly so transparent borders stay transparent. */
+    forced-color-adjust: none;
     color: LinkText;
     text-decoration: underline;
   }
 
   .mondrian-breadcrumb-link:any-link:hover {
-    forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }

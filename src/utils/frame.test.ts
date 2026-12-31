@@ -169,7 +169,10 @@ test('Tabs wrap so keyboard focus cannot land outside a scrollport', () => {
 test('Breadcrumb keeps the trail open and distinguishes real links from static labels', () => {
   const css = fs.readFileSync(path.join(componentsDir, 'Breadcrumb/Breadcrumb.css'), 'utf8');
   expect(ruleBody(css, '.mondrian-breadcrumb-link')).toContain('text-decoration: none');
-  expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link')).toContain('font-variant-caps: small-caps');
+  const link = ruleBody(css, '.mondrian-breadcrumb-link:any-link');
+  expect(link).not.toMatch(/font-size:|font-variant-caps:|text-transform:/);
+  expect(link).toContain('background-clip: padding-box');
+  expect(link).toContain('border-block: var(--mondrian-spacing-regular) solid transparent');
   expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link')).not.toContain('border:');
   expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link:hover')).toContain('background-color: var(--mondrian-breadcrumb-hover)');
   expect(ruleBody(css, '.mondrian-breadcrumb-link:focus-visible')).toContain('outline:');
@@ -184,6 +187,7 @@ test('Breadcrumb underlines only real links in forced colors', () => {
   const [normal, forced = ''] = css.split('@media (forced-colors: active)');
   expect(normal).not.toContain('text-decoration: underline');
   const link = ruleBody(forced, '.mondrian-breadcrumb-link:any-link');
+  expect(link).toContain('forced-color-adjust: none');
   expect(link).toContain('color: LinkText');
   expect(link).toContain('text-decoration: underline');
   expect(ruleBody(forced, '.mondrian-breadcrumb-link:any-link:hover')).toContain('color: HighlightText');
