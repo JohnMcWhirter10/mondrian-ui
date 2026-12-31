@@ -166,13 +166,17 @@ test('Tabs wrap so keyboard focus cannot land outside a scrollport', () => {
   expect(ruleBody(tabs, '.mondrian-tabs-list')).toContain('gap: var(--mondrian-grid-width)');
 });
 
-test('Breadcrumb separates flat link feedback from the current page marker', () => {
+test('Breadcrumb keeps the trail open and distinguishes real links from static labels', () => {
   const css = fs.readFileSync(path.join(componentsDir, 'Breadcrumb/Breadcrumb.css'), 'utf8');
   expect(ruleBody(css, '.mondrian-breadcrumb-link')).toContain('text-decoration: none');
-  expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link')).toContain('border:');
-  expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link:hover')).toContain('background-color: var(--mondrian-text)');
+  expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link')).toContain('font-variant-caps: small-caps');
+  expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link')).not.toContain('border:');
+  expect(ruleBody(css, '.mondrian-breadcrumb-link:any-link:hover')).toContain('background-color: var(--mondrian-breadcrumb-hover)');
   expect(ruleBody(css, '.mondrian-breadcrumb-link:focus-visible')).toContain('outline:');
-  expect(ruleBody(css, '.mondrian-breadcrumb-page')).toContain('border-inline-start:');
+  expect(ruleBody(css, '.mondrian-breadcrumb-page')).toContain('font-weight: 700');
+  expect(ruleBody(css, '.mondrian-breadcrumb-page')).not.toContain('border-inline-start:');
+  const slash = '.mondrian-breadcrumb-separator:empty:not([hidden]) + .mondrian-breadcrumb-item::before';
+  expect(ruleBody(css, slash)).toContain("content: '/' / ''");
 });
 
 test('Breadcrumb links have a 44px target', () => {

@@ -60,7 +60,7 @@ describe('Breadcrumb', () => {
     expect(link).toHaveClass('mondrian-breadcrumb-link');
   });
 
-  test('separator is a hidden black rectangle, not a glyph', () => {
+  test('default separator is decorative and adds no DOM text', () => {
     renderTrail();
 
     const sep = screen.getByTestId('sep');
