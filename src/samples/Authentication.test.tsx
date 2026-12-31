@@ -1,0 +1,67 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { AuthenticationSample } from './Authentication';
+
+test('login rejects blank usernames and short passwords, then accepts eight characters', async () => {
+  const user = userEvent.setup();
+  render(<AuthenticationSample />);
+  const username = screen.getByLabelText('Username');
+  const password = screen.getByLabelText('Password');
+  expect(password).toHaveAttribute('type', 'password');
+  await user.type(username, '  ');
+  await user.type(password, '1234567{Enter}');
+  expect(username).toHaveAccessibleDescription('Enter a username.');
+  expect(password).toBeInvalid();
+  expect(password).toHaveAccessibleDescription(/at least 8 characters/i);
+  await user.type(username, 'sam');
+  await user.type(password, '8{Enter}');
+  expect(screen.getByText('Login successful')).toBeInTheDocument();
+  expect(password).toHaveValue('');
+  await user.click(screen.getByRole('button', { name: 'Login' }));
+  expect(screen.queryByText('Login successful')).not.toBeInTheDocument();
+});
+
+test('switching modes clears credentials and uses the right password autocomplete', async () => {
+  const user = userEvent.setup();
+  render(<AuthenticationSample />);
+  await user.type(screen.getByLabelText('Password'), 'partial');
+  await user.click(screen.getByRole('button', { name: 'Sign Up' }));
+  const password = screen.getByLabelText('Password');
+  expect(password).toHaveValue('');
+  expect(password).toHaveAttribute('autocomplete', 'new-password');
+  await user.type(screen.getByLabelText('Username'), 'sam');
+  await user.type(password, '12345678');
+  await user.click(screen.getByRole('button', { name: 'Sign Up' }));
+  expect(screen.getByText('Account created')).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'Login' }));
+  expect(screen.getByLabelText('Password')).toHaveAttribute(
+    'autocomplete',
+    'current-password'
+  );
+  expect(screen.queryByText('Account created')).not.toBeInTheDocument();
+});
+
+test('password reset requires a valid email before closing and showing the toast', async () => {
+  const user = userEvent.setup();
+  render(<AuthenticationSample />);
+  const link = screen.getByRole('link', { name: 'Forgot password?' });
+  await user.click(link);
+  const dialog = screen.getByRole('dialog', { name: 'Reset password' });
+  const email = screen.getByLabelText('Email');
+  await user.type(email, 'sam{Enter}');
+  expect(email).toBeInvalid();
+  expect(dialog).toBeInTheDocument();
+  expect(
+    screen.queryByText('Reset password email sent')
+  ).not.toBeInTheDocument();
+  await user.type(email, '@example.org{Enter}');
+  expect(dialog).not.toBeInTheDocument();
+  expect(
+    await screen.findByText('Reset password email sent')
+  ).toBeInTheDocument();
+  expect(link).toHaveFocus();
+  await user.click(link);
+  expect(screen.getByLabelText('Email')).toHaveValue('');
+  await user.keyboard('{Escape}');
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
