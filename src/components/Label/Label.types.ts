@@ -6,7 +6,7 @@ export type LabelProps = Omit<
   'className' | 'style'
 > & {
   /**
-   * The theme color for the label
+   * Retained for compatibility. Label text uses the same readable color in every theme.
    * @default "blue"
    */
   theme?: ComponentTheme;

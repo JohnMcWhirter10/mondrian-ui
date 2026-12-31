@@ -3,6 +3,13 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { ContactFormSample } from './ContactForm';
 import { LoginSample } from './Login';
 
+test.each([LoginSample, ContactFormSample])('only the Card frames the sample form', (Sample) => {
+  const { container } = render(<Sample />);
+  const card = container.querySelector('form')?.closest('.mondrian-card');
+  expect(card).toBeInTheDocument();
+  expect(card?.closest('.mondrian-box:not(.mondrian-box-no-border)')).toBeNull();
+});
+
 test('contact validation flags only missing required fields and clears on reset', () => {
   render(<ContactFormSample />);
   const fields = ['Name *', 'Email *', 'Subject *', 'Message *'].map((label) =>

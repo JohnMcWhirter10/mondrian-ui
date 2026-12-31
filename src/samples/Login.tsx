@@ -40,7 +40,7 @@ export const LoginSample = () => {
   };
 
   return (
-    <Box>
+    <Box noBorder>
       <Card>
         <CardHeader>
           <CardTitle>Login</CardTitle>
