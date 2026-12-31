@@ -76,7 +76,7 @@ export const Filter: Story = {
           <Grid columns="repeat(auto-fit, minmax(min(100%, 14rem), 1fr))" gap="medium">
             {projects.filter(({ status }) => filter === 'All' || status === filter).map(({ name, status }) => (
               <GridItem key={name}>
-                <Card>
+                <Card theme="neutral">
                   <CardHeader>
                     <CardTitle>{name}</CardTitle>
                     <CardDescription>{status}</CardDescription>
