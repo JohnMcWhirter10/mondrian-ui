@@ -1,0 +1,59 @@
+.mondrian-blog {
+  max-width: 64ch;
+  margin-inline: auto;
+  font-family: var(--mondrian-font-family);
+  font-size: var(--mondrian-font-size-medium);
+  line-height: 1.5;
+  color: var(--mondrian-text);
+  background: var(--mondrian-background);
+  overflow-wrap: anywhere;
+}
+
+.mondrian-blog :is(article, section, aside) {
+  display: grid;
+  gap: var(--mondrian-spacing-large);
+  margin-block-start: var(--mondrian-spacing-large);
+  padding-block-start: var(--mondrian-spacing-large);
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
+}
+
+.mondrian-blog :is(h1, h2, p, section ol, ul) {
+  margin: 0;
+}
+
+.mondrian-blog h1 {
+  font-size: var(--mondrian-font-size-x-large);
+}
+
+.mondrian-blog h2 {
+  font-size: var(--mondrian-font-size-large);
+}
+
+.mondrian-blog time {
+  display: block;
+  color: var(--mondrian-text-muted);
+  font-size: var(--mondrian-font-size-small);
+}
+
+.mondrian-blog section ol {
+  display: grid;
+  gap: var(--mondrian-spacing-large);
+  padding: 0;
+}
+
+.mondrian-blog-byline {
+  display: flex;
+  gap: var(--mondrian-spacing-regular);
+}
+
+.mondrian-blog aside {
+  padding: var(--mondrian-spacing-large);
+  background: var(--mondrian-surface-muted);
+}
+
+.mondrian-blog ul {
+  display: grid;
+  gap: var(--mondrian-spacing-medium);
+  padding-inline-start: var(--mondrian-spacing-large);
+  list-style: square;
+}
