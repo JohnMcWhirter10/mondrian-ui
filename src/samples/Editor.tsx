@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import {
   ActionRow,
   AlertDialog,
@@ -94,6 +94,13 @@ function Assets({
   apply,
 }: EditorProps & { apply: (preset: (typeof presets)[number]) => void }) {
   const [page, setPage] = useState(1);
+  const previousPage = useRef(page);
+  const firstPreset = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (previousPage.current !== page) firstPreset.current?.focus();
+    previousPage.current = page;
+  }, [page]);
+
   if (state === 'loading')
     return (
       <div className="mondrian-editor-fields">
@@ -131,12 +138,13 @@ function Assets({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {presets.slice(start, start + pageSize).map((preset) => (
+            {presets.slice(start, start + pageSize).map((preset, index) => (
               <TableRow key={preset.headline}>
                 <TableCell>
                   <Button
                     size="xs"
                     theme="neutral"
+                    ref={index === 0 ? firstPreset : undefined}
                     onClick={() => apply(preset)}
                   >
                     <VisuallyHidden>Use </VisuallyHidden>

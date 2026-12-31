@@ -100,12 +100,16 @@ test('keyboard users can page through assets and apply a poster preset', async (
   expect(
     screen.getByRole('table', { name: 'Poster presets' })
   ).not.toHaveTextContent('Open studio');
-  screen.getByRole('button', { name: 'Use Film night' }).focus();
+  expect(screen.getByRole('button', { name: 'Use Film night' })).toHaveFocus();
   await user.keyboard('{Enter}');
   expect(screen.getByRole('figure')).toHaveTextContent('Film night');
   expect(screen.getByRole('img')).toHaveAccessibleName(
     'Geometric print, blue accent'
   );
+  for (let i = 0; i < 4; i++) await user.tab();
+  expect(screen.getByRole('button', { name: 'Previous' })).toHaveFocus();
+  await user.keyboard('{Enter}');
+  expect(screen.getByRole('button', { name: 'Use Open studio' })).toHaveFocus();
 });
 test('loading presets leaves the poster available', () => {
   setup('loading');
