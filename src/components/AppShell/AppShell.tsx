@@ -19,6 +19,14 @@ export function AppShell({
   const [open, setOpen] = useState(false);
   const closedByResize = useRef(false);
 
+  // CSS can hide the focused branch. Ignore normal focus transfers and portalled children.
+  function recoverNavigationFocus({ currentTarget, target, relatedTarget }: React.FocusEvent<HTMLDivElement>) {
+    if (relatedTarget instanceof Element || !currentTarget.contains(target)) return;
+    if (getComputedStyle(currentTarget).display === 'none') {
+      main.current?.focus();
+    }
+  }
+
   // A portalled Drawer is outside the mobile trigger's CSS visibility scope.
   useEffect(() => {
     if (!open) return;
@@ -37,11 +45,11 @@ export function AppShell({
   return (
     <div className="mondrian-app-shell">
       <SkipLink href={`#${mainId}`}>{skipLabel}</SkipLink>
-      <div className="mondrian-app-shell-rail">{rail}</div>
+      <div className="mondrian-app-shell-rail" onBlur={recoverNavigationFocus}>{rail}</div>
       <div className="mondrian-app-shell-page">
         <header className="mondrian-app-shell-header">
           {header}
-          <div className="mondrian-app-shell-mobile">
+          <div className="mondrian-app-shell-mobile" onBlur={recoverNavigationFocus}>
             <Drawer open={open} onOpenChange={setOpen}>
               <DrawerTrigger>{menuLabel}</DrawerTrigger>
               <DrawerContent side="left" aria-describedby={undefined}
@@ -60,7 +68,7 @@ export function AppShell({
             </Drawer>
           </div>
         </header>
-        <div className="mondrian-app-shell-tablet">{tabletNav}</div>
+        <div className="mondrian-app-shell-tablet" onBlur={recoverNavigationFocus}>{tabletNav}</div>
         <main ref={main} id={mainId} tabIndex={-1} className="mondrian-app-shell-main">
           {children}
         </main>

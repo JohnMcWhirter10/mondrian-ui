@@ -41,6 +41,31 @@ test('lets the host hand focus to a section after ordinary drawer dismissal', as
   await waitFor(() => expect(screen.getByRole('main')).toHaveFocus());
 });
 
+// Browser regression (AppShell → Default, Drawer closed):
+// 767 → 768: focus Menu. 768 → 767 and 1023 → 1024: focus tablet Prints.
+// 1024 → 1023: focus rail Prints. Each resize must focus main, then Tab → View prints.
+// Repeat with View prints focused: it must keep focus across all four resizes.
+test.each(['mobile', 'tablet', 'rail'])('recovers focus only when %s navigation disappears', async (branch) => {
+  const user = userEvent.setup();
+  const { container } = render(
+    <AppShell {...shell.props} rail={<a href="#work">Desktop</a>} tabletNav={<a href="#work">Tablet</a>} />
+  );
+  const nav = container.querySelector<HTMLElement>(`.mondrian-app-shell-${branch}`)!;
+  const control = nav.querySelector<HTMLElement>('button, a')!;
+  const main = screen.getByRole('main');
+  control.focus();
+  control.blur();
+  expect(main).not.toHaveFocus();
+
+  // jsdom does not dispatch the blur caused by display: none in browsers.
+  control.focus();
+  nav.style.display = 'none';
+  control.blur();
+  expect(main).toHaveFocus();
+  await user.tab();
+  expect(screen.getByRole('button', { name: 'View project' })).toHaveFocus();
+});
+
 test('Escape restores the mobile trigger', async () => {
   const user = userEvent.setup();
   render(shell);
