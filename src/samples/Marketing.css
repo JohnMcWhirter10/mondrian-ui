@@ -1,3 +1,9 @@
+/* Reserve the filled action for Plan your visit, not the adjacent Menu. */
+.mondrian-marketing-brand + .mondrian-app-shell-mobile > .mondrian-dialog-trigger {
+  --mondrian-dialog-plane: var(--mondrian-background);
+  --mondrian-dialog-on-plane: var(--mondrian-text);
+}
+
 .mondrian-marketing-stack {
   display: flex;
   flex-direction: column;

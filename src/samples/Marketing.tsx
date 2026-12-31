@@ -60,7 +60,9 @@ export function MarketingSample() {
   return (
     <AppShell
       mainId={`${id}-main`}
-      header={<strong>Block Press / Open studio</strong>}
+      header={
+        <strong className="mondrian-marketing-brand">Block Press / Open studio</strong>
+      }
       rail={
         <Sidebar width="full">
           <SidebarHeader>Studio guide</SidebarHeader>
