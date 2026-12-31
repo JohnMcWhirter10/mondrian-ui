@@ -2,6 +2,27 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AuthenticationSample } from './Authentication';
 
+test('keyboard submission focuses the first invalid field with its error', async () => {
+  const user = userEvent.setup();
+  render(<AuthenticationSample />);
+  const login = screen.getByRole('button', { name: 'Login' });
+  const username = screen.getByLabelText('Username');
+  const password = screen.getByLabelText('Password');
+  await user.keyboard('{Tab}{Tab}{Tab}{Tab}');
+  expect(login).toHaveFocus();
+  await user.keyboard('{Enter}');
+  expect(username).toHaveFocus();
+  expect(username).toHaveAccessibleDescription('Enter a username.');
+
+  await user.keyboard('sam');
+  expect(username).toHaveFocus();
+  await user.keyboard('{Tab}{Tab}{Tab}');
+  expect(login).toHaveFocus();
+  await user.keyboard('{Enter}');
+  expect(password).toHaveFocus();
+  expect(password).toHaveAccessibleDescription('Use at least 8 characters.');
+});
+
 test('login rejects blank usernames and short passwords, then accepts eight characters', async () => {
   const user = userEvent.setup();
   render(<AuthenticationSample />);

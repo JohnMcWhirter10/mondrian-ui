@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '../components/Button';
 import {
   Card,
@@ -64,7 +64,15 @@ function Credentials({ mode }: { mode: 'Login' | 'Sign Up' }) {
   const passwordId = `${id}-password`;
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [attempted, setAttempted] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  const [attempts, setAttempts] = useState(0);
+
+  // Focus after the errors mount, only on submission, not on edits.
+  useEffect(() => {
+    if (attempts) {
+      form.current?.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
+    }
+  }, [attempts]);
   const [success, setSuccess] = useState(false);
   const usernameError = !username.trim() ? 'Enter a username.' : undefined;
   const passwordError =
@@ -74,20 +82,20 @@ function Credentials({ mode }: { mode: 'Login' | 'Sign Up' }) {
     event.preventDefault();
     if (usernameError || passwordError) {
       setSuccess(false);
-      setAttempted(true);
+      setAttempts((count) => count + 1);
       return;
     }
-    setAttempted(false);
+    setAttempts(0);
     setPassword('');
     setSuccess(true);
   }
 
   return (
-    <Form noValidate onSubmit={submit} onChange={() => setSuccess(false)}>
+    <Form ref={form} noValidate onSubmit={submit} onChange={() => setSuccess(false)}>
       <Field
         id={`${id}-username`}
         label="Username"
-        error={attempted ? usernameError : undefined}
+        error={attempts ? usernameError : undefined}
       >
         <Input
           required
@@ -99,7 +107,7 @@ function Credentials({ mode }: { mode: 'Login' | 'Sign Up' }) {
       <Field
         id={passwordId}
         label="Password"
-        error={attempted ? passwordError : undefined}
+        error={attempts ? passwordError : undefined}
       >
         <PasswordInput
           id={passwordId}
