@@ -61,6 +61,7 @@
 /* Current page: bold with a theme bar beneath, not color alone. */
 .mondrian-breadcrumb-page {
   display: inline-block;
+  overflow-wrap: anywhere;
   font-weight: 700;
   color: var(--mondrian-text);
   line-height: 24px;
@@ -68,16 +69,23 @@
   border-bottom: var(--mondrian-grid-width-accent) solid var(--plane);
 }
 
-/* Separator is a short black rectangle, not a glyph. */
-.mondrian-breadcrumb-separator {
-  display: inline-block;
+/* Keep the rule in the next flex item, aligned to its first text baseline.
+   Leave caller-supplied separator content in the list. */
+.mondrian-breadcrumb-separator:empty {
+  display: none;
+}
+
+.mondrian-breadcrumb-separator:empty:not([hidden]) + .mondrian-breadcrumb-item {
+  align-items: baseline;
+}
+
+.mondrian-breadcrumb-separator:empty:not([hidden]) + .mondrian-breadcrumb-item::before {
+  content: '';
   flex: none;
   width: var(--mondrian-spacing-medium);
-  height: var(--mondrian-grid-width);
-  min-height: var(--mondrian-grid-width);
-  background-color: var(--mondrian-border);
-  border-radius: 0;
-  list-style: none;
+  height: 0.35em;
+  margin-inline-end: var(--mondrian-spacing-small);
+  border-top: var(--mondrian-grid-width) solid var(--mondrian-border);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -91,7 +99,7 @@
     border-bottom-color: CanvasText;
   }
 
-  .mondrian-breadcrumb-separator {
-    background-color: CanvasText;
+  .mondrian-breadcrumb-separator:empty:not([hidden]) + .mondrian-breadcrumb-item::before {
+    border-top-color: CanvasText;
   }
 }

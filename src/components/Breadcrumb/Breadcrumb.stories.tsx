@@ -34,7 +34,7 @@ An ordered list of links ending in the current page, wrapped in a nav with an ac
 export default meta;
 type Story = StoryObj<typeof Breadcrumb>;
 
-const Trail = () => (
+const Trail = ({ page = 'Breadcrumb' }: { page?: string }) => (
   <BreadcrumbList>
     <BreadcrumbItem>
       <BreadcrumbLink href="#">Home</BreadcrumbLink>
@@ -45,7 +45,7 @@ const Trail = () => (
     </BreadcrumbItem>
     <BreadcrumbSeparator />
     <BreadcrumbItem>
-      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+      <BreadcrumbPage>{page}</BreadcrumbPage>
     </BreadcrumbItem>
   </BreadcrumbList>
 );
@@ -54,6 +54,14 @@ export const Default: Story = {
   render: (args) => (
     <Breadcrumb {...args}>
       <Trail />
+    </Breadcrumb>
+  ),
+};
+
+export const LongTitle: Story = {
+  render: (args) => (
+    <Breadcrumb {...args}>
+      <Trail page="Building accessible navigation for small screens and large displays" />
     </Breadcrumb>
   ),
 };
