@@ -20,6 +20,12 @@ const ruleBody = (css: string, selector: string) => {
   return match ? match[1] : '';
 };
 
+test('Label leaves the rule and accent to the control', () => {
+  const css = fs.readFileSync(path.join(componentsDir, 'Label/Label.css'), 'utf8');
+  expect(ruleBody(css, '.mondrian-label')).not.toMatch(/border(-bottom)?\s*:/);
+  expect(css).not.toMatch(/\.mondrian-label::(before|after)/);
+});
+
 describe('shared frame', () => {
   test.each(framed)('%s is framed on all four sides', (name, selector) => {
     const css = fs.readFileSync(

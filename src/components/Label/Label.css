@@ -1,53 +1,15 @@
-.mondrian-label-blue {
-  --accent: var(--mondrian-blue);
-}
-
-.mondrian-label-red {
-  --accent: var(--mondrian-red);
-}
-
-.mondrian-label-yellow {
-  --accent: var(--mondrian-yellow);
-}
-
-.mondrian-label-green {
-  --accent: var(--mondrian-success);
-}
-
-.mondrian-label-neutral {
-  --accent: var(--mondrian-border);
-}
-
-/* Text is always the readable text color. The theme colors only the accent bar. */
 .mondrian-label {
-  position: relative;
   display: inline-flex;
   align-items: flex-start;
   box-sizing: border-box;
   min-height: 24px;
-  /* Asymmetric: more room below and to the right. */
-  padding: 0 var(--mondrian-spacing-medium) var(--mondrian-spacing-small) 0;
-  /* Room for the accent bar that runs past the right edge. */
-  margin: 0 12px var(--mondrian-spacing-small) 0;
-  border-bottom: var(--mondrian-grid-width-heavy) solid var(--mondrian-border);
+  margin: 0 0 var(--mondrian-spacing-small);
   font-family: var(--mondrian-font-family);
   font-size: var(--mondrian-font-size-medium);
   font-weight: 500;
   line-height: 1.2;
   color: var(--mondrian-text);
   cursor: pointer;
-}
-
-/* The accent: a small plane pinned to the base line, ending at the right edge. */
-.mondrian-label::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: calc(var(--mondrian-grid-width-heavy) * -1);
-  width: 20px;
-  height: calc(var(--mondrian-grid-width-heavy) * 2);
-  background-color: var(--accent);
-  pointer-events: none;
 }
 
 .mondrian-label-sm {
@@ -64,11 +26,7 @@
 }
 
 @media (forced-colors: active) {
-  .mondrian-label {
-    border-bottom-color: CanvasText;
-  }
-
-  .mondrian-label::after {
-    background-color: CanvasText;
+  .mondrian-label:focus-visible {
+    outline-color: Highlight;
   }
 }

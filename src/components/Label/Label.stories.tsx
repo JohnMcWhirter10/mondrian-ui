@@ -19,7 +19,7 @@ const meta: Meta<typeof Label> = {
     theme: {
       control: 'select',
       options: ['blue', 'neutral', 'red', 'green', 'yellow'],
-      description: 'The theme color for the label',
+      description: 'Retained for compatibility. Label text uses the same readable color in every theme.',
       defaultValue: 'blue',
     },
     size: {

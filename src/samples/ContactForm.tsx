@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box } from '../components/Box';
+import './ContactForm.css';
 import { Form } from '../components/Form';
 import { Button } from '../components/Button';
 import { Input } from '../components/Input';
@@ -72,7 +73,7 @@ export const ContactFormSample = () => {
   };
 
   return (
-    <Box>
+    <Box noBorder>
       <Card>
         <CardHeader>
           <CardTitle>Contact Us</CardTitle>
@@ -176,7 +177,7 @@ export const ContactFormSample = () => {
             </div>
           </Form>
         </CardContent>
-        <CardFooter>
+        <CardFooter data-mondrian-contact-actions="">
           <Button theme="blue" type="submit" form={formId}>
             Send Message
           </Button>

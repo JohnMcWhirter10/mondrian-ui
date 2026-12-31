@@ -13,6 +13,7 @@ import { Link } from '../Link';
 import { Button } from '../Button/Button';
 import { Check, Cross } from '../icons';
 import { Box } from '../Box/Box';
+import { Separator } from '../Separator';
 
 const meta: Meta<typeof Card> = {
   title: 'Content/Card',
@@ -439,13 +440,14 @@ export const NestedLayout: Story = {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Box>
+        <Box noBorder>
           <h4 style={{ margin: '0 0 8px 0' }}>Section One</h4>
           <p style={{ margin: '0' }}>
             This is the first content section in a nested layout.
           </p>
         </Box>
-        <Box>
+        <Separator />
+        <Box noBorder>
           <h4 style={{ margin: '0 0 8px 0' }}>Section Two</h4>
           <p style={{ margin: '0' }}>
             This is the second content section with different styling.
