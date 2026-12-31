@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AuthenticationSample } from './Authentication';
+import { AuthenticationSample, VerificationSample } from './Authentication';
 
 const meta = {
   title: 'Examples/Samples/Authentication',
@@ -13,3 +13,4 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Dark: Story = { globals: { mode: 'dark' } };
+export const Verification: Story = { render: () => <VerificationSample /> };

@@ -1,6 +1,46 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AuthenticationSample } from './Authentication';
+import { AuthenticationSample, VerificationSample } from './Authentication';
+
+test('verification accepts the pasted demo code locally', async () => {
+  const user = userEvent.setup();
+  render(<VerificationSample />);
+  const group = screen.getByRole('group', { name: 'Verification code' });
+  expect(group).toHaveAccessibleDescription(/type or paste 123456/i);
+  await user.tab();
+  const first = screen.getByRole('textbox', { name: 'Verification code' });
+  expect(first).toHaveFocus();
+  expect(first).toHaveAttribute('autocomplete', 'off');
+  await user.paste('123 456');
+  await user.click(screen.getByRole('button', { name: 'Verify' }));
+  expect(screen.getByRole('status')).toHaveTextContent('Demo code accepted.');
+});
+
+test('keyboard correction clears the linked verification error but keeps the hint', async () => {
+  const user = userEvent.setup();
+  render(<VerificationSample />);
+  const group = screen.getByRole('group', { name: 'Verification code' });
+  await user.tab();
+  const first = screen.getByRole('textbox', { name: 'Verification code' });
+  await user.keyboard('123406{Enter}');
+  expect(group).toBeInvalid();
+  expect(screen.getByRole('alert')).toHaveTextContent(
+    'Check all six digits and try again.'
+  );
+  expect(group).toHaveAccessibleDescription(/type or paste 123456.*try again/i);
+  expect(first).toHaveFocus();
+  await user.keyboard('{End}{Enter}');
+  expect(first).toHaveFocus();
+  await user.keyboard('{End}{ArrowLeft}5');
+  expect(group).not.toBeInvalid();
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(group).toHaveAccessibleDescription(/type or paste 123456/i);
+  expect(screen.queryByText(/try again/i)).not.toBeInTheDocument();
+  await user.keyboard('{Enter}');
+  expect(screen.getByRole('status')).toHaveTextContent('Demo code accepted.');
+  await user.keyboard('{Backspace}');
+  expect(screen.queryByRole('status')).not.toBeInTheDocument();
+});
 
 test('keyboard submission focuses the first invalid field with its error', async () => {
   const user = userEvent.setup();
