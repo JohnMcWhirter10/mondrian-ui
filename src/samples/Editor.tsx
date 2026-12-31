@@ -105,6 +105,7 @@ function Assets({
     return (
       <div className="mondrian-editor-fields">
         <Loader label="Loading presets" />
+        <span aria-hidden="true">Loading presets</span>
         {presets.slice(0, pageSize).map(({ headline }) => (
           <Skeleton key={headline} height="2rem" />
         ))}
@@ -130,7 +131,7 @@ function Assets({
   return (
     <div className="mondrian-editor-fields">
       <ScrollArea key={page} height="10rem" label="Browse presets">
-        <Table aria-label="Poster presets">
+        <Table theme="neutral" aria-label="Poster presets">
           <TableHeader>
             <TableRow>
               <TableHead>Headline</TableHead>

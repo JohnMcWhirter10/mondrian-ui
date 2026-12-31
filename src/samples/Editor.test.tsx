@@ -90,6 +90,7 @@ test('keyboard users can page through assets and apply a poster preset', async (
   await user.click(screen.getByRole('tab', { name: 'Type' }));
   await user.keyboard('{End}');
   const presets = await screen.findByRole('table', { name: 'Poster presets' });
+  expect(presets).toHaveClass('mondrian-table-neutral');
   expect(presets).toHaveTextContent('Open studio');
   await user.tab();
   await user.tab();
@@ -113,6 +114,7 @@ test('keyboard users can page through assets and apply a poster preset', async (
 });
 test('loading presets leaves the poster available', () => {
   setup('loading');
+  expect(screen.getByText('Loading presets')).toBeVisible();
   expect(
     screen.getByRole('status', { name: 'Loading presets' })
   ).toBeInTheDocument();
