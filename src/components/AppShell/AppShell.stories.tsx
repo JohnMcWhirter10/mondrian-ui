@@ -1,6 +1,7 @@
 import { useCallback, useId, useRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AppShell } from './AppShell';
+import './AppShell.stories.css';
 import { DrawerClose } from '../Drawer';
 import { Link } from '../Link';
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '../NavigationMenu';
@@ -42,10 +43,10 @@ function Portfolio() {
   return (
     <AppShell
       mainId={`${id}-main`}
-      header={<strong>Studio archive</strong>}
+      header={<strong className="mondrian-studio-title">Studio archive</strong>}
       rail={
         <Sidebar aria-label="Studio sections">
-          <SidebarHeader><SidebarToggle /></SidebarHeader>
+          <SidebarHeader data-studio-rail=""><SidebarToggle /></SidebarHeader>
           <SidebarContent><nav aria-label="Sections">{links}</nav></SidebarContent>
         </Sidebar>
       }

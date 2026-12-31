@@ -1,0 +1,10 @@
+/* Balance the toggle and a single line of text without constraining wrapped titles. */
+@media (min-width: 64rem) {
+  .mondrian-sidebar-header[data-studio-rail] {
+    padding-block: var(--mondrian-spacing-regular);
+  }
+
+  .mondrian-studio-title {
+    line-height: 1.25;
+  }
+}
