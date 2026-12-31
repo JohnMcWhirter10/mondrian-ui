@@ -3,6 +3,11 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- **Label (#189, PR #195):** Removed the decorative rule beneath labels. `Label` still accepts `theme` for compatibility, but it no longer changes the label’s appearance.
+
 ## [0.4.0] - 2026-12-28
 
 Milestone 7 modernizes the library with lighter grid lines, flush frames, balanced padding and muted grays. This release also improves keyboard navigation and form feedback.
