@@ -15,7 +15,7 @@ export const Dash = React.forwardRef<SVGSVGElement, IconProps>(
         xmlns="http://www.w3.org/2000/svg"
         width={size}
         height={size}
-        viewBox="0 0 24 16"
+        viewBox="0 0 24 24"
         fill="currentColor"
         stroke={color}
         strokeWidth="1"
@@ -24,7 +24,7 @@ export const Dash = React.forwardRef<SVGSVGElement, IconProps>(
         {...svgProps}
       >
         {titleNode}
-        <rect x="5" y="10" width="14" height="3" />
+        <rect x="5" y="10.5" width="14" height="3" />
       </svg>
     );
   }

@@ -13,21 +13,21 @@ import {
   Menu,
 } from './index';
 
-test('horizontal arrows mirror aligned outer steps and a projecting middle step at 20px', () => {
-  function steps(Arrow: typeof MondrianLeftArrow) {
-    const { container } = render(<Arrow size={20} />);
-    const svg = container.querySelector('svg')!;
-    expect(svg).toHaveAttribute('width', '20');
-    expect(svg).toHaveAttribute('height', '20');
-    expect(svg).toHaveAttribute('viewBox', '0 0 24 16');
-    return Array.from(svg.querySelectorAll('rect'), rect => ({
-      x: Number(rect.getAttribute('x')),
-      y: Number(rect.getAttribute('y')),
-      width: Number(rect.getAttribute('width')),
-      height: Number(rect.getAttribute('height')),
-    }));
-  }
+function steps(Icon: typeof MondrianLeftArrow, box = '24 16') {
+  const { container } = render(<Icon size={20} />);
+  const svg = container.querySelector('svg')!;
+  expect(svg).toHaveAttribute('width', '20');
+  expect(svg).toHaveAttribute('height', '20');
+  expect(svg).toHaveAttribute('viewBox', `0 0 ${box}`);
+  return Array.from(svg.querySelectorAll('rect'), rect => ({
+    x: Number(rect.getAttribute('x')),
+    y: Number(rect.getAttribute('y')),
+    width: Number(rect.getAttribute('width')),
+    height: Number(rect.getAttribute('height')),
+  }));
+}
 
+test('horizontal arrows mirror aligned outer steps and a projecting middle step at 20px', () => {
   const left = steps(MondrianLeftArrow);
   const right = steps(MondrianRightArrow);
   expect(right).toEqual(left.map(step => ({ ...step, x: 24 - step.x - step.width })));
@@ -36,6 +36,23 @@ test('horizontal arrows mirror aligned outer steps and a projecting middle step 
   expect(bottom).toEqual({ ...top, y: 16 - top.y - top.height });
   expect(middle.y + middle.height / 2).toBe(8);
   expect(top.x - middle.x).toBeGreaterThanOrEqual(8);
+});
+
+test('vertical arrows transpose the horizontal steps without clipping', () => {
+  for (const [horizontal, vertical] of [[MondrianLeftArrow, MondrianUpArrow], [MondrianRightArrow, MondrianDownArrow]]) {
+    expect(steps(vertical, '16 24')).toEqual(steps(horizontal).map(({ x, y, width, height }) =>
+      ({ x: y, y: x, width: height, height: width })));
+  }
+});
+
+test('Plus and Dash share a centered bar and keep the stem inside the canvas', () => {
+  const [bar, stem] = steps(Plus, '24 24');
+  expect(steps(Dash, '24 24')).toEqual([bar]);
+  expect(bar.x + bar.width / 2).toBe(12);
+  expect(bar.y + bar.height / 2).toBe(12);
+  expect(stem).toEqual({ x: bar.y, y: bar.x, width: bar.height, height: bar.width });
+  expect(stem.y).toBeGreaterThanOrEqual(1);
+  expect(stem.y + stem.height).toBeLessThanOrEqual(23);
 });
 
 const icons = {
