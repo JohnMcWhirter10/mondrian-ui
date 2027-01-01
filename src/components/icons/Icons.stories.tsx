@@ -20,7 +20,6 @@ const IconsDisplay = () => {
     blue: 'var(--mondrian-blue)',
     red: 'var(--mondrian-error)',
     yellow: 'var(--mondrian-yellow)',
-    green: 'var(--mondrian-success)',
     neutral: 'var(--mondrian-text)',
   };
 
@@ -113,6 +112,12 @@ const IconsDisplay = () => {
           </div>
         ))}
       </div>
+
+      <h2>Success</h2>
+      <p style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <Check size={iconSize} color="var(--mondrian-success)" />
+        Changes saved.
+      </p>
 
       <h2>Size Variations</h2>
       <div
