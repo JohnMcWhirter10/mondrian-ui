@@ -6,7 +6,7 @@ This is the canonical contributor guide. Read it and one related component befor
 
 ## Start here
 
-Use the Node version in `.nvmrc` and `npm ci`. Run `npm run storybook` on port 6006. Before review:
+Use Node 24 (`.nvmrc`) and `npm ci` for development. Run `node tests/check-theme.mjs` with Chrome (set `CHROME_BIN` if the executable is not `google-chrome`). Run `npm run storybook` on port 6006. Before review:
 
 ```sh
 npm run typecheck

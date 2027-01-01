@@ -1,7 +1,7 @@
 // jest.config.js
 module.exports = {
   preset: 'ts-jest',
-  testEnvironment: 'jsdom',
+  testEnvironment: '<rootDir>/jest.environment.cjs',
   moduleNameMapper: {
     // Handle CSS imports (with CSS modules)
     '\\.css$': 'identity-obj-proxy',
