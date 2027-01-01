@@ -20,19 +20,19 @@ const meta: Meta<typeof Label> = {
       control: 'select',
       options: ['blue', 'neutral', 'red', 'green', 'yellow'],
       description: 'Retained for compatibility. Label text uses the same readable color in every theme.',
-      defaultValue: 'blue',
+      table: { defaultValue: { summary: 'blue' } },
     },
     size: {
       control: 'select',
       options: ['default', 'sm', 'lg'],
       description: 'The size of the label',
-      defaultValue: 'default',
+      table: { defaultValue: { summary: 'default' } },
     },
     asChild: {
       control: 'boolean',
       description:
         'When true, the component renders its children directly with props forwarded',
-      defaultValue: false,
+      table: { defaultValue: { summary: 'false' } },
     },
     children: {
       control: 'text',
