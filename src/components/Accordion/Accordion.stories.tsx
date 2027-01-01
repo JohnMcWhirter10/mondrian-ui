@@ -24,25 +24,25 @@ const meta: Meta<typeof Accordion> = {
       options: ['blue', 'neutral', 'red', 'green', 'yellow'],
       description:
         'The visual theme of the accordion. Green is for success only (saved, completed).',
-      defaultValue: 'blue',
+      table: { defaultValue: { summary: 'blue' } },
     },
     size: {
       control: 'select',
       options: ['default', 'sm', 'lg'],
       description: 'The size of the accordion',
-      defaultValue: 'default',
+      table: { defaultValue: { summary: 'default' } },
     },
     type: {
       control: 'select',
       options: ['single', 'multiple'],
       description: 'Whether one or multiple items can be open at once',
-      defaultValue: 'single',
+      table: { defaultValue: { summary: 'single' } },
     },
     collapsible: {
       control: 'boolean',
       description:
         'When type is "single", determines whether the open item can be closed by clicking it',
-      defaultValue: true,
+      table: { defaultValue: { summary: 'true' } },
     },
   },
 };

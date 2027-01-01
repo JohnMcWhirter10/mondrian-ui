@@ -20,16 +20,16 @@ const meta: Meta<typeof Collapsible> = {
         'yellow',
         'neutral',
       ] as ComponentTheme[],
-      defaultValue: 'blue',
+      table: { defaultValue: { summary: 'blue' } },
     },
     size: {
       control: 'select',
       options: ['default', 'sm', 'lg'],
-      defaultValue: 'default',
+      table: { defaultValue: { summary: 'default' } },
     },
     disabled: {
       control: 'boolean',
-      defaultValue: false,
+      table: { defaultValue: { summary: 'false' } },
     },
   },
 };

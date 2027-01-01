@@ -148,7 +148,7 @@ function Assets({
                     ref={index === 0 ? firstPreset : undefined}
                     onClick={() => apply(preset)}
                   >
-                    <VisuallyHidden>Use </VisuallyHidden>
+                    <VisuallyHidden>Use</VisuallyHidden>{' '}
                     {preset.headline}
                   </Button>
                 </TableCell>

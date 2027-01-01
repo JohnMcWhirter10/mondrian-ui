@@ -21,6 +21,8 @@ jobs:
       - run: npm run lint:mondrian:ci
       - run: npm test -- --coverage
       - run: npm run build
+      - name: Verify theme changes in Chrome
+        run: node tests/check-theme.mjs
       - name: Verify client directives on both package entries
         run: |
           node <<'NODE'
