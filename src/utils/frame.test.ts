@@ -51,9 +51,13 @@ test.each(['Button', 'Input', 'Textarea', 'Select', 'InputGroup', 'PasswordInput
     const css = fs.readFileSync(path.join(componentsDir, name, `${name}.css`), 'utf8');
     expect(css).not.toMatch(/\.mondrian-button::before|linear-gradient|--field-swatch/);
     expect(css).not.toMatch(/disabled[^{]*\{[^}]*padding[^:]*:\s*calc\(/);
-    expect(css).toContain('inset 0 0 0 2px var(--mondrian-border)');
   }
 );
+
+test.each(['Textarea', 'Select', 'InputGroup', 'PasswordInput'])('%s keeps the inset disabled frame', name => {
+  const css = fs.readFileSync(path.join(componentsDir, name, `${name}.css`), 'utf8');
+  expect(css).toContain('inset 0 0 0 2px var(--mondrian-border)');
+});
 
 test('disabled InputOTP divides space equally inside the double rule', () => {
   const css = fs.readFileSync(path.join(componentsDir, 'InputOTP/InputOTP.css'), 'utf8');

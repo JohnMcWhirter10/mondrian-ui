@@ -14,11 +14,13 @@ All notable changes to this project are documented here. The format follows
 - Storybook examples for Blog, Authentication, Marketing, Editor and optional Contact scheduling.
 
 ### Fixed
-- Breadcrumb separators wrap with the next item. Compact link highlights retain a 44px target; forced colors keeps links underlined.
+- Breadcrumb separators wrap with the next item. Compact link highlights retain a 44px target; links remain underlined in forced-colors mode.
 - Corrected Plus and Dash alignment and made the four directional arrows consistent at control sizes.
 - Preserved Sidebar labels and icons on slotted links and corrected media sizing in AspectRatio.
 
 ### Changed
+- `Breadcrumb.theme` now colors the link hover highlight rather than the resting trail.
+- Disabled `Button`, `ButtonGroup` items and `Input` now use a muted surface and a single border in light and dark themes. Forced colors retain the inset rule. Pressed and selected controls keep their underline.
 - Added responsive Grid layouts, editorial Typography, numbered navigation links, filter tabs, a success Badge and an opt-in flat interaction preset.
 - **Label (#189, PR #195):** Removed the decorative rule beneath labels. `Label` still accepts `theme` for compatibility, but it no longer changes the label’s appearance.
 

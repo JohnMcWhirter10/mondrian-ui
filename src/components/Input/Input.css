@@ -95,7 +95,14 @@
   outline-offset: var(--mondrian-focus-offset);
 }
 
-.mondrian-input:disabled,
+.mondrian-input:disabled {
+  background-color: var(--mondrian-surface-muted);
+  color: var(--mondrian-text-muted);
+  border-color: var(--mondrian-border-subtle);
+  font-weight: 400;
+  cursor: not-allowed;
+}
+
 .mondrian-date-field:disabled,
 .mondrian-time-field:disabled {
   box-shadow:
