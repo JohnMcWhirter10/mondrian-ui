@@ -7,6 +7,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from './Popover';
+import type { PopoverContentProps } from './Popover.types';
 
 const meta: Meta<typeof PopoverContent> = {
   title: 'Overlays/Popover',
@@ -16,7 +17,7 @@ const meta: Meta<typeof PopoverContent> = {
     docs: {
       description: {
         component:
-          'A rectangle with a thin frame, wrapping `@radix-ui/react-popover`. It follows `side` and `align` from Radix, and focus returns to the trigger on close. No fades, no motion.',
+          'A rectangle with a thin frame, wrapping `@radix-ui/react-popover`. It follows `side` and `align` from Radix, and focus returns to the trigger on close. No fades, no motion. Default wraps only the `asChild` trigger in `<div data-mondrian-interaction="flat">` for inset hover feedback.',
       },
     },
   },
@@ -38,12 +39,22 @@ const meta: Meta<typeof PopoverContent> = {
 export default meta;
 type Story = StoryObj<typeof PopoverContent>;
 
-export const Default: Story = {
-  render: (args) => (
+const Demo = ({
+  flatTrigger,
+  ...args
+}: PopoverContentProps & { flatTrigger?: boolean }) => {
+  const trigger = (
+    <PopoverTrigger asChild>
+      <Button>Open popover</Button>
+    </PopoverTrigger>
+  );
+  return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button>Open popover</Button>
-      </PopoverTrigger>
+      {flatTrigger ? (
+        <div data-mondrian-interaction="flat">{trigger}</div>
+      ) : (
+        trigger
+      )}
       <PopoverContent aria-label="Grid dimensions" {...args}>
         <p style={{ margin: '0 0 0.75rem' }}>
           Dimensions are set on the grid, not by taste.
@@ -55,7 +66,11 @@ export const Default: Story = {
         </PopoverClose>
       </PopoverContent>
     </Popover>
-  ),
+  );
+};
+
+export const Default: Story = {
+  render: (args) => <Demo {...args} flatTrigger />,
 };
 
 export const Placement: Story = {
@@ -101,6 +116,6 @@ export const WithAnchor: Story = {
 };
 
 export const Dark: Story = {
-  ...Default,
+  render: (args) => <Demo {...args} />,
   globals: { mode: 'dark' },
 };

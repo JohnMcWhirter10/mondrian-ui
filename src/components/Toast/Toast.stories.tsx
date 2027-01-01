@@ -17,14 +17,26 @@ interface DemoProps {
   position?: ToastViewportPosition;
   duration?: number;
   progress?: boolean;
+  flatTrigger?: boolean;
 }
 
 /** A button that opens a toast. Radix restarts the toast when `open` flips. */
-const Demo = ({ theme, position, duration = 5000, progress }: DemoProps) => {
+const Demo = ({
+  theme,
+  position,
+  duration = 5000,
+  progress,
+  flatTrigger,
+}: DemoProps) => {
   const [open, setOpen] = React.useState(false);
+  const trigger = <Button onClick={() => setOpen(true)}>Show toast</Button>;
   return (
     <ToastProvider duration={duration} swipeDirection="right">
-      <Button onClick={() => setOpen(true)}>Show toast</Button>
+      {flatTrigger ? (
+        <div data-mondrian-interaction="flat">{trigger}</div>
+      ) : (
+        trigger
+      )}
       <Toast
         open={open}
         onOpenChange={setOpen}
@@ -49,7 +61,7 @@ const meta: Meta<typeof Demo> = {
     docs: {
       description: {
         component:
-          'Stacked rectangles at one screen edge, wrapping `@radix-ui/react-toast`. A toast slides in along one axis and never fades. It closes after `duration`, by the close button, or by swiping away. Pair `ToastAction` with an `altText` so keyboard and screen reader users can reach the action.',
+          'Stacked rectangles at one screen edge, wrapping `@radix-ui/react-toast`. A toast slides in along one axis and never fades. It closes after `duration`, by the close button, or by swiping away. Pair `ToastAction` with an `altText` so keyboard and screen reader users can reach the action. Default wraps only the Show toast button in `<div data-mondrian-interaction="flat">` for inset hover feedback.',
       },
     },
   },
@@ -65,6 +77,7 @@ const meta: Meta<typeof Demo> = {
     },
     duration: { control: 'number' },
     progress: { control: 'boolean' },
+    flatTrigger: { table: { disable: true } },
   },
   args: {
     theme: 'yellow',
@@ -84,7 +97,9 @@ const meta: Meta<typeof Demo> = {
 export default meta;
 type Story = StoryObj<typeof Demo>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  render: (args) => <Demo {...args} flatTrigger />,
+};
 
 export const Blue: Story = { args: { theme: 'blue' } };
 export const Red: Story = { args: { theme: 'red' } };
