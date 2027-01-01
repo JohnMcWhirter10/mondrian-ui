@@ -95,16 +95,14 @@
   text-underline-offset: 4px;
 }
 
-/* The inset double rule leaves the button footprint unchanged. */
 .mondrian-button:disabled,
 .mondrian-button[aria-disabled='true'] {
-  background-color: var(--mondrian-background);
-  color: var(--mondrian-text);
+  background-color: var(--mondrian-surface-muted);
+  color: var(--mondrian-text-muted);
+  border-color: var(--mondrian-border-subtle);
   font-weight: 400;
   cursor: not-allowed;
-  box-shadow:
-    inset 0 0 0 1px var(--mondrian-background),
-    inset 0 0 0 2px var(--mondrian-border);
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -129,5 +127,19 @@
     color: GrayText;
     outline: 1px solid GrayText;
     outline-offset: -3px;
+  }
+
+  /* Move the inner rule off the outline so focus can surround it. */
+  .mondrian-button[aria-disabled='true']:focus-visible {
+    outline: var(--mondrian-focus-width) solid Highlight;
+    outline-offset: var(--mondrian-focus-offset);
+  }
+
+  .mondrian-button[aria-disabled='true']:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: var(--mondrian-grid-width);
+    border: 1px solid GrayText;
+    pointer-events: none;
   }
 }
