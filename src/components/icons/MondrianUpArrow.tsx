@@ -24,9 +24,9 @@ export const MondrianUpArrow = React.forwardRef<SVGSVGElement, IconProps>(
         {...svgProps}
       >
         {titleNode}
-        <rect x="1" y="10" width="2" height="14" />
-        <rect x="7" y="3" width="2" height="14" />
-        <rect x="13" y="8" width="2" height="12" />
+        <rect x="1" y="11" width="2" height="12" />
+        <rect x="7" y="1" width="2" height="12" />
+        <rect x="13" y="11" width="2" height="12" />
       </svg>
     );
   }
